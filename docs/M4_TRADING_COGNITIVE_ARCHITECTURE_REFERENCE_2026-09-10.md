@@ -2437,6 +2437,566 @@ Human aliases are optional summaries layered after facts → relationships → b
 
 Anchors must have been known at the original decision time. M3.3 analogue retrieval freezes episode identity before future outcomes are exposed. Later bars/outcomes cannot revise what the engine claims it knew earlier.
 
+## ORB_BUILD_CHANGE final cognitive reconciliation — 2026-09-19
+
+Status: `DOCUMENTED / TARGET_REQUIRED — NOT IMPLEMENTATION PROOF`.
+
+This subsection closes the cognitive-architecture gaps found by the fresh line-by-line comparison against committed `ORB_BUILD_CHANGE.txt` plus the current FORM/B4-OS traceability records. Historical text above and below is retained unchanged.
+
+M4 remains a **reasoning consumer** over immutable canonical receipts. It does not become another candle, level, session, formation-state, memory, parameter, probability, final-band, or execution owner.
+
+### Cognitive ownership and calculation boundary
+
+Binding law:
+
+```text
+RAW FACT CALCULATED ONCE
+        ↓
+MANY BRAINS INTERPRET
+        ↓
+EVERY INTERPRETATION TRACEABLE
+```
+
+For ORB opening / intraday formation:
+
+```text
+D2 / BUILD-1 / BUILD-2 / BUILD-3 / M3.1 / M3.2 / M3.3
+        ↓ immutable canonical receipts
+OrbOpeningSequenceViewV1
+        +
+OrbIntradayFormationViewV1
+        ↓
+M4 cognitive interpretation
+        ↓
+D6 FINAL_CONFLUENCE_ARBITER
+```
+
+M4 may reason over a receipt, challenge it, compare explanations, and expose uncertainty. It must not privately recalculate:
+
+- raw or resampled candles;
+- PDH / PDL / PDC / settlement;
+- VWAP / canonical levels;
+- candle anatomy / CLV;
+- ATR or historical `range_atr`;
+- RVOL;
+- session / contract identity;
+- B6 lifecycle transitions;
+- B7 metric/tolerance policy;
+- M3.3 analogue retrieval;
+- B12 probability calibration.
+
+### Opening-sequence identity and OR-lock semantics
+
+`OrbOpeningSequenceViewV1` is a read-only evidence/composition receipt.
+
+M4 preserves, where supplied by the canonical owner:
+
+```text
+instrument / contract / exchange / session identity
+decision_as_of
+knowledge_cutoff
+source_snapshot_hash
+source_timeframe
+formation_timeframe
+session / bar anchor
+bar_open
+bar_close
+available_at
+aggregation_policy
+aggregation_version
+resample_policy
+resample_policy_version
+revision / sequence identity
+normalization_basis
+normalization_version
+receipt / composition version
+receipt hash
+```
+
+A consumed prefix must already be closed, contiguous, duplicate-safe, revision-consistent and source-consistent under its registered policy. If bar alignment or identity is unresolved, M4 preserves `UNKNOWN` / `UNAVAILABLE` / invalid state. It never repairs, re-anchors or guesses the sequence.
+
+`B1/B2/B3` are ordinal sequence positions under the registered formation policy. They are not permanent synonyms for the first three 3-minute candles. BUILD-5 owns formation timeframe, sequence length `N` and OR clock/window research.
+
+Each opening bar retains exactly one OR-lock relationship:
+
+```text
+PRE_OR_LOCK
+CROSSES_OR_LOCK
+POST_OR_LOCK
+```
+
+A `CROSSES_OR_LOCK` bar is not a clean post-lock confirmation.
+
+Historical M3.1 `range_atr` remains rolling mean candle-range normalization, not Wilder ATR. M4 must preserve `normalization_basis` and `normalization_version`; mean-range normalization and canonical Wilder-ATR normalization are distinct evidence identities.
+
+### Canonical pattern-taxonomy reuse
+
+M4 may consume existing canonical anatomy/sequence concepts including:
+
+```text
+body_size
+body_pct_of_range
+upper_wick_size
+lower_wick_size
+close_location_value
+
+same_direction_body_sequence
+opposite_direction_body_sequence
+body_expansion_sequence
+body_compression_sequence
+wick_expansion_sequence
+wick_compression_sequence
+
+nearby_candle_confirmation
+nearby_candle_rejection
+nearby_candle_absorption
+nearby_candle_exhaustion
+
+previous_1_candle
+previous_2_candles
+previous_3_candles
+previous_5_candles
+```
+
+These remain M3.1/pattern-taxonomy facts. M4 must not create a second candle-pattern truth source.
+
+### Event-first cognition and initial competing hypotheses
+
+Reasoning order is:
+
+```text
+DETERMINISTIC EVENTS
+        ↓
+RELATIONSHIPS
+        ↓
+SEQUENCE BEHAVIOUR
+        ↓
+STRUCTURAL FORMATION
+        ↓
+OPTIONAL HUMAN ALIAS
+```
+
+Source-preserved opening events include, when their upstream owners actually produce them:
+
+```text
+B1:
+  CLOSE_ABOVE_PDH
+  NEW_SESSION_HIGH
+
+B2:
+  NO_NEW_SESSION_HIGH
+  CLOSE_INSIDE_B1_RANGE
+  LOWER_CLOSE_THAN_B1
+
+B3:
+  LOWER_HIGH_THAN_B2
+  LOWER_CLOSE_THAN_B2
+```
+
+M4 must not infer those events from an alias.
+
+The bounded initial opening hypotheses are:
+
+```text
+H1 BREAKOUT_ACCEPTANCE_CONTINUATION
+H2 BREAKOUT_REJECTION_FAILURE
+H3 PULLBACK_RECLAIM_CONTINUATION
+H4 OPENING_BALANCE_NO_EDGE
+```
+
+Several hypotheses may remain alive simultaneously. One pattern alias does not force a winner.
+
+Every material hypothesis must preserve, where applicable:
+
+```text
+hypothesis_id
+scope
+horizon
+anchor
+state
+
+support[]
+opposition[]
+unknown[]
+critical_missing_evidence[]
+
+expected_sequence[]
+failure_sequence[]
+
+next_discriminating_observation
+confirmation_condition
+weakening_condition
+invalidation_condition
+expiry_condition
+
+source_event_ids[]
+dependency_family
+derived_from[]
+```
+
+Pattern strength, analogue similarity, raw support count, alias count and confluence count are not calibrated probability.
+
+### FORM-001 ... FORM-010 — cognitive mapping
+
+The FORM contracts remain owned by the formation architecture. M4 consumes and reasons over them as follows.
+
+- **FORM-001 — arbitrary `as_of` cognition:** bind `decision_as_of`, `knowledge_cutoff`, `source_snapshot_hash`, and `formation_snapshot_hash`. Hard law: `information_used_at <= knowledge_cutoff <= decision_as_of`.
+- **FORM-002 — deterministic causal anchor:** M4 consumes a canonical anchor and its provenance. Where supplied, preserve `anchor_type`, `event_id`, owner, market time, known-at time, source snapshot hash and policy version. M4 must not select a prettier anchor after seeing the completed day.
+- **FORM-003 — multi-scale identity:** preserve `source_timeframe`, `formation_timeframe`, `scope`, `horizon`, and `anchor`. `MICRO`, `LOCAL_SWING`, `OPENING_SEQUENCE`, `INTRADAY`, and `SESSION` claims may coexist without automatic contradiction.
+- **FORM-004 — lifecycle consumption:** B6 owns `SEED / DEVELOPING / TESTING_BOUNDARY / CONFIRMED / FAILED / EXPIRED / AMBIGUOUS`. M4 reasons over those formation states without becoming the lifecycle owner.
+- **FORM-005 — discriminator-complete reasoning:** M4 must be able to state what supports, attacks, remains unknown, should happen next, would confirm, weaken, invalidate, or expire each material explanation.
+- **FORM-006 — prefix-safe analogue retrieval:** historical matching uses only the historical prefix available at the equivalent cutoff. The order is `match prefix -> freeze episode IDs -> only then reveal future outcomes`.
+- **FORM-007 — versioned behavioural grammar:** facts -> relationships -> behaviour -> structural interpretation -> optional human alias. Aliases do not create new raw facts.
+- **FORM-008 — transition history / diary:** M4 may consume `previous_state`, `current_state`, `changed_at`, `evidence_added[]`, `evidence_removed[]`, `reason`, and `snapshot_hash` so it can explain how the market story evolved.
+- **FORM-009 — dependency lineage:** M4 preserves `source_event_ids[]`, `dependency_family`, and `derived_from[]`; correlated descendants do not become independent support.
+- **FORM-010 — geometry/tolerance versioning:** vague terms such as “near”, “tight”, “small retracement” or “roughly equal” require registered/versioned policy identity. M4 consumes `boundary_tolerance_basis`, `pivot_prominence_basis`, `minimum_touch_count`, `slope_policy`, `compression_policy`, `overlap_policy`, `retracement_policy`, `normalization_basis`, and `parameter_version` only when supplied by the proper owner. B7 researches/defines, B8 proves, B10 freezes proven policy.
+
+### Behavioural grammar detail
+
+The cognitive grammar may use registered concepts such as:
+
+```text
+CANDLE FACTS
+body size
+wick size
+close location
+range expansion
+RVOL
+
+RELATIONSHIPS
+HIGHER_HIGH
+HIGHER_LOW
+LOWER_HIGH
+LOWER_LOW
+INSIDE
+OUTSIDE
+OVERLAP
+
+BEHAVIOUR
+IMPULSE
+PULLBACK
+COMPRESSION
+EXPANSION
+RETEST
+RECLAIM
+REJECTION
+FAILURE
+BALANCE
+
+STRUCTURAL INTERPRETATION
+TREND
+RANGE
+REVERSAL
+SWEEP
+FAILED_BREAKOUT
+BREAKOUT_ACCEPTANCE
+PULLBACK_CONTINUATION
+
+OPTIONAL HUMAN ALIAS
+FLAG
+TRIANGLE
+VCP
+DOUBLE_TOP
+DOUBLE_BOTTOM
+WEDGE
+HEAD_AND_SHOULDERS
+```
+
+Human aliases remain interpretations over causal behaviour, not primary evidence.
+
+### Legal abstention and incomplete higher-timeframe evidence
+
+`NO_STABLE_FORMATION`, `UNRESOLVED`, `AMBIGUOUS`, `UNKNOWN`, and `UNAVAILABLE` are legal cognitive outcomes. M4 must not fabricate a directional formation because a caller expects one.
+
+An unfinished higher-timeframe candle/formation may contribute only:
+
+```text
+status = PROVISIONAL
+authority = NONE
+```
+
+It cannot become `CONFIRMED` before the registered close.
+
+Screenshots and visual examples are research illustrations, not canonical market data. Pattern-search grammars, anchors, windows, parameter search spaces, training periods, walk-forward splits and holdouts must be frozen under B8 governance before an untouched holdout is inspected.
+
+### Source-preserved PDH opening progression
+
+The following names are preserved as **source-derived research/event vocabulary**, not automatically current runtime enum IDs:
+
+```text
+PDH_OPENING_SPIKE_REJECTION
+PDH_OPENING_DRIVE
+PDH_OPENING_DRIVE_REJECTION
+PDH_OPENING_REJECTION_CANDIDATE
+PDH_OPENING_2BAR_REJECTION
+PDH_FAILED_BREAKOUT_FADE
+PDH_BREAKOUT_PULLBACK_CONTINUATION
+```
+
+Cognitive progression:
+
+```text
+PDH_BREAK
+    ↓
+OPENING_EXPANSION
+    ├── HOLD
+    │      ↓
+    │  continuation remains viable
+    │
+    └── REJECTION
+           ↓
+       B2 rejection
+           ↓
+       B3 follow-through
+           ├── PDH holds
+           │      ↓
+           │  pullback / continuation still viable
+           │
+           └── later registered PDH failure
+                  ↓
+             failure / fade may mature
+```
+
+Critical anti-hindsight law:
+
+```text
+B3 rejection
+!=
+confirmed PDH_FAILED_BREAKOUT_FADE
+```
+
+The same early rejection sequence may still mature into `PDH_BREAKOUT_PULLBACK_CONTINUATION`. M4 must preserve both explanations until later causal evidence discriminates them.
+
+### B1 / giveback / CLV / PDH geometry — consumed evidence only
+
+When supplied by canonical receipts, M4 may reason from:
+
+```text
+B1_range
+B1_body
+upper_wick
+lower_wick
+body_to_range
+
+normalized_range_value
+normalization_basis
+normalization_version
+
+volume
+opening_RVOL
+
+open_minus_previous_close
+open_minus_PDH
+high_minus_PDH
+close_minus_PDH
+
+close_location_value
+extension_from_PDH
+gap_above_PDH
+```
+
+M4 does not calculate these values.
+
+Giveback is a typed/versioned B7 research metric. Before M4 consumes it, its identity includes at least:
+
+```text
+giveback_value
+giveback_ratio
+giveback_numerator_basis
+giveback_denominator_basis
+measurement_start
+measurement_end
+available_at
+metric_version
+```
+
+The source examples `36.7%`, `35%`, `10%`, `3 ATR`, and `25% / 50% / 75%` checkpoints remain `RESEARCH_CANDIDATE` examples only.
+
+CLV is descriptive candle geometry:
+
+```text
+CLV = (Close - Low) / (High - Low)
+```
+
+Conceptually, near 1 means close near the high, near 0.5 means near the middle, and near 0 means near the low. M4 consumes canonical `close_location_value` and canonical zero-range/missingness semantics.
+
+```text
+CLV != probability
+CLV != trade direction
+CLV != confirmation by itself
+```
+
+PDH / previous-close geometry may include:
+
+```text
+previous_close
+PDH
+B1_open
+B1_high
+B1_close
+extension_from_PDH
+gap_above_PDH
+```
+
+PDH touch, wick-through, close-through, acceptance, hold, reclaim, and failure remain distinct evidence events.
+
+The source-proposed research taxonomy is retained for traceability only:
+
+```text
+Family: OPENING_LOCATION_STRUCTURE
+Context: ABOVE_PDH
+Event: EXPANSION
+Reaction: REJECTION
+Confirmation: 2_BAR_FOLLOW_THROUGH
+
+OPEN_ABOVE_PDH__EXPANSION__2BAR_REJECTION
+OPEN_ABOVE_PDH__EXPANSION__2BAR_REJECTION__PDH_HOLD
+OPEN_ABOVE_PDH__EXPANSION__2BAR_REJECTION__PDH_FAIL
+```
+
+These IDs are not claimed as implemented runtime enums unless separately registered and proven.
+
+### Memory order, adjacent ablation, and external challengers
+
+M4 consumes memory/proof receipts; it does not own historical retrieval or proof statistics.
+
+Binding order:
+
+```text
+canonical M3.3 memory
+        ↓
+prove a concrete limitation
+        ↓
+optional STUMPY challenger
+        ↓
+only if useful:
+optional bounded DTW reranker over a shortlist
+```
+
+STUMPY is not a three-candle oracle and does not replace deterministic event/context definition.
+
+The adjacent B8 proof ladder remains:
+
+```text
+A0 existing ORB
+A1 + canonical candle anatomy
+A2 + level interaction sequence
+A3 + B1/B2/B3 transition / giveback
+A4 + valid same-time RVOL / participation
+A5 + benchmark / sector / context
+A6 + B6 formation-state abstraction
+A7 + canonical M3.3 analogues
+A8 + optional STUMPY challenger
+A9 + optional bounded DTW reranking
+```
+
+Every `A[n]` must justify itself against `A[n-1]`. A rung with no repeatable unseen-data incremental value is rejected, removed, demoted, or retained research-only; it is not silently carried into M4.
+
+Any third-party challenger requires licence compatibility, PIT/causality compatibility, maintenance/dependency review, runtime suitability, deterministic/replay suitability where required, data-requirement review, and incremental OOS proof before promotion.
+
+### Fixed-`as_of` and adversarial cognitive invariants
+
+For a fixed decision time `T`:
+
+```text
+freeze at T:
+  opening receipt/hash
+  formation receipt/hash
+  anchor
+  candidate hypotheses
+  formation state
+  aliases
+  grammar_version
+  parameter_version
+  evidence lineage
+  M4 hypothesis state
+
+append later candles/outcomes
+reconstruct T
+
+required:
+  every frozen field above is identical
+
+otherwise:
+  FUTURE_DEPENDENCY_DETECTED
+```
+
+The historical analogue outcome attack is also binding:
+
+```text
+retrieve historical prefixes at T
+freeze episode_ids
+reveal/change matured future outcomes
+retrieve again at T
+
+required:
+episode_ids unchanged
+```
+
+Additional cognitive attacks include:
+
+```text
+PDH <-> PDL symmetry where semantics permit
+price x10 -> normalized geometry unchanged
+missing RVOL -> UNKNOWN, never zero
+missing PDH -> no PDH-derived event
+wick-through != close-beyond
+micro bearish pullback + 15m bullish trend + bullish session -> coexist, not false contradiction
+multiple aliases from one sequence -> one dependency family
+incomplete HTF -> PROVISIONAL, never CONFIRMED before close
+messy sequence -> NO_STABLE_FORMATION allowed
+post-T candles -> no change to anchor/window/candidates/aliases/grammar/parameter/evidence
+feature OFF -> legacy ORB/M4 semantics unchanged
+```
+
+### Stage / authority / epistemic lock
+
+Stage ownership remains:
+
+```text
+B4-F  compose causal opening/intraday views and bounded initial hypotheses
+B5    formation timeframe / N / OR-clock research
+B6    formation lifecycle/state
+B7    metric / geometry / tolerance policies
+B8    chronological incremental/OOS proof and pattern-fishing controls
+B9    M3.3-first analogue challenger research
+B10   freeze proven configuration only
+B11   dependency-aware FOR / AGAINST / UNKNOWN evidence packaging
+B12   calibrated event/horizon probability only after proof
+B13   matured outcomes
+B14   replay / adversarial / parity / release lock
+M4    cognitive deliberation over immutable receipts
+D6    FINAL_CONFLUENCE_ARBITER
+```
+
+Epistemic law:
+
+```text
+missing != neutral
+unknown != false
+unavailable != safe
+synthetic != real
+error != zero
+no_signal != unavailable
+no_output != neutral
+```
+
+Current M4 authority remains:
+
+```text
+research_only = true
+trade_allowed = false
+order_routing_enabled = false
+live_trading_blocked = true
+human_approval_required = true
+
+authority = NONE
+may_execute=false
+may_set_final_band=false
+```
+
+M4 can reason, challenge, abstain, and produce structured hypothesis/evidence receipts. It cannot route an order, execute a trade, set the final guidance band, or override D6.
+
 ## Anti-double-counting and authority
 
 Every interpretation retains source-event/dependency lineage. Correlated aliases remain correlated evidence. The formation cognition layer has no execution or final-band authority; D6 remains the sole final guidance-band authority.
