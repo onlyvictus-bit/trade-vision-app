@@ -2876,3 +2876,1214 @@ BUILD-8/B14 verification must include:
 This section is complete as a **documentation contract** only when all source-preserved items above are traceable to canonical owners and tests. It is not implementation proof. No threshold, pattern alias or taxonomy ID is promoted merely because it appears in this plan.
 
 \`authority=NONE\`, \`may_execute=false\`, \`may_set_final_band=false\`. D6 remains final authority.
+
+# 67. 2026-09-21 BUILD-4 missing-piece reconciliation
+
+Status: `APPEND_ONLY / PLAN_RECONCILIATION / NO_RUNTIME_IMPLEMENTATION / NO_SOURCE_ACTIVATION`.
+
+This section is additive to Sections 0-66. No earlier line is replaced, deleted, renumbered, weakened, or reinterpreted by this reconciliation.
+
+Audited repository state:
+
+```text
+repository = onlyvictus-bit/trade-vision-app
+branch = plan/orb-build4-d0-lock-full-plan
+pre_append_head = cc6cde6febded9276a4a47fa2ed6b2b0ffbc3936
+pre_append_blob = 61638f6cd58de2290409725dab90bda394cacac9
+pre_append_line_count = 2879
+append_only = true
+runtime_code_changed = false
+real_source_activated = false
+trading_authority_changed = false
+```
+
+The second-pass audit compared this dedicated BUILD-4 plan with the current repository versions of:
+
+- `docs/ORB_STAGE_BY_STAGE_ADVANCED_REASONING_BUILD_PLAN.md`;
+- `docs/ORB_AFRE_CANONICAL_FUTURE_BUILD_PLAN_2026-09-10.md`;
+- `docs/plans/ORB_CONTEXT_NATIVE_PLAN_V2.md`;
+- `docs/plans/ORB_STRATEGY_MEMORANDUM.md`;
+- `docs/plans/ORB_RESEARCH_ENGINE_PLAN.md`;
+- `docs/ORB_SIMPLE_FLOW.md`;
+- `docs/plans/FINAL_REQUIRED_FLOW.md`;
+- `docs/plans/ORB_TIMING_RESEARCH_V197.md`;
+- the external-review briefs;
+- `apps/api/app/orb/adaptive/derivatives.py`;
+- canonical M3.2 context-source code;
+- BUILD-0 source-readiness and requirement-audit contracts.
+
+The audit found two different gap classes:
+
+1. capabilities already present in legacy/adaptive code or another canonical plan but under-specified here;
+2. genuinely missing BUILD-4 typed facts/composition seams required to use those capabilities safely.
+
+Permanent reconciliation law:
+
+```text
+legacy calculation exists != canonical BUILD-4 owner
+public source exists != AVAILABLE_REAL_PIT
+research threshold exists != canonical truth
+derived state != observed fact
+wall != support/resistance fact
+gamma concentration != dealer positioning
+reconstructed != observed
+missing != neutral
+unknown != false
+correlated evidence != independent evidence
+B4 describes/composes/reasons
+B7 researches thresholds
+B8 proves incremental value
+B10 freezes proven policy
+B12 calibrates probability
+D6 alone sets the final guidance band
+```
+
+---
+
+## 67.1 B4-D0 required reconciliation registry
+
+Before B4-A runtime work, D0 must freeze one row for every capability below:
+
+```text
+capability_id
+requirement_source
+current_runtime_producer
+canonical_owner
+target_B4_stage
+source_readiness
+input_contracts
+output_contracts
+epistemic_level
+dependency_family
+threshold_owner
+proof_owner
+migration_action
+```
+
+Minimum inventory:
+
+```text
+FUTURES_OI_BUILDUP_5_STATE
+FUTURES_RAW_BASIS
+FUTURES_ADJUSTED_BASIS
+FUTURES_ROLLOVER
+PARTICIPANT_FII_POSITIONING
+OPTION_OI_PCR
+OPTION_CHANGE_OI_PCR
+OPTION_VOLUME_PCR
+PCR_CHANGE_OVER_TIME
+CALL_OI_WALL
+PUT_OI_WALL
+CALL_DELTA_OI_WALL
+PUT_DELTA_OI_WALL
+OI_WALL_LIFECYCLE
+INDIA_VIX_LEVEL
+INDIA_VIX_CHANGE
+ATM_IV
+ATM_IV_CHANGE
+IV_RANK
+IV_PERCENTILE
+IV_CRUSH_CONTEXT
+SKEW_25D
+SKEW_CHANGE
+TERM_STRUCTURE
+TERM_STRUCTURE_CHANGE
+TERM_STRUCTURE_ORDERING_STATE
+DELTA
+GAMMA
+VEGA
+THETA
+RHO
+VANNA
+CHARM
+ABSOLUTE_GAMMA_CONCENTRATION
+GAMMA_WALL
+GAMMA_WALL_LIFECYCLE
+SIGNED_DEALER_GEX_HYPOTHESIS
+ZERO_GAMMA_REFERENCE
+MAX_PAIN_REFERENCE
+EXPECTED_MOVE
+GIFT_NIFTY_CONTEXT
+GIFT_OPEN_DIVERGENCE
+PREOPEN_AUCTION_CONTEXT
+MARKET_BREADTH_CONTEXT
+INDEX_ALIGNMENT_CONTEXT
+SECTOR_DIVERGENCE_CONTEXT
+EVENT_VOLATILITY_INTERACTION
+CORPORATE_ACTION_ADJUSTED_GAP
+OPENING_QUALITY_RVOL
+SOURCE_INTEGRITY_RECONCILIATION
+DERIVATIVES_CHAIN_QUALITY
+```
+
+D0 must inspect current owners before new code, especially `adaptive/derivatives.py`, `orb/context.py`, BUILD-2/3, M3.1, M3.2 and retained behavior-layer OI/event proxies.
+
+Allowed migration dispositions:
+
+```text
+REUSE_CANONICAL_OWNER
+COMPOSE_UPSTREAM_FACT
+WRAP_LEGACY_FOR_SHADOW
+MIGRATE_FORMULA_TO_B4_CANONICAL_OWNER
+NEW_B4_CALCULATION_REQUIRED
+DEFER_UNTIL_SOURCE_EXISTS
+REJECT_DUPLICATE
+```
+
+Legacy adaptive thresholds such as delta-VIX +8%, IV-crush -20%, term inversion >5 vol points, PCR extremes, max-pain proximity, rollover, basis, GIFT-gap and FII-crowding thresholds remain research candidates, not BUILD-4 truth.
+
+---
+
+# 68. B4-A additions - source, baseline, publication, replay and integrity
+
+B4-A needs an explicit comparison-snapshot identity because dynamic facts cannot use an unspecified "previous" value.
+
+Candidate shared reference:
+
+```text
+OrbComparisonSnapshotRefV1
+comparison_role
+current_fact_id
+baseline_fact_id
+current_snapshot_hash
+baseline_snapshot_hash
+current_event_time
+baseline_event_time
+current_available_at
+baseline_available_at
+decision_as_of
+comparison_interval
+same_instrument
+same_contract
+same_expiry_scope
+same_strike_universe
+same_units
+same_adjustment_basis
+comparison_policy_id
+comparison_policy_version
+availability
+reason_codes[]
+```
+
+Comparison roles must distinguish at least previous-session close, previous available snapshot, pre-event snapshot and fixed registered intraday baseline.
+
+Additional explicit B4-A source families:
+
+- India VIX;
+- GIFT Nifty / registered cross-market reference;
+- FII/participant derivatives reports;
+- option-chain current and historical PIT snapshots;
+- pre-open auction;
+- event/results/macro/corporate-action sources;
+- M3.2 breadth/index/sector sources;
+- market-status/halt/special-session facts where not already owned by BUILD-2;
+- optional PIT news;
+- optional depth/order-book sources.
+
+Publication-time law for reports:
+
+```text
+report_trade_date
+published_at
+available_at
+received_at
+knowledge_cutoff
+decision_as_of
+```
+
+An EOD FII/participant report cannot be used as a 09:30 same-session fact merely because its trade date is the same.
+
+A current API/page does not prove historical PIT readiness. For every external source record separately:
+
+```text
+live_current_available
+historical_snapshots_available
+historical_timestamp_quality
+publication_timing_reconstructable
+revision_history_reconstructable
+licence_usage_acceptable
+fixture_captured
+```
+
+Reuse BUILD-0 readiness states only:
+
+```text
+COMPUTABLE_LOCAL
+NEEDS_VERSIONED_FILE
+NEEDS_EXTERNAL_FEED
+AVAILABLE_REAL_PIT
+UNAVAILABLE
+NOT_APPLICABLE
+ERROR
+```
+
+### 68.1 Source-integrity / reconciliation receipt
+
+Add or reuse an upstream equivalent of:
+
+```text
+OrbSourceIntegrityReceiptV1
+fact_family
+instrument_identity
+session_id
+primary_source_id
+secondary_source_id
+primary_snapshot_hash
+secondary_snapshot_hash
+comparison_policy_id
+same_identity
+same_effective_time
+same_units
+same_adjustment_basis
+same_revision_basis
+same_session_phase
+comparison_result
+  MATCH
+  WITHIN_REGISTERED_TOLERANCE
+  CONFLICT
+  NOT_COMPARABLE
+  SECONDARY_UNAVAILABLE
+  RECONCILIATION_PENDING
+  ERROR
+reconciled_at
+available_at
+decision_as_of
+reason_codes[]
+integrity_hash
+```
+
+This explicitly reconciles the old CTX-02 EOD-reconciliation and UNIV-03 dual-source mismatch requirements.
+
+Rules:
+
+- later EOD truth may flag an earlier data-quality issue but cannot rewrite the old `AS_KNOWN_THEN` receipt;
+- `AS_REVISED_NOW` must be explicit;
+- non-comparable sources are never averaged;
+- comparable disagreement is `CONFLICT`;
+- secondary unavailable does not prove primary correct.
+
+---
+
+# 69. B4-B additions - futures, five-state OI, participant positioning and basis
+
+Formalize the existing full price/OI taxonomy:
+
+```text
+LONG_BUILDUP
+SHORT_BUILDUP
+SHORT_COVERING
+LONG_UNWINDING
+FLAT_OR_AMBIGUOUS
+```
+
+Required facts:
+
+```text
+contract_identity
+comparison_contract_identity
+price_current
+price_baseline
+price_delta
+price_delta_pct
+oi_current
+oi_baseline
+oi_delta
+oi_delta_pct
+comparison_interval
+current_snapshot_hash
+baseline_snapshot_hash
+available_at
+calculation_version
+availability
+```
+
+Contract mismatch/roll mismatch invalidates the classification; it does not manufacture a state.
+
+### 69.1 Participant/FII positioning
+
+Candidate contract:
+
+```text
+OrbParticipantPositioningV1
+participant_type
+instrument_family
+instrument_scope
+long_oi
+short_oi
+net_oi
+long_pct
+short_pct
+long_short_ratio
+report_trade_date
+published_at
+available_at
+decision_as_of
+source_id
+source_version
+source_snapshot_hash
+availability
+quality
+```
+
+FII/index-futures positioning is market/crowding context, not stock-specific ownership and not an independent vote when multiple fields share the same report.
+
+### 69.2 Basis and rollover
+
+Keep raw and adjusted basis side by side:
+
+```text
+raw_basis_points
+raw_basis_bps
+carry_adjustment_bps
+dividend_adjustment_bps
+other_registered_adjustment_bps
+adjusted_basis_bps
+adjustment_fact_ids[]
+adjustment_policy_id
+adjustment_policy_version
+```
+
+Rollover must bind exact front/next contract identities, OI values, numerator/denominator, formula/version and comparison time. Historical rollover/basis thresholds stay downstream research candidates.
+
+---
+
+# 70. B4-C additions - PCR dynamics, typed OI walls and chain quality
+
+PCR remains three separate facts:
+
+```text
+OI_PCR
+CHANGE_OI_PCR
+VOLUME_PCR
+```
+
+PCR change must additionally preserve:
+
+```text
+pcr_type
+current_pcr
+baseline_pcr
+pcr_change_abs
+pcr_change_pct
+current_expiry_scope
+baseline_expiry_scope
+current_strike_universe_id
+baseline_strike_universe_id
+comparison_interval
+current_snapshot_hash
+baseline_snapshot_hash
+availability
+```
+
+Day-over-day and intraday changes are different comparison policies.
+
+### 70.1 Typed OI walls
+
+Candidate contract:
+
+```text
+OrbOptionPositioningWallV1
+wall_type
+  CALL_OI_WALL
+  PUT_OI_WALL
+  CALL_DELTA_OI_WALL
+  PUT_DELTA_OI_WALL
+underlying_identity
+expiry
+strike
+option_side
+oi
+delta_oi
+concentration_share
+rank_within_scope
+strike_universe_id
+underlying_reference
+distance_points
+distance_pct
+distance_atr
+first_observed_at
+last_observed_at
+observation_count
+source_snapshot_hash
+available_at
+calculation_version
+availability
+quality
+```
+
+Semantic law:
+
+```text
+OI wall = positioning concentration fact
+OI wall != support fact
+OI wall != resistance fact
+OI wall != pin fact
+OI wall != reversal fact
+```
+
+### 70.2 Wall lifecycle
+
+When comparable sequential chains exist, model:
+
+```text
+CREATED
+PERSISTING
+STRENGTHENING
+WEAKENING
+SHIFTED
+REMOVED
+UNKNOWN
+```
+
+A missing/partial current chain yields unknown/unavailable, not removed.
+
+Track previous/current wall id, strike shift, OI change, concentration change, comparison interval and both snapshot hashes.
+
+### 70.3 Chain-quality receipt
+
+Advanced option facts must carry a chain-quality receipt including expected/observed expiries and strikes, paired call/put coverage, missing OI/volume, stale/crossed quotes, invalid/duplicate contracts, coverage percentage and freshness.
+
+A thin/partial chain may be descriptive but cannot silently support high-precision walls, surfaces, max pain or gamma concentration.
+
+---
+
+# 71. B4-D additions - delta VIX, IV change/crush, dynamic surface and higher-order Greeks
+
+### 71.1 India VIX change
+
+Separate VIX level from change:
+
+```text
+vix_value
+baseline_vix_value
+vix_change_abs
+vix_change_pct
+baseline_role
+baseline_event_time
+baseline_available_at
+current_event_time
+current_available_at
+baseline_snapshot_hash
+current_snapshot_hash
+comparison_policy_id
+availability
+```
+
+The +8% historical rule is a research candidate only.
+
+### 71.2 IV change / crush
+
+Preserve:
+
+```text
+atm_iv
+reference_atm_iv
+iv_change_abs
+iv_change_pct
+reference_role
+reference_event_id
+reference_time
+current_time
+current_expiry_scope
+reference_expiry_scope
+current_moneyness_or_delta_policy
+reference_moneyness_or_delta_policy
+current_snapshot_hash
+reference_snapshot_hash
+availability
+```
+
+Possible inferred labels such as IV expansion/compression/crush candidate remain interpretations, not direction.
+
+### 71.3 Term structure
+
+Separate the raw comparable spread/order from a thresholded inversion candidate.
+
+```text
+near_expiry
+far_expiry
+near_dte
+far_dte
+comparison_delta_or_moneyness
+near_iv
+far_iv
+spread_vol_points
+ordering_state
+  NEAR_ABOVE_FAR
+  NEAR_EQUAL_FAR
+  NEAR_BELOW_FAR
+  UNKNOWN
+comparison_policy_id
+availability
+```
+
+A historical ">5 vol points" inversion threshold is not part of the fact definition.
+
+### 71.4 Dynamic surface
+
+Where causal comparable snapshots exist, allow:
+
+```text
+delta_atm_iv
+delta_25d_skew
+delta_term_structure
+delta_expected_move
+```
+
+Each must carry baseline/current snapshot identity and comparable-expiry/moneyness policy.
+
+### 71.5 Greeks
+
+The existing Delta/Gamma/Vega/Theta/Rho plan is extended explicitly with Vanna and Charm because the current adaptive implementation already carries them and older plans preserve them as experimental.
+
+Per-option Vanna/Charm must preserve model/source, units, contract identity, timestamps and quality. Aggregates remain experimental/ALERT_ONLY until B8 proof.
+
+Vomma/Volga may be retained as `OPTIONAL_RESEARCH_CANDIDATE`. Speed, Zomma, Color, Veta, Ultima and other higher-order Greeks do not block B4 CODE GREEN.
+
+Optional IV-vs-realized-volatility relationships also remain challengers, not required truth.
+
+---
+
+# 72. B4-E additions - gamma walls, zero gamma and dynamic derivatives disagreement
+
+### 72.1 Gamma concentration wall
+
+Candidate contract:
+
+```text
+OrbGammaConcentrationLevelV1
+underlying_identity
+expiry_scope
+strike
+option_side_scope
+absolute_gamma_exposure
+concentration_share
+rank_within_scope
+gamma_source_or_model_id
+multiplier_basis
+underlying_reference
+distance_points
+distance_pct
+distance_atr
+chain_quality_receipt_id
+source_fact_ids[]
+available_at
+calculation_version
+availability
+quality
+```
+
+Keep separate:
+
+```text
+CALL_GAMMA_CONCENTRATION
+PUT_GAMMA_CONCENTRATION
+ABSOLUTE_GAMMA_WALL
+```
+
+Gamma concentration is not dealer sign.
+
+### 72.2 Signed GEX
+
+```text
+ABSOLUTE_GAMMA_CONCENTRATION = may be locally derived
+SIGNED_DEALER_GEX_HYPOTHESIS = requires explicit sign model/input
+```
+
+Open interest alone cannot infer dealer long/short gamma. Sign-model identity/version/assumptions must participate in the hash.
+
+### 72.3 Zero gamma
+
+A zero-gamma-style reference requires an explicit signed-exposure model, root-finding domain, interpolation method, numerical tolerance, source snapshot and quality state. If signed exposure is unavailable, zero gamma is unavailable.
+
+Never select an arbitrary nearest strike and call it zero gamma.
+
+### 72.4 Dynamic walls/exposures
+
+Comparable snapshots may describe wall/gamma creation, strengthening, weakening, shift and removal. Missing current data cannot mean removal.
+
+Aggregate Vanna/Charm exposure may be carried as experimental context with explicit aggregation formula/version and no direct direction authority.
+
+Max pain and expected move remain deterministic references with method identity. Movement/change may be described only when baseline/current snapshots are comparable.
+
+---
+
+# 73. B4-F additions - GIFT, pre-open, breadth, index/sector, corporate actions and opening quality
+
+### 73.1 GIFT Nifty
+
+Candidate context:
+
+```text
+GiftNiftyContextV1
+contract_identity
+expiry
+last_price
+gift_reference_time
+nse_previous_reference_id
+nse_previous_reference
+gift_implied_gap_points
+gift_implied_gap_pct
+gift_gap_atr
+nse_preopen_iep
+nse_open
+gift_to_iep_divergence_points
+gift_to_iep_divergence_pct
+gift_to_open_divergence_points
+gift_to_open_divergence_pct
+available_at
+freshness
+source_snapshot_hash
+availability
+```
+
+GIFT is pre-open/cross-market context, not a prediction.
+
+### 73.2 NSE pre-open auction
+
+If an approved PIT source exists, preserve:
+
+```text
+PreOpenAuctionContextV1
+snapshot_time
+auction_phase
+previous_close
+iep
+ieq
+indicative_imbalance_qty
+best_bid
+best_ask
+final_preopen_price
+final_preopen_volume
+preopen_gap_points
+preopen_gap_pct
+preopen_gap_atr
+preopen_imbalance_ratio
+source_snapshot_hash
+available_at
+freshness
+availability
+```
+
+Historical replay requires captured historical auction snapshots; the current pre-open page cannot reconstruct an old decision.
+
+### 73.3 Market breadth
+
+M3.2 remains generic breadth owner. B4-F composes an approved receipt such as:
+
+```text
+advancing_count
+declining_count
+unchanged_count
+advance_decline_ratio
+advance_decline_net
+sector_advancers
+sector_decliners
+pct_universe_above_vwap
+pct_universe_above_open
+pct_universe_above_orh
+pct_universe_below_orl
+breadth_universe_version
+breadth_available_at
+availability
+```
+
+Derived breadth percentages require a causally frozen universe and same-time per-symbol facts. Missing breadth is unavailable, not neutral.
+
+### 73.4 Index alignment / sector divergence
+
+B4-F composes M3.2 benchmark/sector receipts with canonical OR/VWAP/structure facts. Versioned relationship states may include:
+
+```text
+INDEX_ALIGNED
+INDEX_CONFLICT
+INDEX_INSIDE_RANGE
+SECTOR_ALIGNED
+SECTOR_DIVERGENT
+UNKNOWN
+```
+
+Actions such as veto/half-size remain downstream research policy.
+
+### 73.5 Corporate-action adjusted opening gap
+
+The raw observed gap and economically adjusted gap must remain distinct.
+
+Candidate composition:
+
+```text
+OrbCorporateActionGapContextV1
+instrument_identity
+session_date
+raw_previous_reference_id
+raw_previous_reference_value
+current_open_fact_id
+current_open
+raw_gap_points
+raw_gap_pct
+corporate_action_event_id
+corporate_action_type
+corporate_action_effective_date
+corporate_action_amount
+corporate_action_currency
+corporate_action_adjustment_basis
+corporate_action_source_receipt_id
+corporate_action_available_at
+adjusted_reference_value
+adjusted_gap_points
+adjusted_gap_pct
+adjustment_applied
+adjustment_reason_codes[]
+source_fact_ids[]
+calculation_version
+availability
+quality
+snapshot_hash
+```
+
+No dividend/split/bonus adjustment may be guessed from price behavior. Missing corporate-action data is not "no action".
+
+### 73.6 Event/calendar/expiry/market-status temporal state
+
+Candidate composition:
+
+```text
+OrbEventTemporalContextV1
+event_id
+event_type
+instrument_scope[]
+market_scope[]
+source_receipt_id
+scheduled_at
+announced_at
+starts_at
+ends_at
+result_available_at
+cancelled_at
+revised_at
+available_at
+decision_as_of
+session_relation
+  PRE_EVENT
+  EVENT_WINDOW
+  POST_EVENT
+  COMPLETED_RESULT_AVAILABLE
+  CANCELLED
+  UNKNOWN
+market_status
+  NORMAL_SESSION
+  SPECIAL_SESSION
+  TRADING_HALT
+  MARKET_WIDE_CIRCUIT
+  EXCHANGE_CLOSED
+  UNKNOWN
+expiry_relation
+  NON_EXPIRY
+  WEEKLY_EXPIRY
+  MONTHLY_EXPIRY
+  POST_EXPIRY_SESSION
+  ROLL_WINDOW
+  UNKNOWN
+  NOT_APPLICABLE
+availability
+quality
+reason_codes[]
+context_hash
+```
+
+BUILD-2 remains calendar/contract identity owner where applicable. No weekday-memory expiry rules.
+
+This enables causal combinations such as pre-result+IV-rank, post-result+IV-change, MPC+VIX change, budget+surface change and expiry+gamma concentration without making those combinations commands.
+
+### 73.7 Opening-quality / RVOL context
+
+The dedicated B4 plan must bind same-time-bucket RVOL and first-bar quality because the cross-plans preserve first-bar anomaly and RVOL research.
+
+Candidate composition:
+
+```text
+OrbOpeningQualityContextV1
+instrument_identity
+session_id
+formation_policy_id
+bar_identity
+bar_open_time
+bar_close_time
+decision_as_of
+bar_range
+bar_volume
+bar_trade_count_if_available
+bar_value_if_available
+same_time_bucket_id
+baseline_window_sessions
+baseline_cutoff
+baseline_universe_version
+baseline_range_stat
+baseline_volume_stat
+baseline_value_stat_if_available
+baseline_sample_count
+baseline_independent_session_count
+range_ratio
+volume_ratio
+volume_zscore_if_defined
+value_ratio_if_defined
+rvol
+preopen_print_overlap_state
+missing_volume_state
+zero_volume_observed
+opening_quality_state
+source_fact_ids[]
+calculation_version
+availability
+quality
+context_hash
+```
+
+The baseline excludes current/future sessions. Zero observed volume != unavailable volume. Historical thresholds such as z>4, range>2x, RVOL>=1.5 or RVOL<1.0 remain research candidates.
+
+### 73.8 News shock and microstructure
+
+Observed volatility/price shock may exist without an attributed news cause. Without a PIT news source, `NEWS_CAUSE=UNKNOWN/UNAVAILABLE`.
+
+Order-book/depth/microprice/queue imbalance remain `OPTIONAL_RESEARCH_CANDIDATE / NEEDS_EXTERNAL_FEED`; never simulate them from OHLCV and call them observed.
+
+Universe/tradeability facts such as F&O ban, ASM/GSM/T2T, price band, liquidity and spread remain BUILD-1/upstream-owned and are only consumed by B4.
+
+---
+
+# 74. Exact connection map for the reconciled capabilities
+
+| Capability | Canonical producer/owner | B4 seam | Purpose | Must not do |
+|---|---|---|---|---|
+| source readiness | BUILD-0 | B4-A consumes | honest source state | create second readiness enum |
+| instrument/contract/expiry | BUILD-2 | B4-B/C/D/E/F consume | exact identity | infer from symbol/weekday |
+| D-1 close/settlement | BUILD-3 | B4-B/F consume | causal baseline | daily-resample substitute |
+| price/ATR/levels/VWAP | M3.1 | B4-F consumes | normalize/location | duplicate calculations |
+| index/sector/breadth | M3.2 | B4-F composes | wider-market context | parallel generic owner |
+| memory/analogues | M3.3 | B4-F bounded challenger | historical comparison | fabricate memory |
+| five-state OI | B4-B | futures calculator | participation relationship | infer participant identity |
+| FII/participant | B4-B from B4-A | futures calculator | crowding/regime | use unpublished future report |
+| PCR/OI walls | B4-C | option-chain calculator | positioning/concentration | support/resistance fact |
+| VIX/IV/skew/term/Greeks | B4-D | volatility calculator | volatility state | hard-code old thresholds |
+| gamma/GEX/max pain/EM | B4-E | advanced calculator | advanced derivatives context | infer dealer sign from OI |
+| GIFT/pre-open | B4-F from B4-A | world composer | opening context | prediction |
+| corporate-action gap | B4-F | world composer | distinguish mechanical gap | overwrite raw gap |
+| event/expiry/status | BUILD-2 + B4-A | B4-F composer | temporal applicability | trade/exit command |
+| RVOL/opening quality | canonical bars + PIT baseline | B4-F composer | opening participation quality | threshold as fact |
+| proof | BUILD-8 | outside B4 | incremental value | B4 self-promotion |
+| calibrated probability | BUILD-12 | outside B4 | calibrated event/horizon probability | B4 raw confidence |
+| final band | D6 | outside B4 | sole arbitration | B4 override |
+
+Preferred bounded package remains:
+
+```text
+apps/api/app/orb/context_intelligence/
+    __init__.py
+    contracts.py
+    sources.py
+    futures.py
+    option_chain.py
+    volatility.py
+    advanced.py
+    world.py
+    hypotheses.py
+```
+
+Do not add provider-specific network adapters until a source is approved.
+
+---
+
+# 75. Archived 50-row decision-table coverage map
+
+This table freezes ownership only. Historical thresholds/actions remain research candidates.
+
+| # | Historical condition | Fact owner / B4 responsibility | Policy/proof owner |
+|---:|---|---|---|
+| 1 | VIX coma | B4-D VIX fact | B7/B8/B10 |
+| 2 | VIX normal | B4-D VIX fact | B7/B8/B10 |
+| 3 | VIX elevated | B4-D VIX fact | B7/B8/B10 |
+| 4 | VIX high | B4-D VIX fact | B7/B8/B10 |
+| 5 | VIX kill zone | B4-D VIX fact | B7/B8/B10 |
+| 6 | VIX crisis | B4-D VIX fact | B7/B8/B10 |
+| 7 | delta-VIX shock | B4-D current+baseline | B7/B8/B10 |
+| 8 | OR too wide | registered OR + M3.1 ATR; B4 composes | B5/B7/B8 |
+| 9 | OR wide | registered OR + M3.1 ATR; B4 composes | B5/B7/B8 |
+| 10 | OR normal | registered OR + M3.1 ATR; B4 composes | B5/B7/B8 |
+| 11 | OR narrow | registered OR + M3.1 ATR; B4 composes | B5/B7/B8 |
+| 12 | compression | M3.1/B4 world | B7/B8 |
+| 13 | first-bar anomaly | B4-F opening-quality fact | B5/B7/B8 |
+| 14 | OR straddles PDC | BUILD-3 PDC + registered OR | B6/B7/B8 |
+| 15 | gap extreme | B4-F gap facts | B7/B8 |
+| 16 | gap moderate | B4-F gap facts | B7/B8 |
+| 17 | flat open | B4-F gap facts | B7/B8 |
+| 18 | GIFT/open divergence | B4-F fact | B7/B8 |
+| 19 | index gap extreme | B4-F GIFT/index fact | B7/B8 |
+| 20 | ex-dividend | B4-A action + adjusted gap | B7/B8 |
+| 21 | Nifty aligned | M3.2 + B4-F relationship | B7/B8 |
+| 22 | Nifty conflict | M3.2 + B4-F relationship | B7/B8 |
+| 23 | Nifty mid-range | M3.2 + canonical OR/VWAP | B7/B8 |
+| 24 | sector divergence | M3.2 + B4-F relationship | B7/B8 |
+| 25 | volume pass | B4-F RVOL fact | B7/B8 |
+| 26 | volume fail | B4-F RVOL fact | B7/B8 |
+| 27 | climax/no follow-through | causal bars/volume exposed to B4 | B6/B7/B13 |
+| 28 | post-break dry-up | causal bars/volume exposed to B4 | B6/B7/B13 |
+| 29 | early signal | BUILD-2 session + B6 signal time | B5/B6/B7 |
+| 30 | prime window | BUILD-2 session + B6 signal time | B5/B6/B7 |
+| 31 | late window | BUILD-2 session + B6 signal time | B5/B6/B7 |
+| 32 | past morning cutoff | BUILD-2 session + B6 signal time | B5/B6/B7 |
+| 33 | time stop | BUILD-2 session clock; no B4 exit authority | B7/B13 |
+| 34 | result day | B4-F event temporal fact | B7/B8 |
+| 35 | result D-1 | B4-F event temporal fact | B7/B8 |
+| 36 | RBI/MPC | B4-F event temporal fact | B7/B8 |
+| 37 | Budget/election | B4-F event temporal fact | B7/B8 |
+| 38 | weekly expiry | BUILD-2 expiry + B4-F relation | B7/B8 |
+| 39 | monthly stock expiry | BUILD-2 expiry + B4-F relation | B7/B8 |
+| 40 | PCR extreme | B4-C PCR fact | B7/B8 |
+| 41 | max-pain proximity | B4-E reference | B7/B8 |
+| 42 | OI wall at target | B4-C wall/distance fact | B7/B8/B10 |
+| 43 | basis extreme | B4-B adjusted basis | B7/B8 |
+| 44 | FII crowding | B4-B participant fact | B7/B8 |
+| 45 | F&O ban | BUILD-1; B4 consumes | B1/B6/D6 policy |
+| 46 | ASM/GSM/T2T | BUILD-1; B4 consumes | B1/B6/D6 policy |
+| 47 | narrow circuit band | BUILD-1/2; B4 consumes | B1/B6/D6 policy |
+| 48 | illiquidity | BUILD-1 liquidity/spread; B4 consumes | B1/B7/D6 policy |
+| 49 | chop signature | canonical failed-break/structure events; B4 composes | B6/B7/B8 |
+| 50 | edge decay/sample | B8/B13; no B4 ownership | B8/B13/B10 |
+
+Law:
+
+```text
+FACT PRESENT != RULE PROVEN
+RULE PRESERVED != RULE ACTIVE
+ACTION TEXT != BUILD-4 AUTHORITY
+```
+
+---
+
+# 76. Restored Top-10 coverage
+
+| Rank | Historical addition | Canonical BUILD-4 seam |
+|---:|---|---|
+| 1 | event-calendar gate | B4-A source + B4-F event facts; policy downstream |
+| 2 | universe hygiene | BUILD-1 owner; B4 consumes |
+| 3 | session VWAP + side veto | M3.1 VWAP + B4-F relation; veto downstream |
+| 4 | ex-dividend gap adjustment | B4-A corporate action + B4-F adjusted gap |
+| 5 | Nifty alignment | M3.2 + B4-F relation |
+| 6 | VIX-scaled buffers | B4-D VIX fact; buffer policy downstream |
+| 7 | conditional re-entry | B6/B7; B4 context only |
+| 8 | OI-wall capping + expiry pinning | B4-C/E facts; cap/pin policy downstream |
+| 9 | RVOL filter | canonical volume + B4-F RVOL fact |
+| 10 | expectancy monitor + multiple-testing hygiene | B8/B13; no B4 self-promotion |
+
+---
+
+# 77. Source-readiness additions
+
+Default planning state until separately proven:
+
+| Capability/source | Planning readiness |
+|---|---|
+| India VIX intraday | NEEDS_EXTERNAL_FEED |
+| GIFT Nifty | NEEDS_EXTERNAL_FEED |
+| current option chain | NEEDS_EXTERNAL_FEED |
+| historical intraday option chain | NEEDS_EXTERNAL_FEED |
+| FII/participant EOD report | NEEDS_VERSIONED_FILE unless stronger approved feed |
+| same-session participant positioning | UNAVAILABLE unless independently proven |
+| pre-open auction current | NEEDS_EXTERNAL_FEED |
+| historical pre-open auction | NEEDS_VERSIONED_FILE or NEEDS_EXTERNAL_FEED |
+| breadth | NEEDS_EXTERNAL_FEED unless approved M3.2 source already active |
+| corporate actions/dividends | NEEDS_VERSIONED_FILE unless approved PIT feed |
+| event/results calendar | NEEDS_VERSIONED_FILE or approved feed |
+| PIT news | NEEDS_EXTERNAL_FEED |
+| order book/depth | NEEDS_EXTERNAL_FEED / optional challenger |
+| OI/PCR/wall calculators | COMPUTABLE_LOCAL only after causal source admission |
+| VIX/IV/skew/term changes | COMPUTABLE_LOCAL only after causal current+baseline admission |
+| gamma wall/max pain/expected move | COMPUTABLE_LOCAL only with required chain/model inputs |
+
+No row above activates a real source by this documentation commit.
+
+---
+
+# 78. Additional B4-LOCK tests
+
+Add to Sections 41-50:
+
+### Source/baseline/PIT
+- current and baseline snapshots both satisfy available_at <= decision_as_of;
+- contract/expiry/strike-universe mismatch rejects dynamic comparisons;
+- EOD participant report cannot appear intraday before publication;
+- current webpage/API cannot impersonate historical PIT data;
+- comparable source disagreement yields CONFLICT, not averaging;
+- later EOD reconciliation cannot rewrite AS_KNOWN_THEN.
+
+### Futures/participant
+- all four directional price/OI combinations plus flat/ambiguous;
+- roll mismatch rejection;
+- zero OI != unavailable;
+- FII report timing and index-vs-stock applicability;
+- raw and adjusted basis both preserved.
+
+### Option chain/walls
+- OI_PCR/change-OI-PCR/volume-PCR remain distinct;
+- PCR change requires matching PCR type/scope;
+- partial chain degrades wall/surface quality;
+- wall created/persisting/strengthening/weakening/shifted/removed/unknown;
+- missing current chain cannot create REMOVED;
+- deterministic wall tie policy.
+
+### Volatility/Greeks
+- delta VIX baseline identity;
+- IV change/crush current/reference comparability;
+- raw term ordering separate from threshold inversion;
+- skew/term/ATM-IV dynamic comparisons;
+- Vanna/Charm source/model/unit identity;
+- unstable/non-finite higher-order Greek remains error/unavailable.
+
+### Advanced derivatives
+- gamma wall distinct from OI wall;
+- dealer-signed GEX unavailable without explicit sign model;
+- zero gamma unavailable without signed exposure/root method;
+- max pain remains reference, not magnet fact;
+- expected-move method identity preserved.
+
+### Broader context
+- stale GIFT degrades/invalidates by source policy;
+- GIFT remains context, not predictive output;
+- pre-open IEP/IEQ field-level missingness;
+- current pre-open page cannot reconstruct historical auction state;
+- breadth universe/version participates in identity/hash;
+- index/sector/breadth descendants sharing ancestry do not multiply votes;
+- raw gap remains preserved beside corporate-action-adjusted gap;
+- future corporate-action knowledge excluded;
+- event scheduled vs result available distinguished;
+- weekly/monthly/post-expiry uses BUILD-2 calendar identity;
+- weekday-memory expiry inference rejected;
+- same-time RVOL baseline excludes current/future session;
+- zero observed volume distinct from unavailable volume;
+- first-bar anomaly thresholds are absent from fact calculator.
+
+### Coverage/authority
+- all 50 archived rows have owner/disposition;
+- all Top-10 items have owner/disposition;
+- no B4 fact/action sets final band;
+- no threshold promoted merely by this reconciliation;
+- no real source promoted merely by this reconciliation;
+- feature OFF/shadow migration preserves legacy behavior.
+
+---
+
+# 79. Implementation priority after reconciliation
+
+P0 - reconcile existing/project-required semantics first:
+
+1. five-state OI;
+2. FII/participant positioning;
+3. GIFT context;
+4. delta VIX;
+5. ATM-IV change/crush;
+6. raw term ordering;
+7. Vanna/Charm;
+8. adjusted basis;
+9. PCR change;
+10. GIFT/open divergence;
+11. corporate-action adjusted gap;
+12. source-integrity receipt;
+13. explicit readiness rows;
+14. shadow mapping from adaptive derivatives.
+
+P1 - high-value missing ORB context contracts:
+
+1. typed call/put OI walls;
+2. wall lifecycle/movement;
+3. gamma walls;
+4. option-chain quality;
+5. breadth composition;
+6. pre-open auction;
+7. dynamic IV/skew/term/expected-move;
+8. index/sector relationships;
+9. event temporal state;
+10. same-time RVOL/opening quality;
+11. dependency-family wiring.
+
+P2 - challengers only:
+
+- Vomma/Volga;
+- IV-vs-realized-volatility;
+- richer options-flow features;
+- order-book/depth/microprice;
+- wider cross-asset macro features;
+- additional higher-order Greeks.
+
+P2 does not block B4 CODE GREEN unless a newer canonical source promotes one.
+
+---
+
+# 80. Completion-receipt extension
+
+Append these fields to the existing B4-LOCK receipt:
+
+```text
+APPEND_ONLY_RECONCILIATION_RESULT
+AUDITED_PRE_APPEND_HEAD
+AUDITED_PRE_APPEND_BLOB
+AUDITED_PRE_APPEND_LINE_COUNT
+EXISTING_LINE_DELETIONS
+EXISTING_LINE_MODIFICATIONS
+LEGACY_ADAPTIVE_RECONCILIATION_RESULT
+LEGACY_THRESHOLD_PROMOTION_COUNT
+FIVE_STATE_OI_RESULT
+PARTICIPANT_POSITIONING_RESULT
+GIFT_CONTEXT_RESULT
+PREOPEN_CONTEXT_RESULT
+BREADTH_OWNER_RESULT
+CORPORATE_ACTION_GAP_RESULT
+EVENT_TEMPORAL_RESULT
+OPENING_QUALITY_RVOL_RESULT
+SOURCE_INTEGRITY_RESULT
+OI_WALL_RESULT
+OI_WALL_LIFECYCLE_RESULT
+GAMMA_WALL_RESULT
+GAMMA_SIGN_MODEL_BOUNDARY_RESULT
+DELTA_VIX_RESULT
+IV_CHANGE_CRUSH_RESULT
+TERM_STRUCTURE_THRESHOLD_SEPARATION_RESULT
+DYNAMIC_VOL_SURFACE_RESULT
+VANNA_CHARM_RESULT
+PCR_CHANGE_RESULT
+CHAIN_QUALITY_RESULT
+INDEX_SECTOR_COMPOSITION_RESULT
+SOURCE_PUBLICATION_TIMING_RESULT
+SOURCE_HISTORICAL_PIT_RESULT
+DECISION_TABLE_50_ROW_COVERAGE
+TOP10_COVERAGE
+DEPENDENCY_FAMILY_NO_DOUBLE_COUNT_RESULT
+OPTIONAL_P2_FEATURES_ACTIVATED
+REAL_SOURCE_ACTIVATION_PER_CAPABILITY
+```
+
+For this documentation-only append:
+
+```text
+EXISTING_LINE_DELETIONS = 0
+EXISTING_LINE_MODIFICATIONS = 0
+LEGACY_THRESHOLD_PROMOTION_COUNT = 0
+RUNTIME_CODE_CHANGED = NO
+REAL_SOURCE_ACTIVATED = NO
+TRADING_AUTHORITY_CHANGED = NO
+```
+
+Final reconciliation principle:
+
+```text
+MORE DATA DOES NOT CREATE MORE AUTHORITY.
+MORE FEATURES DO NOT CREATE MORE INDEPENDENT EVIDENCE.
+A SOURCE THAT EXISTS IS NOT AUTOMATICALLY PIT-READY.
+A LEGACY CALCULATION THAT EXISTS IS NOT AUTOMATICALLY CANONICAL.
+A THRESHOLD THAT WAS ONCE USED IS NOT AUTOMATICALLY PROVEN.
+MISSING IS NOT NEUTRAL.
+UNKNOWN IS NOT FALSE.
+UNAVAILABLE IS NOT SAFE.
+RECONSTRUCTED IS NOT OBSERVED.
+CORRELATED EVIDENCE IS NOT INDEPENDENT EVIDENCE.
+B4 DESCRIBES AND REASONS; B8 PROVES; B12 CALIBRATES; D6 DECIDES.
+```
