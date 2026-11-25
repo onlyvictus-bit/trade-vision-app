@@ -2997,6 +2997,109 @@ may_set_final_band=false
 
 M4 can reason, challenge, abstain, and produce structured hypothesis/evidence receipts. It cannot route an order, execute a trade, set the final guidance band, or override D6.
 
+## ORB cognitive completeness bridge - 2026-11-25 (additive; source-bound design)
+
+**Status: DOCUMENTED / TARGET_REQUIRED, not implementation proof.** This bridge supplements the preceding 2026-09-19 cognitive reconciliation; it does not replace any earlier section, change the B4/B6/M3/M4 owner boundaries, or authorize execution. Source: `ORB_BUILD_CHANGE.txt` at commit `8ba2de96c875b02defe8f3645acbf82584f830b8`, blob `cde19d0859cc84a87f4672a58e218cea84401b61`; FORM contract: `ORB_INTRADAY_FORMATION_INTELLIGENCE_EXTENSION_PLAN_2026-09-19.md`; detailed build ownership: `ORB_BUILD4_CONTEXT_DERIVATIVES_HYPOTHESIS_FULL_BUILD_PLAN_2026-09-17.md`, Sections 64-80 at planning head `d15bb21d2376e1e9693974a9b1caa21a5f0b896c`. Source examples and candidate field names below are not claims of existing runtime schemas. Where older examples differ, the current canonical-owner, PIT, source-readiness and D6-only authority rules govern; historical text is retained.
+
+### 1. Opening-prefix receipt validation and evidence routing
+
+For `OrbOpeningSequenceViewV1`, M4 consumes B4-F's bounded composition over D2 closed bars and existing M3.1 morphology/structure/level receipts, B1 candidate identity, B2 session/instrument/contract/calendar identity and B3 typed prior-session references. M4 does not reconstruct missing bars, create a second raw fact producer, infer the session from symbol or weekday, or privately repair a receipt. (ORB source L1-13, L63-167, L299-481, L519-629.)
+
+Preserve the source-proposed prefix receipt fields, or verified equivalent fields from the canonical contract:
+
+```text
+expected_prefix_bars
+observed_prefix_bars
+all_bars_closed
+contiguous
+duplicate_free
+revision_free
+source_consistent
+completeness_state
+```
+
+Each B1/B2/B3 reference carries the canonical anatomy/source hash, exact instrument/contract/session, source ID and revision, source/formation timeframes, session anchor/resample version, bar open/close and availability (the source proposes `bar_open_ns`, `bar_close_ns` and `available_at`, with `session_anchor`, `aggregation_version` and `source_snapshot_hash`), plus the registered OR start/lock and phase. `revision_free` describes source-proposed quality evidence; do not reinterpret it as a ban on versioned corrections. Require revision-consistent identity at the recorded cutoff. `AVAILABLE`, `PARTIAL`, `INSUFFICIENT`, `STALE`, `INVALID` and `UNKNOWN` remain distinct source/receipt states. Map them explicitly to existing epistemic states, never coerce a bad receipt into neutral evidence. If the canonical owner lacks a required field or valid mapping, record the unavailable requirement and do not invent a substitute. A source-aligned ordinal sequence is not hardwired to 3m or N=3. Reject silent mixtures of independently supplied vendor aggregation, raw/adjusted prices or incompatible session boundaries.
+
+M4 consumes registered sequence relations (`high_extension`, `low_extension`, `close_progression`, overlap, retracement, `net_displacement`, `path_efficiency`, consecutive higher/lower highs/lows/closes) and availability-bearing PDH/PDL/PDC-or-session-close, settlement where applicable, ORH/ORL, VWAP and canonical structure/level interactions. It may describe direction-normalized upper-anchor (PDH/ORH/resistance) and lower-anchor (PDL/ORL/support) relationships only where owner semantics really mirror. Missing levels produce no fabricated events. Separate actual zero volume from missing volume and insufficient same-time RVOL history. A wick excursion, touch, close beyond, acceptance, re-entry, hold and reclaim remain distinct. (ORB source L370-481, L567-629, L1008-1040, L1262-1318.)
+
+### 2. Named legacy evidence quarantine and source quality
+
+The historical source identifies `condition_classifier.py` concepts such as `opening_drive_continuation`, `opening_drive_reversal`, `breakout_day`, `fake_breakout`, `vwap_rejection`, `distribution`, `accumulation` and `compression_before_expansion`. These may be consumed only as versioned interpretation evidence after the required source/owner checks. The old `trap_probability` heuristic (the source illustrates 0.72) is not a calibrated 72% probability and must not support a probability claim, promote a hypothesis, or bypass B7/B8 and B12. (ORB source L252-297.)
+
+Explicitly quarantine the historical generated/predefined outcome paths identified as `pattern_by_timeframe.py` and `event_sequence_mining.py` until separately audited and proven against real canonical historical data. Research/UI/test fixtures and synthetic records are not actual historical episodes, independent analogue support, calibrated distributions or D6 evidence. The historical source's observations about these modules are audit leads, not a fresh runtime-code verification. The canonical M3.3 path remains the memory owner.
+
+Treat `orb/adaptive/features.py` and `orb/adaptive/scenario_detection.py` as legacy/parallel research evidence, not as a replacement source of canonical ORB facts. In migration proof, compare the existing adaptive and new canonical interpretations on identical causal input; explain differences, preserve the legacy record, and never silently overwrite old outcomes or promote fixed heuristic rules. Retain the B0-B3 and B4 protected-code gates; this bridge is documentation only. (ORB source L935-1006, L1175-1213.)
+
+### 3. Concrete competing-path discrimination, not direction voting
+
+H1/H2/H3/H4 remain the initial bounded opening hypotheses already defined above. For the source's illustrative B2 rejection, H1 can weaken while H2 strengthens, H3 remains active and H4 remains possible. These are hypothesis updates, not a mandatory state progression or fixed scores. Use registered observable predicates, source event IDs, availability, horizon and policy version; do not use a vague statement such as "looks stronger" as a discriminator. Distinguish confirmation, weakening, invalidation, expiry and unresolved evidence. The formation state `FAILED` is not `EXPIRED`.
+
+| Source-derived candidate path | Expected next evidence | Evidence that challenges or invalidates the path under the registered policy |
+|---|---|---|
+| H2 rejection/failure | No new high; increasing giveback; return through a relevant boundary; weakening participation when available; possible VWAP/PDC approach | Clean reclaim, accepted new session high, renewed expansion |
+| H3 pullback/reclaim continuation | Contained pullback; key-level hold or reclaim; higher low; subsequent new high | Accepted close back into the prior range |
+
+The table preserves the reasoning examples, not unfrozen predicates or thresholds. Neither H2 nor H3 wins merely because B3 has closed. Do not infer a bearish or bullish direction from missing participation. B6/B7 register state and predicate meaning, B8 tests discrimination and B11 packages correlated evidence for M4. (ORB source L612-629, L631-748; FORM-004/005.)
+
+The source also uses the proposed research aliases `PDH_OPENING_EXPANSION`, `PDH_OPENING_SPIKE_2BAR_REJECTION`, `PDH_BREAKOUT_SPIKE_2BAR_REJECTION`, `PDH_OPENING_SPIKE_2BAR_REJECTION_CANDIDATE`, `PDH_FAILED_BREAK`, `PDH_FAILED_BREAK_FADE` and `PDH_FAILED_BREAKOUT_SPIKE_AND_FADE`. Preserve these as source-traceable candidate vocabulary only. Require verified PDH identity before a PDH-specific alias; a breakout-specific alias needs an actual registered breakout event. A candidate after B1/B2/B3 is not proof of later loss/acceptance below PDH. Only later observed, registered failure evidence may support a failure/fade alias. Do not equate similarly worded aliases with current enum values or count them as separate evidence. A subsequent developing compression/triangle may be contextualized by opening rejection only at its own causal availability time; it must not be retroactively injected into the B3 record. (ORB source L631-690, L1497-1919, L2393-2459, L2511-2663.)
+
+### 4. Opening measurements remain canonical consumed facts
+
+Preserve the difference between the historical mean-range normalization (`range_atr`, `average_range`, source-proposed `range_vs_mean_intraday_range`) and true-range/Wilder ATR (`range_vs_canonical_ATR` only with verified basis/version). The old field must not be silently redefined. The source additionally proposes B1 range relative to a historical median opening range matched to its registered formation timeframe and session slot (the old example uses a median opening-3m range). Consume it only when the PIT baseline, sample sufficiency, matching policy and normalization version are registered and available; do not hardcode 3m or privately calculate it in M4. The source's B1 range 6 and giveback numerator 2.2 illustrate `2.2 / 6 = 36.7%`, not a production numerator convention or threshold. Retain explicit numerator/denominator bases and measurement interval/version. Measure or consume time to the registered giveback checkpoints only after the relevant observed events, never as facts at an earlier prefix. Whether the pullback returns into the PDH extension zone is a versioned relation, not an inferred chart impression. (ORB source L120-167, L1921-2084.)
+
+### 5. FORM receipt completeness and immutable transition identity
+
+For `OrbIntradayFormationViewV1`, the current FORM-001/002/008 contracts and detailed B4 Section 65 govern consumption. Require `composition_version` and availability alongside `decision_as_of`, `knowledge_cutoff`, `source_snapshot_hash`, `formation_snapshot_hash`, instrument/session/contract, source/formation timeframe, scope/horizon, anchor, grammar and parameter versions. The content includes `observed_behaviour[]`, `active_formations[]`, `competing_hypotheses[]`, `transition_history_ref`, `historical_prefix_analogue_ref`, `missing_or_unknown_evidence[]` and `dependency_lineage[]` where produced by the canonical owner. M4 validates the receipt and references, not a parallel schema or lifecycle engine.
+
+FORM-002 anchor candidate families: `SESSION_OPEN`, `OR_LOCK`, `CAUSAL_PIVOT`, `PDH_INTERACTION`, `PDL_INTERACTION`, `ORH_INTERACTION`, `ORL_INTERACTION`, `VWAP_RECLAIM`, `STRUCTURE_BREAK`, `EXPANSION_START`. These are registry candidates only, not proof of implemented producers or precedence. Each usable anchor binds `anchor_type`, `anchor_event_id`, `anchor_owner`, `anchor_market_time`, `anchor_known_at`, `anchor_source_snapshot_hash`, and `anchor_policy_version`. Require `anchor_known_at <= decision_as_of` and the existing knowledge-cutoff invariant. If no eligible owner/provenance or valid anchor exists, retain unavailable/unresolved and never select a retrospective anchor.
+
+FORM-008: B6 transitions bind `formation_id`, `previous_state`, `current_state`, `changed_at`, `evidence_added[]`, `evidence_removed[]`, reason, `source_snapshot_hash`, `formation_snapshot_hash` and `transition_version`. M4 consumes deterministic transition identity and ordered history. Corrections/revisions use explicit replacement/supersession lineage; do not rewrite earlier immutable transitions. A provisional higher-timeframe interpretation is permitted only from causally available closed lower-timeframe sub-bars under the registered policy. It has `authority = NONE`; it cannot become `CONFIRMED` on an unfinished higher-timeframe candle. (FORM-001/002/004/005/008; FORM-SAFE-002; detailed B4 Section 65.)
+
+### 6. Prefix-safe analogue evidence and bounded normalized inputs
+
+M3.3 first. Use the canonical feature-vector retrieval and existing memory contracts with an approved ORB extension feature manifest; do not create a second memory owner or import later-session summaries into an earlier prefix. Historical source identifies `canonical_pattern_memory.py`, `canonical_nine_candle_memory.py`, `canonical_analog_memory.py`, `canonical_memory_world.py` and `m3_3_memory_wiring.py` as audit leads. The historical source describes an existing vector with `gap_pct`, `first15_return_pct`, `first15_range_pct`, `first15_close_location`, `first30_return_pct`, `first30_range_pct`, `first30_close_location`, `session_return_pct`, `session_range_pct`, `realized_step_volatility`, `trend_efficiency` and `volume_impulse_ratio`; this is an audit lead, not proof of present runtime fields. Preserve `missing_mask`, source identity, decision time, bounded matches (`MAX_ANALOGS` in the source), OOD, independently counted episodes, PIT corpus cutoff and the non-probability boundary (`used_for_probability = False` in the source's canonical analogue example). A feature may enter a prefix only if its value was knowable by that cutoff.
+
+Candidate normalized similarity inputs from the source include `distance_from_PDH_ATR`, RVOL, ATR-normalized range, `distance_from_VWAP`, Nifty or registered applicable benchmark return, sector return and `distance_from_opening_high`. Use synchronized causal dimensions and versioned feature manifest, normalization/missingness and window policy; raw rupee-price resemblance is not sufficient. Missing dimensions remain missing, not zero. M4 reads canonical similarity evidence and does not calculate these inputs, select episodes, or invent features. (ORB source L810-919, L2214-2391.)
+
+FORM-006: freeze selected episode IDs **and their rank**, retrieval version, feature manifest, cutoff, anchor and window before matured outcome reveal. Outcomes may not influence retrieval candidates, rank, feature construction, anchor selection or tie-breaking. Changing only later historical outcomes must leave the selection and rank identical. Same-session copies, overlapping outcome windows and concentrated regimes are not independent corroboration; preserve sufficiency and OOD. STUMPY remains an optional B9 challenger only after an evidenced limitation of M3.3; three bars alone do not constitute robust shape matching. Bounded DTW is only a subsequent reranker over the independent shortlist if incremental value is demonstrated, not a full-corpus operation at every close. The source's older STUMPY-first illustrations are superseded by this owner-preserving ordering, not deleted. If an optional library is unavailable, retain a valid canonical baseline; do not fabricate challenger results.
+
+Third-party examples remain historical research references: candle-close architecture ideas from Precise Patterns; offline classical pattern labels from stock-pattern, chart_patterns or crypto-chart-patterns; candidate swing filters such as SciPy find_peaks only after causal confirmation. Do not admit a right-side pivot or centered-extrema result before its actual confirmation availability, or a future-shifted feature (the source flags PatternPy `shift(-1)`). The source also flags licensing restrictions and unknown-license risk. Re-verify current license, maintenance, applicability, PIT, runtime, and incremental evidence before any adoption; no historical licence statement is asserted as current legal advice, and no dependency is authorized by this reference. (ORB source L920-934, L2127-2212, L2393-2467.)
+
+### 7. Concrete outcome and horizon questions - no probability promotion
+
+The source's path-specific outcome research is preserved as candidate vocabulary, not an implemented label registry or known probability:
+
+```text
+NEW_SESSION_HIGH_BEFORE_PDH_TOUCH
+PDH_TOUCH_BEFORE_NEW_SESSION_HIGH
+CLOSE_BACK_BELOW_PDH_BEFORE_NEW_HIGH
+PDC_TOUCH_BEFORE_NEW_HIGH
+ORH_RECLAIM_AFTER_REENTRY
+VWAP_TOUCH_BEFORE_NEW_HIGH
+MFE_N_BARS
+MAE_N_BARS
+TIME_TO_NEW_EXTREME
+TIME_TO_PDH
+TIME_TO_PDC
+UNRESOLVED_BY_HORIZON
+```
+
+Candidate horizons in the source: next 1/3/9 bars, a registered fixed-clock horizon, or session cutoff. Additional illustrative research questions: touch PDH within five bars; close below PDH within ten; recover B1 high before PDH touch; new session high within 30 minutes; move -1 ATR before +1 ATR, or -2 ATR before +1 ATR. Measure MFE/MAE, time to PDH/new high/failure, maximum subsequent drawdown and rally only once the outcome window is mature under the registered policy. The source's numerical horizons and ATR levels are research candidates only, never frozen defaults. B13 is the matured-outcome owner, B12 owns calibrated event/horizon probability only after the approved proof and calibration gate; M4 consumes eligible receipts with horizon, source/label availability and lineage. Never use a future label as current evidence. Preserve `UNRESOLVED_BY_HORIZON` and missing/unavailable distinctly; if canonical ordering is ambiguous or a required label rule is absent, require owner resolution rather than guessing. (ORB source L1042-1087, L2469-2509; existing B12/B13 ownership.)
+
+### 8. Proof consumption, adverse cases and bounded event processing
+
+The existing A0-A9 adjacent ladder remains authoritative for this design. M4 receives only B8's registered proof receipts, not privately computed proof statistics. The source requires chronological untouched holdout, walk-forward, realistic costs/slippage, independent sessions, regime and stock slices, sample counts, uncertainty/confidence intervals, MFE/MAE, false-break versus continuation discrimination and stability. A non-improving adjacent challenger cannot be promoted. Before holdout freeze `pattern_grammar_version`, `candidate_families`, `anchor_policy_version`, `parameter_search_space`, train/walk-forward/untouched-holdout identities, and `feature_manifest_version`; no post-hoc expansion may be reported as untouched confirmation. Screenshots remain illustrations; pixel-recognition is not a canonical price source. (ORB source L1089-1173; FORM-SAFE-003/004; B8.)
+
+B4-LOCK/B14 must challenge every eligible prefix, including missing/duplicate/revised B2, out-of-order/unfinished B3, future injection, wrong session anchor/vendor aggregation, OR-lock crossing, unavailable PDH/PDL/PDC/settlement, adjusted/unadjusted mismatch, corporate action or special session, true zero versus missing volume, insufficient RVOL history, commodity midnight session, rollover, settlement versus close, wick/close/re-entry separation, healthy pullback versus failure, PDH/PDL symmetry, first-bar spike, same-session/overlapping outcome copies, single-regime concentration, unavailable optional library, and feature-off preservation. Required failures must be visible in M4 evidence readiness; do not turn failed validation into benign direction. The existing future-append, hindsight-anchor, rank/selection outcome mutation, multi-scale, alias-dependence, incomplete-bar and no-stable-formation tests remain binding. Two genuinely independent families plus four aliases derived from those families do not constitute six independent families. (ORB source L1215-1318; FORM Section 9.)
+
+On each canonical `candle.close`, the upstream thin path reuses existing anatomy and level receipts, updates only bounded transition/state evidence and hashes the result. The source proposes an O(1) per closed bar target for bounded incremental processing; this is an engineering target, not a measured performance claim or a guarantee for all memory operations. No repeated full historical scan, multiple pattern-library sweep, duplicate ATR/VWAP, full-corpus STUMPY or DTW inside the per-candle M4/D6 path. Keep historical mining offline and M3.3 retrieval bounded; measure actual workload, bounds and latency at the relevant proof stage. (ORB source L1320-1357, L2153-2212.)
+
+### 9. Stage and wider-context preservation
+
+B4-D0 registers ownership, exclusions, source readiness and the test matrix without runtime code; For this opening-sequence seam, B4-A adds a source/fixture contract only if D2/B2 are insufficient; that condition does not restrict B4-A's broader approved source-readiness work. B4-B through B4-E derivatives work and the wider B4-F context plan are not displaced by the opening/intraday composition seam. Preserve the broad non-derivatives context, pattern registry, PDC/CPR semantics, market/commodity routing, events, existing hypothesis lifecycle/OOD/VOI/surprise semantics, Kronos boundary and M3 regressions. Consume derivatives at their actual `OBSERVED`, `DERIVED`, `INFERRED` or `HYPOTHESIS` status and preserve `ALERT_ONLY` limits; do not convert them into a trade decision. Refer to the detailed B4 plan for source and producer contracts rather than copying its calculators or creating new owners. The source's old direct signal/probability/trade-gating diagram is a historical illustration only; the existing current B4-F -> B5 -> B6 -> B7 -> B8 -> M3.3/B9 -> B10 -> B11 -> B12/B13/B14 proof boundaries and D6 sole authority remain in force. This is an ownership map, not a new runtime scheduling specification. (ORB source L750-808, L1359-1495, L2565-2663; detailed B4 Sections 67-80.)
+
+**Authority invariant:** no change to `research_only = true`, `trade_allowed = false`, `order_routing_enabled = false`, `live_trading_blocked = true`, `human_approval_required = true`, specialist `authority = NONE`, `may_execute=false`, `may_set_final_band=false`, or D6 `FINAL_CONFLUENCE_ARBITER` sole final-band authority. All proposed IDs, predicates, horizons, feature fields, performance targets and adversarial cases are documented requirements or research candidates, not production readiness, profitability, implemented runtime schemas or GREEN test claims.
+
 ## Anti-double-counting and authority
 
 Every interpretation retains source-event/dependency lineage. Correlated aliases remain correlated evidence. The formation cognition layer has no execution or final-band authority; D6 remains the sole final guidance-band authority.
