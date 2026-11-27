@@ -1,0 +1,2004 @@
+{
+  "schema": 1,
+  "audit_date": "2026-11-27",
+  "timezone": "Asia/Calcutta",
+  "repository": "onlyvictus-bit/trade-vision-app",
+  "source_branch": "main",
+  "source_commit": "7a15bfb3717d34ea75d19a6584a3ef814fae8001",
+  "source_tree": "302305e26ff159050b196d4c490f3e210e6a54ef",
+  "counts": {
+    "baseline_markdown": 97,
+    "indexed_markdown": 68,
+    "dedicated_orb": 18,
+    "shared_orb": 42,
+    "supporting": 8,
+    "other": 29
+  },
+  "selection": "Dedicated ORB paths plus whole-word ORB/opening[ -]range content or ORB path matches, plus eight supporting sources including an indicator-identifier reference scan. New index/audit records are excluded from the frozen baseline.",
+  "folder_counts": {
+    ".": 5,
+    "configs/afre": 1,
+    "data/orb_research": 3,
+    "delete": 2,
+    "docs": 25,
+    "docs/afre": 6,
+    "docs/fable": 8,
+    "docs/generated": 1,
+    "docs/plans": 17
+  },
+  "claude_mon": {
+    "source_basis_digest": "204ac38bc2a1d10b160806b15c698133c7ac2d4ac2a52922238f056e8bdcba4b",
+    "whole_file_manifests": 97,
+    "exact_reassemblies_rechecked": 97,
+    "primary_payloads_per_file": 1,
+    "processing_receipts": "NOT_CREATED",
+    "strict_semantic_complete": false
+  },
+  "memory_integrity": {
+    "source_manifest_audit": "READY",
+    "findings": []
+  },
+  "semantic_scope": "60 full-source reviews recorded in previous audit (18 dedicated +35 shared +7 support), plus the newly read104-line indicator catalogue overview:61 full sources now. Seven large shared sources have ORB-containing/enclosing section review only. All67 pasted descriptions rechecked; additional row68 read in full. No full review of every unrelated section or all97 files is claimed.",
+  "publication_files": [
+    "docs/ORB_DOCUMENT_INDEX.md",
+    "docs/fable/ORB_DOCUMENT_INDEX_AUDIT.md",
+    "docs/fable/orb-document-index.sources.json",
+    "scripts/verify_orb_document_index.py"
+  ],
+  "sources": [
+    {
+      "path": "ARCHITECTURE.md",
+      "git_blob": "596f63e4743e47fb2ba0c71f2ddb4e456ad870d1",
+      "sha256": "54b61a568c078aebcd422d64b5953f8b5f770810dac37494e262b02e48148f1f",
+      "normalized_lf_sha256": "54b61a568c078aebcd422d64b5953f8b5f770810dac37494e262b02e48148f1f",
+      "bytes": 139505,
+      "lines": 3024,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED",
+      "prior_reviewed_line_ranges": [
+        [
+          13,
+          55
+        ],
+        [
+          71,
+          80
+        ],
+        [
+          154,
+          164
+        ],
+        [
+          699,
+          724
+        ],
+        [
+          2596,
+          2700
+        ],
+        [
+          2815,
+          2875
+        ],
+        [
+          2962,
+          2973
+        ]
+      ],
+      "index_row": 25,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "14-22,34-42,71-80,156-164,699-724,2609-2700,2815-2875,2962-2973",
+      "current_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED"
+    },
+    {
+      "path": "GATES.md",
+      "git_blob": "27b6e8261d1ce7a7dad2d11050aef1b9eb361444",
+      "sha256": "e96177d2a5569ef9a8b304782e0d85246e690bd2ef3280c8dffba456d05598a2",
+      "normalized_lf_sha256": "e96177d2a5569ef9a8b304782e0d85246e690bd2ef3280c8dffba456d05598a2",
+      "bytes": 3369,
+      "lines": 44,
+      "category": "supporting",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "index_row": 61,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-44",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "SPEC.md",
+      "git_blob": "c1febe74ebe907fb9ef00e890ecc078cd7e18aef",
+      "sha256": "3c232e5cf01c69306d96e18f71f9bcb0b15bd714f7ca7867e4ddffa5086ca9f3",
+      "normalized_lf_sha256": "3c232e5cf01c69306d96e18f71f9bcb0b15bd714f7ca7867e4ddffa5086ca9f3",
+      "bytes": 57716,
+      "lines": 946,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          946
+        ]
+      ],
+      "index_row": 26,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-12,866-931",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "TEST_PLAN.md",
+      "git_blob": "682d73fe096c0e4766ad75f72b12c3064a2a69cc",
+      "sha256": "b4665c8f6727756787f1b10051e701a71242b836d551d9e96fbed530d585f86d",
+      "normalized_lf_sha256": "b4665c8f6727756787f1b10051e701a71242b836d551d9e96fbed530d585f86d",
+      "bytes": 40295,
+      "lines": 875,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          875
+        ]
+      ],
+      "index_row": 27,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-875",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "TRADE_VISION_README.md",
+      "git_blob": "8c9fe1b6689f04c4f85d91027db36ef4a1ab8d1e",
+      "sha256": "bb9d25be182bf0689baf7e86d9d44597a199a8fc22eef8a266c178bce51993c8",
+      "normalized_lf_sha256": "bb9d25be182bf0689baf7e86d9d44597a199a8fc22eef8a266c178bce51993c8",
+      "bytes": 44947,
+      "lines": 1064,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED",
+      "prior_reviewed_line_ranges": [
+        [
+          23,
+          54
+        ],
+        [
+          126,
+          172
+        ],
+        [
+          204,
+          230
+        ],
+        [
+          256,
+          278
+        ],
+        [
+          364,
+          410
+        ],
+        [
+          984,
+          1015
+        ],
+        [
+          1049,
+          1064
+        ]
+      ],
+      "index_row": 24,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "31-54,126-172,222-230,262-270,364-400,990-998,1057-1064",
+      "current_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED"
+    },
+    {
+      "path": "apps/kronos-service/KRONOS_SERVICE_README.md",
+      "git_blob": "5a145315e0200215ad41700fe9812d58fa5adecb",
+      "sha256": "c57a87a0fd717aefdb15aada229215872ae99ec2f9a38bee5fda2d3604f4a9ce",
+      "normalized_lf_sha256": "c57a87a0fd717aefdb15aada229215872ae99ec2f9a38bee5fda2d3604f4a9ce",
+      "bytes": 2334,
+      "lines": 69,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "configs/afre/README.md",
+      "git_blob": "50fb336f445bd7f23179b803639300d8c1f2ca80",
+      "sha256": "5408223a6c0f9bf6e1cf832a76c1da4cc8bc370977d26a531fbdeef874d42bd9",
+      "normalized_lf_sha256": "5408223a6c0f9bf6e1cf832a76c1da4cc8bc370977d26a531fbdeef874d42bd9",
+      "bytes": 405,
+      "lines": 3,
+      "category": "supporting",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          3
+        ]
+      ],
+      "index_row": 62,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-3",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "data/orb_research/d70a4a6a-58a4-56dc-9a00-6994497eb291_summary.md",
+      "git_blob": "19acf70cdaad38fcdcd21f0ff363e1a31810c310",
+      "sha256": "eb2447a135e111d286296dbbee1c1b314398d1d518577667aa49173e27b505ae",
+      "normalized_lf_sha256": "eb2447a135e111d286296dbbee1c1b314398d1d518577667aa49173e27b505ae",
+      "bytes": 2218,
+      "lines": 36,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          36
+        ]
+      ],
+      "index_row": 15,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-36",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "data/orb_research/df041be8-2a41-5655-b911-85fc34e1d51f_summary.md",
+      "git_blob": "7cd9a6da9f41895b80636c67e4cf812ee42d29a9",
+      "sha256": "b1623a41d006cdae1115ba3c79f68b1fdd550d625c95754a69d81ce3b0cfcb47",
+      "normalized_lf_sha256": "b1623a41d006cdae1115ba3c79f68b1fdd550d625c95754a69d81ce3b0cfcb47",
+      "bytes": 1599,
+      "lines": 27,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          27
+        ]
+      ],
+      "index_row": 16,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-27",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "data/orb_research/v197_m4_analysis.md",
+      "git_blob": "d805fc799ab03e6084b16cc223d09813c380674b",
+      "sha256": "5d5b1f39d25808dcece3338cf20b66aeb8da5372a1801626b9eeab4f38489075",
+      "normalized_lf_sha256": "5d5b1f39d25808dcece3338cf20b66aeb8da5372a1801626b9eeab4f38489075",
+      "bytes": 3440,
+      "lines": 41,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          41
+        ]
+      ],
+      "index_row": 17,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-41",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "delete/daytype_validation.md",
+      "git_blob": "954158d707f8773be0c91ef669265963927494f8",
+      "sha256": "7637125cf10f735bde586e3ccbe63d1f4e22db97b713be98bc86dc4b04abffd2",
+      "normalized_lf_sha256": "7637125cf10f735bde586e3ccbe63d1f4e22db97b713be98bc86dc4b04abffd2",
+      "bytes": 456,
+      "lines": 15,
+      "category": "supporting",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          15
+        ]
+      ],
+      "index_row": 63,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-15",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "delete/orb_pretest_v1.md",
+      "git_blob": "9e85f51876a320b6158056e0b2db84c79aaffc55",
+      "sha256": "16f0067d8da4a876f7f9c164f35b6884d13043521f5f837695be4f583921a472",
+      "normalized_lf_sha256": "16f0067d8da4a876f7f9c164f35b6884d13043521f5f837695be4f583921a472",
+      "bytes": 730,
+      "lines": 16,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          16
+        ]
+      ],
+      "index_row": 18,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-16",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/AFRE_V4_MERGE_STATUS_2026-09-08.md",
+      "git_blob": "7a2bd6a6d5ef569d494ada04f514ff4fe0cf2f2c",
+      "sha256": "b1d72003fdde6a674ac527582b9b92c6e5a0932f0274de924e3f5441f6c3ca7a",
+      "normalized_lf_sha256": "b1d72003fdde6a674ac527582b9b92c6e5a0932f0274de924e3f5441f6c3ca7a",
+      "bytes": 5579,
+      "lines": 177,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          177
+        ]
+      ],
+      "index_row": 33,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "23-31,163-171",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/API_ENDPOINT_INDEX.md",
+      "git_blob": "97b27242e06cac17b53464922a7cf672e3ba3ea9",
+      "sha256": "0363933466724fd99e1c8ce1186f3cd542e03e8bd0bfc878d54a8221a0c0234d",
+      "normalized_lf_sha256": "0363933466724fd99e1c8ce1186f3cd542e03e8bd0bfc878d54a8221a0c0234d",
+      "bytes": 17548,
+      "lines": 624,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          624
+        ]
+      ],
+      "index_row": 29,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "20-41,591-624",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/APPLICATION_BRAIN_SKELETON_AND_WIRING.md",
+      "git_blob": "9ff70c0bd13967b2a632db07ba070df8d26696bd",
+      "sha256": "fef86630b3e13ffd6d2bda0a1059a986ef65dbcdf127df700f9c97632cec2ce9",
+      "normalized_lf_sha256": "fef86630b3e13ffd6d2bda0a1059a986ef65dbcdf127df700f9c97632cec2ce9",
+      "bytes": 56328,
+      "lines": 1794,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          1081
+        ],
+        [
+          1132,
+          1147
+        ],
+        [
+          1168,
+          1239
+        ],
+        [
+          1269,
+          1294
+        ],
+        [
+          1488,
+          1500
+        ],
+        [
+          1594,
+          1625
+        ],
+        [
+          1754,
+          1780
+        ]
+      ],
+      "index_row": 34,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-174,322-417,491-569,729-811,920-1048,1134-1142,1175-1216,1275-1283,1488-1496,1601-1625,1761-1780",
+      "current_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED"
+    },
+    {
+      "path": "docs/BUILD_AUDIT.md",
+      "git_blob": "1f5837fec40cd85a8c3950f93bba4f7263123cc7",
+      "sha256": "426a8198995bd42c8b15ae0fc2084105a016027f4bbbf86eaf2772ed3c3c195b",
+      "normalized_lf_sha256": "426a8198995bd42c8b15ae0fc2084105a016027f4bbbf86eaf2772ed3c3c195b",
+      "bytes": 43708,
+      "lines": 685,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          685
+        ]
+      ],
+      "index_row": 32,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-685",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/CANONICAL_BUILD_STATUS.md",
+      "git_blob": "6b4c7cbc4c9f6ec63aed559a2b7b716ed6d3974b",
+      "sha256": "5a192e3161fab3bab3641a36e3ccc76dc3324d8b22a67e9b37fa78d0686ae932",
+      "normalized_lf_sha256": "5a192e3161fab3bab3641a36e3ccc76dc3324d8b22a67e9b37fa78d0686ae932",
+      "bytes": 6187,
+      "lines": 141,
+      "category": "supporting",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "index_row": 64,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-60,118-141",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/DECISION_SPINE_BUILD_STATUS_2026-09-08.md",
+      "git_blob": "292dba958e839ba0c1d3b99353f2ca04eaadeb22",
+      "sha256": "93bb842589ed02fb50c7562e9fd9ab3065daefe98deb366233052dcb34cc3625",
+      "normalized_lf_sha256": "93bb842589ed02fb50c7562e9fd9ab3065daefe98deb366233052dcb34cc3625",
+      "bytes": 6067,
+      "lines": 204,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          204
+        ]
+      ],
+      "index_row": 35,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "63-71,98-106,194-202",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/ENGINE_AUTHORITY_UPGRADE_MATRIX_2026-09-08.md",
+      "git_blob": "77eb808e6a0456a476fc941f7384adc3f1485959",
+      "sha256": "66043aa0572b70cc833eb80b15920bb5b1c8d402fb3ad715379d90b70e7ce3f6",
+      "normalized_lf_sha256": "66043aa0572b70cc833eb80b15920bb5b1c8d402fb3ad715379d90b70e7ce3f6",
+      "bytes": 9515,
+      "lines": 176,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          176
+        ]
+      ],
+      "index_row": 36,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "61-69,77-85,147-155",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/ENGINE_BLOCK_ACTION_INVENTORY.md",
+      "git_blob": "61e1da47029540f24b2e15954aae0cd6fad68e19",
+      "sha256": "c7e22c588d4cb6861488c35b44b41d758106a8f0e20915b04b0c31ae81e24b14",
+      "normalized_lf_sha256": "c7e22c588d4cb6861488c35b44b41d758106a8f0e20915b04b0c31ae81e24b14",
+      "bytes": 10758,
+      "lines": 255,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          255
+        ]
+      ],
+      "index_row": 37,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "28-77,133-177,208-250",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/FILE_DOCUMENT_INDEX.md",
+      "git_blob": "b2fe2da1bdfb473945d77599bbc5583702ea58a6",
+      "sha256": "269708c7fb234dc5e47f8ac566dc3b3d8855db30e8a7d76ff92337f4b010aeca",
+      "normalized_lf_sha256": "269708c7fb234dc5e47f8ac566dc3b3d8855db30e8a7d76ff92337f4b010aeca",
+      "bytes": 88426,
+      "lines": 1479,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          1479
+        ]
+      ],
+      "index_row": 30,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "56-105,210-286,488-496,557-676,728-847,953-1017,1127-1148,1276-1284,1387-1425",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/FRONTEND_PANEL_MAP.md",
+      "git_blob": "a28962fbd03631e087ead6c557a31e556bde59d6",
+      "sha256": "ede1e591259d4d0e1f36d1c6b5e26523f89e4cb61a94039b6b745a6fdcd8df3c",
+      "normalized_lf_sha256": "ede1e591259d4d0e1f36d1c6b5e26523f89e4cb61a94039b6b745a6fdcd8df3c",
+      "bytes": 6735,
+      "lines": 154,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          154
+        ]
+      ],
+      "index_row": 28,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "49-61,83-104",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "git_blob": "21fb9a0bf5c0841d66d7fb1cec9e47de95b48938",
+      "sha256": "a6c579aea0f3c98e11aed6c8e9397eef074509cb78b392829ee27e45a31adbf4",
+      "normalized_lf_sha256": "a6c579aea0f3c98e11aed6c8e9397eef074509cb78b392829ee27e45a31adbf4",
+      "bytes": 331258,
+      "lines": 8549,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED",
+      "prior_reviewed_line_ranges": [
+        [
+          9,
+          115
+        ],
+        [
+          787,
+          865
+        ],
+        [
+          2240,
+          2318
+        ],
+        [
+          5529,
+          5665
+        ],
+        [
+          8364,
+          8549
+        ]
+      ],
+      "index_row": 31,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "9-100,801-857,2250-2258,5590-5637,8443-8549",
+      "current_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED"
+    },
+    {
+      "path": "docs/INDICATOR_GROUP_AND_USE_MAP.md",
+      "git_blob": "9b7a6102e15c360d2327dcc101e1945c2139b575",
+      "sha256": "2bae3ed75ccdfc4bbf3eb1cf860039690901debe36ada69fc1978c568a6b4b10",
+      "normalized_lf_sha256": "2bae3ed75ccdfc4bbf3eb1cf860039690901debe36ada69fc1978c568a6b4b10",
+      "bytes": 19634,
+      "lines": 240,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          240
+        ]
+      ],
+      "index_row": 45,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "170-178",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/INDICATOR_INTELLIGENCE_CATALOG.md",
+      "git_blob": "fc73b76a0ec0c2971ad08422b05c4281af4b44cc",
+      "sha256": "f50d6a5755ea27e70649b992288f391888015f8b9657ba4b0a4226f3eeefc5df",
+      "normalized_lf_sha256": "f50d6a5755ea27e70649b992288f391888015f8b9657ba4b0a4226f3eeefc5df",
+      "bytes": 6218,
+      "lines": 104,
+      "category": "supporting",
+      "indexed": true,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "index_row": 68,
+      "summary_recheck": "New supporting source read in full, lines1-104, on2026-11-27 after broader identifier scan.",
+      "source_anchor_lines": "1-104",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "current_reviewed_line_ranges": [
+        [
+          1,
+          104
+        ]
+      ]
+    },
+    {
+      "path": "docs/M2_AUDIT_VERDICT_CODING_REFERENCE_2026-09-08.md",
+      "git_blob": "ad4380d1781ec9a7bbdb123b377e414b2814b08a",
+      "sha256": "ee8ef506e3b3b39cd132e7fc5aedb53484edca61a2d345875a3e0f6334c409c0",
+      "normalized_lf_sha256": "ee8ef506e3b3b39cd132e7fc5aedb53484edca61a2d345875a3e0f6334c409c0",
+      "bytes": 20223,
+      "lines": 665,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          665
+        ]
+      ],
+      "index_row": 38,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "71-79,159-167,177-185,526-534,592-600",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/M3_1_CANONICAL_PRICE_INTELLIGENCE_MIGRATION_PLAN_2026-09-08.md",
+      "git_blob": "f8573dce15f8b482dc60dcf282d99793ddc9bcff",
+      "sha256": "e31e7b4f155a4338627e821ba8f0d42bd829c626feedaee860bb1a5a07ab6899",
+      "normalized_lf_sha256": "e31e7b4f155a4338627e821ba8f0d42bd829c626feedaee860bb1a5a07ab6899",
+      "bytes": 24795,
+      "lines": 1053,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          1053
+        ]
+      ],
+      "index_row": 39,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "297-342,870-878,899-907,954-962",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/M3_2_CANONICAL_CONTEXT_INTELLIGENCE_ANALYSIS_AND_BUILD_PLAN_2026-09-08.md",
+      "git_blob": "9ffff77934c432f66c86c1730b9360160de77696",
+      "sha256": "77c020f15a8579f9ecb1375b479842fddb970ba3eba3b078e86ef278f5cbd975",
+      "normalized_lf_sha256": "77c020f15a8579f9ecb1375b479842fddb970ba3eba3b078e86ef278f5cbd975",
+      "bytes": 28785,
+      "lines": 797,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          797
+        ]
+      ],
+      "index_row": 40,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "4-12",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/M3_3_CANONICAL_MEMORY_INTELLIGENCE_ANALYSIS_AND_BUILD_PLAN_2026-09-08.md",
+      "git_blob": "fbb2330c2099ca44aafdbb00b54d0026f871a061",
+      "sha256": "9263f9577f1eb6eac97c69f2af736e2b0f9543404ef2fa699c3d77448be54aaf",
+      "normalized_lf_sha256": "9263f9577f1eb6eac97c69f2af736e2b0f9543404ef2fa699c3d77448be54aaf",
+      "bytes": 30917,
+      "lines": 894,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          894
+        ]
+      ],
+      "index_row": 41,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "4-12",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/M3_INTELLIGENCE_UPGRADE_REFERENCE_2026-09-08.md",
+      "git_blob": "69ec8e7f632f46f16364c6f1ebe05d5c5b8b427f",
+      "sha256": "8dc8c31cded82d79f20954bbb59bd041e97f0db8a71828da14efc7f9dbe30ffd",
+      "normalized_lf_sha256": "8dc8c31cded82d79f20954bbb59bd041e97f0db8a71828da14efc7f9dbe30ffd",
+      "bytes": 12485,
+      "lines": 397,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/MILESTONE_EASY_EXPLANATION.md",
+      "git_blob": "dc81e55de63da08c0e6153f44dbc9c3e20d9853a",
+      "sha256": "37b23134ad8c2a64a3b95dcdbce6935ed97f23c10987b06be873c0b1132e5245",
+      "normalized_lf_sha256": "37b23134ad8c2a64a3b95dcdbce6935ed97f23c10987b06be873c0b1132e5245",
+      "bytes": 10646,
+      "lines": 251,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          251
+        ]
+      ],
+      "index_row": 42,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "4-34",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/NEXT_BUILD_TARGET.md",
+      "git_blob": "74be89434a7eb784d254b7e1f45ea78fc22d4ec4",
+      "sha256": "29c83e0de171754e2cf938bcc741729602004e15a34e62912760e1cd0008fb39",
+      "normalized_lf_sha256": "29c83e0de171754e2cf938bcc741729602004e15a34e62912760e1cd0008fb39",
+      "bytes": 4878,
+      "lines": 96,
+      "category": "supporting",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "index_row": 65,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-96",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/ORB_SIMPLE_FLOW.md",
+      "git_blob": "594f155a8976f6a4ce1c4f16ddbae5d99026f7f3",
+      "sha256": "639bf51bcfdf8d5aeece4482cad24eb93b75ccb3cc3fec5145ff0b4807fd772a",
+      "normalized_lf_sha256": "639bf51bcfdf8d5aeece4482cad24eb93b75ccb3cc3fec5145ff0b4807fd772a",
+      "bytes": 7966,
+      "lines": 96,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "index_row": 1,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-96",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/REMAINING_PY_INVENTORY.md",
+      "git_blob": "3602f73869e649686299f229c033f5fd34af6da5",
+      "sha256": "03d0d853f12a779961f103b0640dfcf8eea385c2b461a03aa55e5b8fb547f60a",
+      "normalized_lf_sha256": "03d0d853f12a779961f103b0640dfcf8eea385c2b461a03aa55e5b8fb547f60a",
+      "bytes": 10847,
+      "lines": 284,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          284
+        ]
+      ],
+      "index_row": 43,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "12-20,28-36,47-87,167-175,228-238",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/SAFETY_INVARIANTS.md",
+      "git_blob": "b878e2e0cf6de1d4294b59b669a6be5b479ec3c0",
+      "sha256": "24eeec9f2cbfc4747d3f5c89ae3207eb46d1405ab154941a8d9bbe58f5d9fe3d",
+      "normalized_lf_sha256": "24eeec9f2cbfc4747d3f5c89ae3207eb46d1405ab154941a8d9bbe58f5d9fe3d",
+      "bytes": 2080,
+      "lines": 82,
+      "category": "supporting",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "index_row": 66,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-81",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/TEST_ID_INDEX.md",
+      "git_blob": "b7ad7c09c94f94e6f86b9b8e86e887ad44e0c3f3",
+      "sha256": "8639aa48a2b7033c150f2f8f6c443321cc2493c52d74d5d4490556233b752cf7",
+      "normalized_lf_sha256": "8639aa48a2b7033c150f2f8f6c443321cc2493c52d74d5d4490556233b752cf7",
+      "bytes": 22429,
+      "lines": 493,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          493
+        ]
+      ],
+      "index_row": 44,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "26-34,94-105,170-178,214-234,394-449",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/afre/ARCHITECTURE.md",
+      "git_blob": "7b3f1fe4a915026eab80c43ba521c694af90d742",
+      "sha256": "171ae8826659050e36ed776c48c9a9e9450334106074232a3b8d6f11284d11dc",
+      "normalized_lf_sha256": "171ae8826659050e36ed776c48c9a9e9450334106074232a3b8d6f11284d11dc",
+      "bytes": 6652,
+      "lines": 58,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          58
+        ]
+      ],
+      "index_row": 20,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-58",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/afre/OPERATIONS.md",
+      "git_blob": "0fc6863da7daf6269c77dd7c38dd5771711d6111",
+      "sha256": "88401e641ecb920c483be17be6bf1a43fdc718aeebaba9ed13bc43af912da6fe",
+      "normalized_lf_sha256": "88401e641ecb920c483be17be6bf1a43fdc718aeebaba9ed13bc43af912da6fe",
+      "bytes": 8064,
+      "lines": 72,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "index_row": 21,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-72",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/afre/POLICY_AND_PROOF.md",
+      "git_blob": "61bf7535349cfb39f84200332260c1ff8052046d",
+      "sha256": "71834345f433a2873006a928c5c1e06088c85584b021e35899f9f565e74da556",
+      "normalized_lf_sha256": "71834345f433a2873006a928c5c1e06088c85584b021e35899f9f565e74da556",
+      "bytes": 8041,
+      "lines": 74,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          74
+        ]
+      ],
+      "index_row": 22,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-74",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/afre/README.md",
+      "git_blob": "dccdbcdd7e253bfe482985919457da33ac6145c1",
+      "sha256": "5a86f32153dc242b87acd5decbb67b13952a409334239b2657041002fa4a7f38",
+      "normalized_lf_sha256": "5a86f32153dc242b87acd5decbb67b13952a409334239b2657041002fa4a7f38",
+      "bytes": 13228,
+      "lines": 156,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          156
+        ]
+      ],
+      "index_row": 19,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-8,51-60,119-145",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/afre/SCENARIO_COVERAGE.md",
+      "git_blob": "ba30e523b07bebca3856c9903bcc2f8af631806b",
+      "sha256": "c4be4bdf82e8fed572e90abb6bf9fc11349abc0267e44c2cfb21c84700485c81",
+      "normalized_lf_sha256": "c4be4bdf82e8fed572e90abb6bf9fc11349abc0267e44c2cfb21c84700485c81",
+      "bytes": 6443,
+      "lines": 56,
+      "category": "supporting",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          56
+        ]
+      ],
+      "index_row": 67,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-56",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/afre/VALIDATION_AND_LIMITS.md",
+      "git_blob": "6c302ccbcfb75ae17762b88487c4bc9f1fca7a47",
+      "sha256": "ccd894bbad18934e07115fcfaa4d1cdf4e93788d5101c63e213b1c38c92572ff",
+      "normalized_lf_sha256": "ccd894bbad18934e07115fcfaa4d1cdf4e93788d5101c63e213b1c38c92572ff",
+      "bytes": 6300,
+      "lines": 51,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "index_row": 23,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-51",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/context.md",
+      "git_blob": "8e1f78f4b045c8ad34dd1506c4e6e9cbfaecad6e",
+      "sha256": "2685d07e954def8fbad35969c77a80964fb91031cbc20873026c1bdf96ed99ed",
+      "normalized_lf_sha256": "2685d07e954def8fbad35969c77a80964fb91031cbc20873026c1bdf96ed99ed",
+      "bytes": 15219,
+      "lines": 266,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          266
+        ]
+      ],
+      "index_row": 46,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "2-33,167-178,251-260",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/fable/CAMPAIGN.md",
+      "git_blob": "055a771f6c276cb73f1e1f304b5eff4daf20d69d",
+      "sha256": "03c58237b6cc69ff026bc2024ff359b4518ea5469b2b71975311be0aac6db478",
+      "normalized_lf_sha256": "03c58237b6cc69ff026bc2024ff359b4518ea5469b2b71975311be0aac6db478",
+      "bytes": 1793,
+      "lines": 42,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "index_row": 53,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-42",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/fable/CAMP_ARCHITECTURE.md",
+      "git_blob": "52ce3de3ab2f9f8b04dd8c90913e7ff26580d934",
+      "sha256": "174cf24c4644e892d9624ee100a65c6f917f9b1dbbf8454561730d47a19050fe",
+      "normalized_lf_sha256": "174cf24c4644e892d9624ee100a65c6f917f9b1dbbf8454561730d47a19050fe",
+      "bytes": 1824,
+      "lines": 57,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          57
+        ]
+      ],
+      "index_row": 54,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "36-51",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/fable/CONTEXT.md",
+      "git_blob": "843271ccfd1f5b3049ab857b38592167c3b66223",
+      "sha256": "f964abc9dea3f8fc0c96f4f75bd430e9242e084aa03316c6f5b2721e20e7365f",
+      "normalized_lf_sha256": "f964abc9dea3f8fc0c96f4f75bd430e9242e084aa03316c6f5b2721e20e7365f",
+      "bytes": 1168,
+      "lines": 32,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "index_row": 55,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-32",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/fable/DECISIONS.md",
+      "git_blob": "3be76d06ce55c78f065b0c53d17abce071f19d1f",
+      "sha256": "f829daa5172e97af68dbf402e890f3706e00336aadc46917e0cb7b5b18a2c278",
+      "normalized_lf_sha256": "f829daa5172e97af68dbf402e890f3706e00336aadc46917e0cb7b5b18a2c278",
+      "bytes": 2789,
+      "lines": 70,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "index_row": 56,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-13,28-54",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/fable/PLAN.md",
+      "git_blob": "bc2a9c22f8e8ab25a434d6897461e1aeed037053",
+      "sha256": "9d07471340ab901fc7566fdb2ce432cb9676f27779830e7c3d1247fabe3f589c",
+      "normalized_lf_sha256": "9d07471340ab901fc7566fdb2ce432cb9676f27779830e7c3d1247fabe3f589c",
+      "bytes": 24198,
+      "lines": 485,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          485
+        ]
+      ],
+      "index_row": 57,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "50-58,94-198,405-413,456-468",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/fable/REVIEW.md",
+      "git_blob": "2f5333bde78cdf6101a3f7f5865f6530ae99f787",
+      "sha256": "3007f5c67e1b649304e130d2e976ac2c1c584e15956a55017f5520062ca1a350",
+      "normalized_lf_sha256": "3007f5c67e1b649304e130d2e976ac2c1c584e15956a55017f5520062ca1a350",
+      "bytes": 4765,
+      "lines": 121,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          121
+        ]
+      ],
+      "index_row": 58,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-54,56-121",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/fable/SPEC.md",
+      "git_blob": "58d6ddb924e79f7e86a8d630db1144b573fd13af",
+      "sha256": "93957683d0592b435dca04b95aa07f68157dec833816977b4baa4bf43b077bac",
+      "normalized_lf_sha256": "93957683d0592b435dca04b95aa07f68157dec833816977b4baa4bf43b077bac",
+      "bytes": 2218,
+      "lines": 64,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          64
+        ]
+      ],
+      "index_row": 59,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "33-41,47-64",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/fable/TRACEABILITY.md",
+      "git_blob": "4560555d3af2a17eb20910ad6bc811c9e21e5465",
+      "sha256": "f05b13ecdfb77348ae039ef047b6d2798a31ad4e866fcf55096393bd7094dd5f",
+      "normalized_lf_sha256": "f05b13ecdfb77348ae039ef047b6d2798a31ad4e866fcf55096393bd7094dd5f",
+      "bytes": 3443,
+      "lines": 31,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "index_row": 60,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "13-24",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/generated/INDICATOR_CATALOG_TABLE.md",
+      "git_blob": "3e1d8a30dd2204fc46e80b6d4e9f4f42e67b4c0d",
+      "sha256": "c70514edf350021fb1be9048a8e560894e3ab68d39e2dd1da9ce38821d0ca5ca",
+      "normalized_lf_sha256": "c70514edf350021fb1be9048a8e560894e3ab68d39e2dd1da9ce38821d0ca5ca",
+      "bytes": 12772,
+      "lines": 177,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          177
+        ]
+      ],
+      "index_row": 48,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "161-172",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/graph.md",
+      "git_blob": "8428bcd3f48d0e27f487d15caa1d75793e466c65",
+      "sha256": "6753da2f2d761c1f11f71e584827b3cfbbd4abaa05f335327172b9b4f04ae284",
+      "normalized_lf_sha256": "6753da2f2d761c1f11f71e584827b3cfbbd4abaa05f335327172b9b4f04ae284",
+      "bytes": 18786,
+      "lines": 442,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          442
+        ]
+      ],
+      "index_row": 47,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "2-33,55-63,89-97,393-410",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/FINAL_REQUIRED_FLOW.md",
+      "git_blob": "608b4dcff43f4119894cca93e6445c5f370d4997",
+      "sha256": "59e0a58fc39f26775470e5a3e80d30d1f9416188da278a27c81bb8bbfc3ee1ab",
+      "normalized_lf_sha256": "59e0a58fc39f26775470e5a3e80d30d1f9416188da278a27c81bb8bbfc3ee1ab",
+      "bytes": 66519,
+      "lines": 1580,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          1111
+        ],
+        [
+          1114,
+          1133
+        ],
+        [
+          1178,
+          1262
+        ],
+        [
+          1327,
+          1580
+        ]
+      ],
+      "index_row": 49,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-54,506-621,647-699,795-919,927-1077,1118-1133,1179-1256,1327-1580",
+      "current_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED"
+    },
+    {
+      "path": "docs/plans/INDICATOR_COVERAGE_V199.md",
+      "git_blob": "406da650aab4d8592ca0afff253a2f9eed866331",
+      "sha256": "b0fafdb751abf26d9aafbcd1e5cac4686be886206a8f682a3ca5399649a7a356",
+      "normalized_lf_sha256": "b0fafdb751abf26d9aafbcd1e5cac4686be886206a8f682a3ca5399649a7a356",
+      "bytes": 3131,
+      "lines": 37,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/plans/OPENALGO_PAPER_TO_LIVE_REMAINING_BUILD_PLAN.md",
+      "git_blob": "c287ee3a3b1d6b4b59e81e7f8e702b8f3f7b94a7",
+      "sha256": "3f177ee1a97f22596eaf4f3ab14c7a5f282b70372b7054257d17f0a45b146b5c",
+      "normalized_lf_sha256": "3f177ee1a97f22596eaf4f3ab14c7a5f282b70372b7054257d17f0a45b146b5c",
+      "bytes": 5973,
+      "lines": 239,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/plans/ORB_CONTEXT_NATIVE_PLAN_V2.md",
+      "git_blob": "efc06504ef0f67cbfb8a2f8d5e6494a65a6af0bf",
+      "sha256": "a52b1e3ff1576da7531d7a27d96d2dc6673299eb6a29ac3f297cf17ab60f7bee",
+      "normalized_lf_sha256": "a52b1e3ff1576da7531d7a27d96d2dc6673299eb6a29ac3f297cf17ab60f7bee",
+      "bytes": 49897,
+      "lines": 563,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          563
+        ]
+      ],
+      "index_row": 4,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-563",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_EXTERNAL_REVIEW_BRIEF.md",
+      "git_blob": "87129c8a727f883ce9f5aa0cdbdce30d426300b5",
+      "sha256": "d90fcb43219fc8cc211b32898a23a7227ccbf0b4844e299837f2f4f0b374923a",
+      "normalized_lf_sha256": "d90fcb43219fc8cc211b32898a23a7227ccbf0b4844e299837f2f4f0b374923a",
+      "bytes": 4072,
+      "lines": 76,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "index_row": 8,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-76",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_GAP_TRADING_EXTERNAL_REVIEW_BRIEF.md",
+      "git_blob": "03c19115d418609307d6c9ed0177b702a25ce9dd",
+      "sha256": "28a3edb01b13dc7770904189e554e4be726c9b65e8f854b940f389315131851d",
+      "normalized_lf_sha256": "28a3edb01b13dc7770904189e554e4be726c9b65e8f854b940f389315131851d",
+      "bytes": 7372,
+      "lines": 126,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          126
+        ]
+      ],
+      "index_row": 9,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-126",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_RESEARCH_ENGINE_PLAN.md",
+      "git_blob": "0696ca63daff27788b625a604c6d084d2b1b0db8",
+      "sha256": "bc39e088d60cd8bb817f35c0638265e7bb021a1194ee0d83fe285d3cb68da530",
+      "normalized_lf_sha256": "bc39e088d60cd8bb817f35c0638265e7bb021a1194ee0d83fe285d3cb68da530",
+      "bytes": 34986,
+      "lines": 792,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          792
+        ]
+      ],
+      "index_row": 2,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-792",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_STRATEGY_MEMORANDUM.md",
+      "git_blob": "0ab220591933795f53ffcef7f27a4b37891177a5",
+      "sha256": "2386ed9eee4169499750fee023256dc22f004f78f82ef860fa92db7843d592af",
+      "normalized_lf_sha256": "2386ed9eee4169499750fee023256dc22f004f78f82ef860fa92db7843d592af",
+      "bytes": 47180,
+      "lines": 390,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          390
+        ]
+      ],
+      "index_row": 5,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-390",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_TIMING_RESEARCH_V197.md",
+      "git_blob": "3dd0d56c3625c54f907d3e05381d632d735667f6",
+      "sha256": "ffcc638ec7f6779d74d35b56a89d5e19a255a19b060dc51565fe464ce7c908dc",
+      "normalized_lf_sha256": "ffcc638ec7f6779d74d35b56a89d5e19a255a19b060dc51565fe464ce7c908dc",
+      "bytes": 5359,
+      "lines": 77,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          77
+        ]
+      ],
+      "index_row": 3,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-77",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_V201B_NSE_REVIEW_KIMI_PART2.md",
+      "git_blob": "90e6cc9a0895ce04a9fc135bf615462421e54ce4",
+      "sha256": "798bcbee7d0a8848157a8299c1dbcb43013c28296e3611d3c947bb1acb14d4aa",
+      "normalized_lf_sha256": "798bcbee7d0a8848157a8299c1dbcb43013c28296e3611d3c947bb1acb14d4aa",
+      "bytes": 35501,
+      "lines": 170,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          170
+        ]
+      ],
+      "index_row": 12,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-170",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_V201C_NSE_REVIEW_KIMI_PART3.md",
+      "git_blob": "3acf58fe692b0a1707778e819863e82b142a63e6",
+      "sha256": "01f02a66986c07839acf6bdeecbbcc7845fa039c2a81aedd9c33e67cc337f691",
+      "normalized_lf_sha256": "01f02a66986c07839acf6bdeecbbcc7845fa039c2a81aedd9c33e67cc337f691",
+      "bytes": 17305,
+      "lines": 177,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          177
+        ]
+      ],
+      "index_row": 13,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-177",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_V201_NSE_REVIEW_KIMI.md",
+      "git_blob": "e984c76cb652933e17a232457e2fd733e133d862",
+      "sha256": "b1be87728f31df3f7fe5845cd382011d252223c45f53211a4443b270a28ff56c",
+      "normalized_lf_sha256": "b1be87728f31df3f7fe5845cd382011d252223c45f53211a4443b270a28ff56c",
+      "bytes": 39948,
+      "lines": 322,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          322
+        ]
+      ],
+      "index_row": 11,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-322",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_V201_PRECODE_REVIEW_KIMI.md",
+      "git_blob": "82bbba6bb5475820121684e73d0cdfed1858ddf5",
+      "sha256": "b4d3b24d47327e9d780797d328c5474d7fc1e4556d11e8c1908339e4189a98a9",
+      "normalized_lf_sha256": "b4d3b24d47327e9d780797d328c5474d7fc1e4556d11e8c1908339e4189a98a9",
+      "bytes": 18959,
+      "lines": 166,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          166
+        ]
+      ],
+      "index_row": 10,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-166",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_V201_VERIFIED_ANSWER.md",
+      "git_blob": "5b3b9818f2d19c361be8942dec82113e77a85623",
+      "sha256": "f9b650aa5175ffce6e74364b48553c1465a91ec8dbc2aa4302d9118458c23b8c",
+      "normalized_lf_sha256": "f9b650aa5175ffce6e74364b48553c1465a91ec8dbc2aa4302d9118458c23b8c",
+      "bytes": 20459,
+      "lines": 151,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          151
+        ]
+      ],
+      "index_row": 14,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-151",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_V2_BUILD_PLAN.md",
+      "git_blob": "6ef17751ff287456b36f6d4b29ba050178b347d1",
+      "sha256": "cef90dd1fc18bea94492808c865584a45943f853b7a8aacbd4d13bb8abe2b394",
+      "normalized_lf_sha256": "cef90dd1fc18bea94492808c865584a45943f853b7a8aacbd4d13bb8abe2b394",
+      "bytes": 3339,
+      "lines": 68,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          68
+        ]
+      ],
+      "index_row": 6,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-68",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/ORB_V2_JUDGE_FINDINGS.md",
+      "git_blob": "1981b5efa2b520446bebba6dff762bc873d49b27",
+      "sha256": "f208f4a3d80bb12debc043674dd51f60cd8a47b943d2bfca43588064552759e9",
+      "normalized_lf_sha256": "f208f4a3d80bb12debc043674dd51f60cd8a47b943d2bfca43588064552759e9",
+      "bytes": 18957,
+      "lines": 147,
+      "category": "dedicated_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          147
+        ]
+      ],
+      "index_row": 7,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-147",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/PROJECT_GOD_VIEW_FOR_AI.md",
+      "git_blob": "f39a46337bfa4036263502869d94f740111a3d9d",
+      "sha256": "1a5c00698dfeb9aa8642dc5354601f722798c934c86f455368478a1f79b0272f",
+      "normalized_lf_sha256": "1a5c00698dfeb9aa8642dc5354601f722798c934c86f455368478a1f79b0272f",
+      "bytes": 40526,
+      "lines": 865,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          865
+        ]
+      ],
+      "index_row": 50,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "4-57,212-338,399-407,567-575,668-676,749-766,783-791,850-863",
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+    },
+    {
+      "path": "docs/plans/TRADE_VISION_ARCHITECTURE_DESIGN.md",
+      "git_blob": "7c395ebc29df05fa46473993b3dca25d2b25eda4",
+      "sha256": "b1db7131cddee77f4c685a50f1a0fd6f75710183ee01d4cee52f3f9487e8c9bb",
+      "normalized_lf_sha256": "b1db7131cddee77f4c685a50f1a0fd6f75710183ee01d4cee52f3f9487e8c9bb",
+      "bytes": 155692,
+      "lines": 2861,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED",
+      "prior_reviewed_line_ranges": [
+        [
+          1,
+          126
+        ],
+        [
+          134,
+          177
+        ],
+        [
+          180,
+          385
+        ],
+        [
+          388,
+          613
+        ],
+        [
+          652,
+          724
+        ],
+        [
+          766,
+          2378
+        ],
+        [
+          2501,
+          2523
+        ],
+        [
+          2572,
+          2598
+        ],
+        [
+          2675,
+          2699
+        ],
+        [
+          2766,
+          2861
+        ]
+      ],
+      "index_row": 51,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1-126,136-177,191-283,306-382,446-612,652-721,779-1161,1174-1205,1282-1290,1390-1398,1662-2314,2367-2378,2502-2523,2572-2580,2675-2683,2767-2861",
+      "current_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED"
+    },
+    {
+      "path": "docs/plans/TRADE_VISION_FULL_INDICATOR_MEMORY_PLAN.md",
+      "git_blob": "4d86f13bc930d1248f9615d73108591f3f88f649",
+      "sha256": "82f303956eaa2192329078971628c822b18032fa8176f8f5bdf5e7c42a533afc",
+      "normalized_lf_sha256": "82f303956eaa2192329078971628c822b18032fa8176f8f5bdf5e7c42a533afc",
+      "bytes": 111321,
+      "lines": 3321,
+      "category": "shared_orb",
+      "indexed": true,
+      "prior_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED",
+      "prior_reviewed_line_ranges": [
+        [
+          1043,
+          1063
+        ],
+        [
+          1079,
+          1142
+        ],
+        [
+          2027,
+          2062
+        ],
+        [
+          3002,
+          3054
+        ]
+      ],
+      "index_row": 52,
+      "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
+      "source_anchor_lines": "1043-1142,2027-2062,3002-3054",
+      "current_review_scope": "ORB_SECTIONS_REVIEWED_OTHER_CONTENT_PRESERVED"
+    },
+    {
+      "path": "docs/plans/TRADE_VISION_MAX_CHART_REASONING_V1_70_TO_V1_79_PLAN.md",
+      "git_blob": "269ccdb491aace5b8f08b02b130fca49ef9b04fb",
+      "sha256": "a083a70078cf0e6bdc5b5942caf87aa4d10cdb8ec1e9781da3214b771c056164",
+      "normalized_lf_sha256": "a083a70078cf0e6bdc5b5942caf87aa4d10cdb8ec1e9781da3214b771c056164",
+      "bytes": 33089,
+      "lines": 1285,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/runbooks/EXTERNAL_AI_CREDENTIALS_RUNBOOK.md",
+      "git_blob": "cd1e5216fbc61c8ac2919e6a61811099559778f7",
+      "sha256": "4b2bbed50273ce4225f0e6a2ee8cc64e6659ef6d0a90a8f974cdcc56dff39e12",
+      "normalized_lf_sha256": "4b2bbed50273ce4225f0e6a2ee8cc64e6659ef6d0a90a8f974cdcc56dff39e12",
+      "bytes": 4554,
+      "lines": 178,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/runbooks/deployment-backup-restore.md",
+      "git_blob": "d8a1e6e3abf1d72c05165d5b0b11d2a6aaa501d7",
+      "sha256": "50e28b13dbd85e9ecd0ae799067e9c671cceddd8fa203d6863e841145668c385",
+      "normalized_lf_sha256": "50e28b13dbd85e9ecd0ae799067e9c671cceddd8fa203d6863e841145668c385",
+      "bytes": 546,
+      "lines": 9,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/runbooks/flow-reaudit.md",
+      "git_blob": "c8b4a94b30436dbf3fb1a2873b686d3979464899",
+      "sha256": "ce61170799d9f277d0f2d57941beac25234a11a2dd3d53da38b032a0fb3d044b",
+      "normalized_lf_sha256": "ce61170799d9f277d0f2d57941beac25234a11a2dd3d53da38b032a0fb3d044b",
+      "bytes": 1716,
+      "lines": 42,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/runbooks/openalgo-adapter-health.md",
+      "git_blob": "b2e7e9fe99a227e546521a0b81ee38deccef1ce4",
+      "sha256": "251ce4d829f7c84c96c3a1d8850978c4044fe45e64f2ea12d8790e77474b1848",
+      "normalized_lf_sha256": "251ce4d829f7c84c96c3a1d8850978c4044fe45e64f2ea12d8790e77474b1848",
+      "bytes": 332,
+      "lines": 7,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/runbooks/openalgo-transport-backlog.md",
+      "git_blob": "e0b2671c3453f90efc149c35c9ef0ca1ed92ff65",
+      "sha256": "6ea5979bb4ad7bcabf5cf1fcdac95c3d5f4879f25c7fa178c6f92420a442380d",
+      "normalized_lf_sha256": "6ea5979bb4ad7bcabf5cf1fcdac95c3d5f4879f25c7fa178c6f92420a442380d",
+      "bytes": 382,
+      "lines": 7,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/runbooks/openalgo-transport-circuit.md",
+      "git_blob": "3266da451f2eeb652e4ab55bd47d59b2165b8959",
+      "sha256": "f5c7809b0a5c1dbb771a1880531428733ef83b0dc3582db413db4a44bd09d05f",
+      "normalized_lf_sha256": "f5c7809b0a5c1dbb771a1880531428733ef83b0dc3582db413db4a44bd09d05f",
+      "bytes": 472,
+      "lines": 8,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/runbooks/openalgo-transport-dead-letter.md",
+      "git_blob": "65a14a52448dbd3f70f8ef613bc9ffdb44ebaca1",
+      "sha256": "7c79e3fc1c60c81701ed53e0752a1ea2f791b3078490584e83672ed0e33c019b",
+      "normalized_lf_sha256": "7c79e3fc1c60c81701ed53e0752a1ea2f791b3078490584e83672ed0e33c019b",
+      "bytes": 378,
+      "lines": 7,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/runbooks/openalgo-transport-slo.md",
+      "git_blob": "286b1eed3e16449293e0d9a4e5c8122a377b3f99",
+      "sha256": "6f6f1afda2fc2f7d8bf997a23ba11227ea5f4c360fd766f0f92088302b773348",
+      "normalized_lf_sha256": "6f6f1afda2fc2f7d8bf997a23ba11227ea5f4c360fd766f0f92088302b773348",
+      "bytes": 460,
+      "lines": 7,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/test-reports/RELIANCE_MULTITIMEFRAME_RESEARCH.md",
+      "git_blob": "5ccc03a1b05cf14b2e3080bbb14efd9fdceda7b5",
+      "sha256": "83e0f96edcfb286be9464d9bcb3db8d60c2904461db6120f7d1aeb16e9c0b711",
+      "normalized_lf_sha256": "83e0f96edcfb286be9464d9bcb3db8d60c2904461db6120f7d1aeb16e9c0b711",
+      "bytes": 7869,
+      "lines": 109,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/test-reports/RELIANCE_NSE_1m_VALIDATION.md",
+      "git_blob": "0fa6902145ea3aa55ba228b46a23d8b0904e957a",
+      "sha256": "6332c54da973cf304e20348763ed18c0f545922f46afd3c13f9ee83ea678eff0",
+      "normalized_lf_sha256": "6332c54da973cf304e20348763ed18c0f545922f46afd3c13f9ee83ea678eff0",
+      "bytes": 3412,
+      "lines": 102,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/test-reports/RELIANCE_TWIN_KRONOS_BASE_RESEARCH.md",
+      "git_blob": "f03c7d0ae266cf54b88cc831e4e2a07452c08e8b",
+      "sha256": "485c8e5fa389c88d4785a24867ef45c2907a1081fa9647814e0e75e14841126a",
+      "normalized_lf_sha256": "485c8e5fa389c88d4785a24867ef45c2907a1081fa9647814e0e75e14841126a",
+      "bytes": 3678,
+      "lines": 74,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "docs/test-reports/RELIANCE_TWIN_REAL_RESEARCH.md",
+      "git_blob": "a5e88f825a431892098025ec56ca5a02c5e325b5",
+      "sha256": "20654e9bb8346478cc12e835f40e02818d1a8c60b3037a3e11ad28dc8f650478",
+      "normalized_lf_sha256": "20654e9bb8346478cc12e835f40e02818d1a8c60b3037a3e11ad28dc8f650478",
+      "bytes": 3720,
+      "lines": 74,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/API.md",
+      "git_blob": "270156af1947dff01aabf70feb436960251e717a",
+      "sha256": "25ff886ffa87cad1a58da110858156fe2d2ab78464ff4121ec1bca69514b2d51",
+      "normalized_lf_sha256": "25ff886ffa87cad1a58da110858156fe2d2ab78464ff4121ec1bca69514b2d51",
+      "bytes": 16171,
+      "lines": 724,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/ARCHITECTURE.md",
+      "git_blob": "51e5af63f87aabe8f997dda7422a5fc86c5b9872",
+      "sha256": "8cd460697a219d6254728cd3a181a4c691d084ecc5c40aa9bbbcdae37d72cf79",
+      "normalized_lf_sha256": "8cd460697a219d6254728cd3a181a4c691d084ecc5c40aa9bbbcdae37d72cf79",
+      "bytes": 26030,
+      "lines": 596,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/PWA_MOBILE_UPGRADE.md",
+      "git_blob": "eedaef98cefd738e3d491100f186f49a700036b6",
+      "sha256": "b2c4c93b1b0e64b79db8546406da3835332d2be44ec67c9d71bd89aee7d03840",
+      "normalized_lf_sha256": "b2c4c93b1b0e64b79db8546406da3835332d2be44ec67c9d71bd89aee7d03840",
+      "bytes": 4487,
+      "lines": 165,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/README.md",
+      "git_blob": "d0244f6524fab5f04b29975776c34287a6949786",
+      "sha256": "01d7b44da4acb14fd7fc552d42fc9888bbde0fc19b82f15f4d17620bf83c69e0",
+      "normalized_lf_sha256": "01d7b44da4acb14fd7fc552d42fc9888bbde0fc19b82f15f4d17620bf83c69e0",
+      "bytes": 32371,
+      "lines": 685,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/README_MIGRATION.md",
+      "git_blob": "02967d11692d8fb4cded4b3db43fae1e1fbb294a",
+      "sha256": "68e025812afa9a1cee60601e8c06ede9fca3907c749afe4e7ae1d79d3989d9a0",
+      "normalized_lf_sha256": "68e025812afa9a1cee60601e8c06ede9fca3907c749afe4e7ae1d79d3989d9a0",
+      "bytes": 2878,
+      "lines": 66,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/reports/indicator_audit/AAPL_5m_10_indicator_production_readiness.md",
+      "git_blob": "4cde36a017e87ad29289291cf8aa92587d84e210",
+      "sha256": "e4c3c371d8176f30edc2da5f8676e9d6782e92b05629885a905ca8eeb157f2a7",
+      "normalized_lf_sha256": "e4c3c371d8176f30edc2da5f8676e9d6782e92b05629885a905ca8eeb157f2a7",
+      "bytes": 2077,
+      "lines": 42,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/reports/indicator_audit/AAPL_5m_last5_indicators_formula_notes.md",
+      "git_blob": "df82de324964490347dcd924bb597f972751097c",
+      "sha256": "73d2bb7b9fae1e9f9d6ae2caa1218cd45c1d95bf61029611eb676f67031827a8",
+      "normalized_lf_sha256": "73d2bb7b9fae1e9f9d6ae2caa1218cd45c1d95bf61029611eb676f67031827a8",
+      "bytes": 1936,
+      "lines": 39,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/reports/indicator_audit/AAPL_5m_next5_indicators_formula_notes.md",
+      "git_blob": "28a66d06758d8d3b34fe576bd0dee2186defe574",
+      "sha256": "b655d225436e02f83ddc2c1b0083c1ca997f219d70b809b18485554c1fd409d8",
+      "normalized_lf_sha256": "b655d225436e02f83ddc2c1b0083c1ca997f219d70b809b18485554c1fd409d8",
+      "bytes": 1597,
+      "lines": 43,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/reports/indicator_audit/INFY_5m_10_indicator_production_readiness.md",
+      "git_blob": "9ed7a1b890977a06e020a8565996c707bda8d488",
+      "sha256": "f1a9fa9164748da6fb049e39d19059581f0aa4dfd10597d9e3c5503baeeb9f66",
+      "normalized_lf_sha256": "f1a9fa9164748da6fb049e39d19059581f0aa4dfd10597d9e3c5503baeeb9f66",
+      "bytes": 4003,
+      "lines": 38,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/reports/indicator_audit/INFY_5m_pattern_indicator_audit.md",
+      "git_blob": "89f5fa681eb88faf59ab6962574b51614f95565b",
+      "sha256": "492e0e3ea9479d26127334b92ff15f757768b8677651d6b562b385fe5cf2770c",
+      "normalized_lf_sha256": "492e0e3ea9479d26127334b92ff15f757768b8677651d6b562b385fe5cf2770c",
+      "bytes": 1944,
+      "lines": 29,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/reports/indicator_audit/test_pack/INFY_5m_indicator_formula_notes.md",
+      "git_blob": "cf4e39e660c99b0a28668a7275cbc8bd61327f21",
+      "sha256": "286c7f9d8a5ddcdfc069e6bd5cd20d888f8d84adf9e54e9b4d8e17be727148d3",
+      "normalized_lf_sha256": "286c7f9d8a5ddcdfc069e6bd5cd20d888f8d84adf9e54e9b4d8e17be727148d3",
+      "bytes": 8093,
+      "lines": 151,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    },
+    {
+      "path": "legacy/stock_app/reports/indicator_audit/test_pack/PROMPT_external_ai_indicator_review.md",
+      "git_blob": "e0c75197a71f5ff5469d5e3ce8659d92df2186d2",
+      "sha256": "8d2c6854922ff104df68825d405f1e6cbf4400ba22484d91ed67ea4f9811a6e4",
+      "normalized_lf_sha256": "8d2c6854922ff104df68825d405f1e6cbf4400ba22484d91ed67ea4f9811a6e4",
+      "bytes": 1777,
+      "lines": 38,
+      "category": "outside_orb_explanation_scope",
+      "indexed": false,
+      "prior_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM",
+      "prior_reviewed_line_ranges": [],
+      "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
+    }
+  ]
+}
