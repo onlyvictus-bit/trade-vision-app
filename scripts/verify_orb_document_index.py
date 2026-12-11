@@ -89,12 +89,23 @@ def check_table(text, sources):
 def check_current_source(row, data):
     # Original SHA remains in the registry; this one declared normalization only
     # permits Git's Windows CRLF/LF conversion, not content edits.
-    require(sha(data.replace(b'\r\n', b'\n')) == row['normalized_lf_sha256'], 'Stale/changed source: ' + row['path'])
+    require(sha(data.replace(b'\r\n', b'\n')) == row.get('current_normalized_lf_sha256', row['normalized_lf_sha256']), 'Stale/changed source: ' + row['path'])
 
 
 def verify(text=None):
     registry = json.loads((ROOT / REGISTRY).read_text(encoding='utf-8'))
     text = text if text is not None else (ROOT / INDEX).read_text(encoding='utf-8')
+    index_bytes = (ROOT / INDEX).read_bytes()
+    appendix = registry.get('verbatim_appendix')
+    if appendix:
+        entries = appendix['blocks']
+        require(len(entries) == len({e['path'] for e in entries}) == 68, 'Expected 68 unique full-text blocks')
+        require({e['path'] for e in entries} == {r['path'] for r in registry['sources'] if r['indexed']}, 'Full-text membership differs from index')
+        for entry in entries:
+            raw = index_bytes[entry['offset']:entry['offset'] + entry['bytes']]
+            original = next(r for r in registry['sources'] if r['path'] == entry['path'])
+            require(sha(raw) == entry['sha256'] == original['sha256'] and len(raw) == original['bytes'], 'Full-text original bytes changed: ' + entry['path'])
+        text = text.partition(appendix['marker'])[0]
     require(registry['schema'] == 1, 'Unsupported source registry schema')
     sources = registry['sources']
     require(len(sources) == len({r['path'] for r in sources}) == 97, 'Expected 97 unique baseline Markdown sources')
@@ -174,7 +185,7 @@ def verify(text=None):
         require(path.is_relative_to(ROOT) and path.is_file(), 'Broken/outside relative link: ' + target)
         relative_links += 1
     require(registry['claude_mon']['strict_semantic_complete'] is False, 'Source audit cannot certify semantic COMPLETE')
-    return {'verdict': 'PASS_DOCUMENT_INDEX_CHECKS', 'source_commit': commit, 'baseline_md': 97, 'indexed_files': 68, 'original_hashes_checked': 97, 'current_source_freshness_checked': 97, 'file_tables': 6, 'visual_maps': 1, 'activity_grouped_source_files': 68, 'relative_links_checked': relative_links, 'pinned_links_checked': pinned_links, 'exact_duplicate_md_groups': 0, 'strict_semantic_complete': False, 'application_tests': 'NOT_RUN_DOCUMENTATION_ONLY'}
+    return {'verdict': 'PASS_DOCUMENT_INDEX_CHECKS', 'source_commit': commit, 'baseline_md': 97, 'indexed_files': 68, 'original_hashes_checked': 97, 'current_source_freshness_checked': 97, 'file_tables': 6, 'visual_maps': 1, 'activity_grouped_source_files': 68, 'relative_links_checked': relative_links, 'pinned_links_checked': pinned_links, 'exact_duplicate_md_groups': 0, 'strict_semantic_complete': False, 'application_tests': 'NOT_RUN_DOCUMENTATION_ONLY', 'verbatim_source_blocks_verified': len(appendix['blocks']) if appendix else 0}
 
 
 def self_test():

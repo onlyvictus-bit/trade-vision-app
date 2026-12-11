@@ -1,0 +1,2 @@
+# Preserve exact original line endings inside the verified ORB source appendix.
+/docs/ORB_DOCUMENT_INDEX.md -text

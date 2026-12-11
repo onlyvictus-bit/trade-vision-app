@@ -4,7 +4,8 @@
 > 1) **Question → which file?** (former `CONTEXT_INDEX.md`)  
 > 2) **Which code/doc owns what?** (former `FILE_OWNERSHIP_MAP.md`)  
 > 3) **Full library catalog** of docs/folders, read order, plans, audit  
-> **Last updated: 2026-09-08 (application brain/skeleton/wiring reference + Canonical Decision Spine evolution roadmap indexed; AFRE v4 stabilization checkpoint recorded)**  
+> **ORB navigation updated: 2026-12-11** — dedicated ORB index and verified full-text appendix linked.
+> **Previous application-map update: 2026-09-08 (application brain/skeleton/wiring reference + Canonical Decision Spine evolution roadmap indexed; AFRE v4 stabilization checkpoint recorded)**  
 > **Monorepo root:** `D:\Projects\trading-platforms\stock-app`  
 > **Trade Vision root:** `...\stock-app\trade-vision-app`  
 > **Do not treat this as code source of truth** — code truth is implementation; this is the **map to all maps**.  
@@ -15,7 +16,7 @@
 
 ## How to use this index (start here — no confusion)
 
-**This is the only map file you need for navigation.**  
+**Start here for general navigation. For the focused ORB document catalogue and complete source text, open [ORB_DOCUMENT_INDEX.md](ORB_DOCUMENT_INDEX.md).**  
 Do **not** look for `CONTEXT_INDEX.md` or `FILE_OWNERSHIP_MAP.md` (merged here).
 
 ### Three jobs — three places
@@ -35,10 +36,11 @@ Brain/wiring evolution               → APPLICATION_BRAIN_SKELETON_AND_WIRING P
 Deep onboarding / every doc named?  → §0 then §12 (do not read whole file if you only need one answer)
 ```
 
-### Related files (not this map)
+### Related files and focused indexes
 
 | Job | File |
 |-----|------|
+| **ORB documents: inventory, activity groups and complete original text** | **[ORB_DOCUMENT_INDEX.md](ORB_DOCUMENT_INDEX.md)** — 68 source documents, four-column explanations, one location map, verified full-text appendix and review limits. |
 | Latest version + full ship log | `docs/IMPLEMENTATION_STATUS.md` (tip at top) |
 | What to build next | `docs/NEXT_BUILD_TARGET.md` |
 | Product spine requirement | `docs/plans/FINAL_REQUIRED_FLOW.md` |

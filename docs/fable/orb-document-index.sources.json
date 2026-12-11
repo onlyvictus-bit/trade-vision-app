@@ -549,7 +549,9 @@
       "index_row": 30,
       "summary_recheck": "Pasted description rechecked against source; source byte identity freshly verified.",
       "source_anchor_lines": "56-105,210-286,488-496,557-676,728-847,953-1017,1127-1148,1276-1284,1387-1425",
-      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED"
+      "current_review_scope": "FULL_SOURCE_REVIEW_RECORDED",
+      "current_normalized_lf_sha256": "80503a3bd4a11e39d4e0adfc5eb5dc7ff3a23a144f63a4199945de07c8ab120d",
+      "current_change_reason": "2026-12-11: intentional ORB index navigation update; frozen original source identity above is retained."
     },
     {
       "path": "docs/FRONTEND_PANEL_MAP.md",
@@ -2000,5 +2002,422 @@
       "prior_reviewed_line_ranges": [],
       "current_review_scope": "INVENTORIED_AND_PRESERVED_NO_SEMANTIC_REVIEW_CLAIM"
     }
-  ]
+  ],
+  "verbatim_appendix": {
+    "index": "docs/ORB_DOCUMENT_INDEX.md",
+    "verification_date": "2026-12-11",
+    "source_commit": "7a15bfb3717d34ea75d19a6584a3ef814fae8001",
+    "included_blocks": 68,
+    "marker": "<!-- ORB_VERBATIM_SOURCES_BEGIN -->",
+    "blocks": [
+      {
+        "path": "docs/ORB_SIMPLE_FLOW.md",
+        "offset": 128927,
+        "bytes": 7966,
+        "sha256": "639bf51bcfdf8d5aeece4482cad24eb93b75ccb3cc3fec5145ff0b4807fd772a"
+      },
+      {
+        "path": "docs/plans/ORB_RESEARCH_ENGINE_PLAN.md",
+        "offset": 137069,
+        "bytes": 34986,
+        "sha256": "bc39e088d60cd8bb817f35c0638265e7bb021a1194ee0d83fe285d3cb68da530"
+      },
+      {
+        "path": "docs/plans/ORB_TIMING_RESEARCH_V197.md",
+        "offset": 172230,
+        "bytes": 5359,
+        "sha256": "ffcc638ec7f6779d74d35b56a89d5e19a255a19b060dc51565fe464ce7c908dc"
+      },
+      {
+        "path": "docs/plans/ORB_CONTEXT_NATIVE_PLAN_V2.md",
+        "offset": 177767,
+        "bytes": 49897,
+        "sha256": "a52b1e3ff1576da7531d7a27d96d2dc6673299eb6a29ac3f297cf17ab60f7bee"
+      },
+      {
+        "path": "docs/plans/ORB_STRATEGY_MEMORANDUM.md",
+        "offset": 227839,
+        "bytes": 47180,
+        "sha256": "2386ed9eee4169499750fee023256dc22f004f78f82ef860fa92db7843d592af"
+      },
+      {
+        "path": "docs/plans/ORB_V2_BUILD_PLAN.md",
+        "offset": 275187,
+        "bytes": 3339,
+        "sha256": "cef90dd1fc18bea94492808c865584a45943f853b7a8aacbd4d13bb8abe2b394"
+      },
+      {
+        "path": "docs/plans/ORB_V2_JUDGE_FINDINGS.md",
+        "offset": 278699,
+        "bytes": 18957,
+        "sha256": "f208f4a3d80bb12debc043674dd51f60cd8a47b943d2bfca43588064552759e9"
+      },
+      {
+        "path": "docs/plans/ORB_EXTERNAL_REVIEW_BRIEF.md",
+        "offset": 297832,
+        "bytes": 4072,
+        "sha256": "d90fcb43219fc8cc211b32898a23a7227ccbf0b4844e299837f2f4f0b374923a"
+      },
+      {
+        "path": "docs/plans/ORB_GAP_TRADING_EXTERNAL_REVIEW_BRIEF.md",
+        "offset": 302092,
+        "bytes": 7372,
+        "sha256": "28a3edb01b13dc7770904189e554e4be726c9b65e8f854b940f389315131851d"
+      },
+      {
+        "path": "docs/plans/ORB_V201_PRECODE_REVIEW_KIMI.md",
+        "offset": 309645,
+        "bytes": 18959,
+        "sha256": "b4d3b24d47327e9d780797d328c5474d7fc1e4556d11e8c1908339e4189a98a9"
+      },
+      {
+        "path": "docs/plans/ORB_V201_NSE_REVIEW_KIMI.md",
+        "offset": 328782,
+        "bytes": 39948,
+        "sha256": "b1be87728f31df3f7fe5845cd382011d252223c45f53211a4443b270a28ff56c"
+      },
+      {
+        "path": "docs/plans/ORB_V201B_NSE_REVIEW_KIMI_PART2.md",
+        "offset": 368914,
+        "bytes": 35501,
+        "sha256": "798bcbee7d0a8848157a8299c1dbcb43013c28296e3611d3c947bb1acb14d4aa"
+      },
+      {
+        "path": "docs/plans/ORB_V201C_NSE_REVIEW_KIMI_PART3.md",
+        "offset": 404600,
+        "bytes": 17305,
+        "sha256": "01f02a66986c07839acf6bdeecbbcc7845fa039c2a81aedd9c33e67cc337f691"
+      },
+      {
+        "path": "docs/plans/ORB_V201_VERIFIED_ANSWER.md",
+        "offset": 422083,
+        "bytes": 20459,
+        "sha256": "f9b650aa5175ffce6e74364b48553c1465a91ec8dbc2aa4302d9118458c23b8c"
+      },
+      {
+        "path": "data/orb_research/d70a4a6a-58a4-56dc-9a00-6994497eb291_summary.md",
+        "offset": 442745,
+        "bytes": 2218,
+        "sha256": "eb2447a135e111d286296dbbee1c1b314398d1d518577667aa49173e27b505ae"
+      },
+      {
+        "path": "data/orb_research/df041be8-2a41-5655-b911-85fc34e1d51f_summary.md",
+        "offset": 445166,
+        "bytes": 1599,
+        "sha256": "b1623a41d006cdae1115ba3c79f68b1fdd550d625c95754a69d81ce3b0cfcb47"
+      },
+      {
+        "path": "data/orb_research/v197_m4_analysis.md",
+        "offset": 446940,
+        "bytes": 3440,
+        "sha256": "5d5b1f39d25808dcece3338cf20b66aeb8da5372a1801626b9eeab4f38489075"
+      },
+      {
+        "path": "delete/orb_pretest_v1.md",
+        "offset": 450541,
+        "bytes": 730,
+        "sha256": "16f0067d8da4a876f7f9c164f35b6884d13043521f5f837695be4f583921a472"
+      },
+      {
+        "path": "docs/afre/README.md",
+        "offset": 451429,
+        "bytes": 13228,
+        "sha256": "5a86f32153dc242b87acd5decbb67b13952a409334239b2657041002fa4a7f38"
+      },
+      {
+        "path": "docs/afre/ARCHITECTURE.md",
+        "offset": 464820,
+        "bytes": 6652,
+        "sha256": "171ae8826659050e36ed776c48c9a9e9450334106074232a3b8d6f11284d11dc"
+      },
+      {
+        "path": "docs/afre/OPERATIONS.md",
+        "offset": 471633,
+        "bytes": 8064,
+        "sha256": "88401e641ecb920c483be17be6bf1a43fdc718aeebaba9ed13bc43af912da6fe"
+      },
+      {
+        "path": "docs/afre/POLICY_AND_PROOF.md",
+        "offset": 479864,
+        "bytes": 8041,
+        "sha256": "71834345f433a2873006a928c5c1e06088c85584b021e35899f9f565e74da556"
+      },
+      {
+        "path": "docs/afre/VALIDATION_AND_LIMITS.md",
+        "offset": 488077,
+        "bytes": 6300,
+        "sha256": "ccd894bbad18934e07115fcfaa4d1cdf4e93788d5101c63e213b1c38c92572ff"
+      },
+      {
+        "path": "TRADE_VISION_README.md",
+        "offset": 494538,
+        "bytes": 44947,
+        "sha256": "bb9d25be182bf0689baf7e86d9d44597a199a8fc22eef8a266c178bce51993c8"
+      },
+      {
+        "path": "ARCHITECTURE.md",
+        "offset": 539640,
+        "bytes": 139505,
+        "sha256": "54b61a568c078aebcd422d64b5953f8b5f770810dac37494e262b02e48148f1f"
+      },
+      {
+        "path": "SPEC.md",
+        "offset": 679291,
+        "bytes": 57716,
+        "sha256": "3c232e5cf01c69306d96e18f71f9bcb0b15bd714f7ca7867e4ddffa5086ca9f3"
+      },
+      {
+        "path": "TEST_PLAN.md",
+        "offset": 737158,
+        "bytes": 40295,
+        "sha256": "b4665c8f6727756787f1b10051e701a71242b836d551d9e96fbed530d585f86d"
+      },
+      {
+        "path": "docs/FRONTEND_PANEL_MAP.md",
+        "offset": 777617,
+        "bytes": 6735,
+        "sha256": "ede1e591259d4d0e1f36d1c6b5e26523f89e4cb61a94039b6b745a6fdcd8df3c"
+      },
+      {
+        "path": "docs/API_ENDPOINT_INDEX.md",
+        "offset": 784517,
+        "bytes": 17548,
+        "sha256": "0363933466724fd99e1c8ce1186f3cd542e03e8bd0bfc878d54a8221a0c0234d"
+      },
+      {
+        "path": "docs/FILE_DOCUMENT_INDEX.md",
+        "offset": 802231,
+        "bytes": 88426,
+        "sha256": "269708c7fb234dc5e47f8ac566dc3b3d8855db30e8a7d76ff92337f4b010aeca"
+      },
+      {
+        "path": "docs/IMPLEMENTATION_STATUS.md",
+        "offset": 890826,
+        "bytes": 331258,
+        "sha256": "a6c579aea0f3c98e11aed6c8e9397eef074509cb78b392829ee27e45a31adbf4"
+      },
+      {
+        "path": "docs/BUILD_AUDIT.md",
+        "offset": 1222242,
+        "bytes": 43708,
+        "sha256": "426a8198995bd42c8b15ae0fc2084105a016027f4bbbf86eaf2772ed3c3c195b"
+      },
+      {
+        "path": "docs/AFRE_V4_MERGE_STATUS_2026-09-08.md",
+        "offset": 1266127,
+        "bytes": 5579,
+        "sha256": "b1d72003fdde6a674ac527582b9b92c6e5a0932f0274de924e3f5441f6c3ca7a"
+      },
+      {
+        "path": "docs/APPLICATION_BRAIN_SKELETON_AND_WIRING.md",
+        "offset": 1271890,
+        "bytes": 56328,
+        "sha256": "fef86630b3e13ffd6d2bda0a1059a986ef65dbcdf127df700f9c97632cec2ce9"
+      },
+      {
+        "path": "docs/DECISION_SPINE_BUILD_STATUS_2026-09-08.md",
+        "offset": 1328402,
+        "bytes": 6067,
+        "sha256": "93bb842589ed02fb50c7562e9fd9ab3065daefe98deb366233052dcb34cc3625"
+      },
+      {
+        "path": "docs/ENGINE_AUTHORITY_UPGRADE_MATRIX_2026-09-08.md",
+        "offset": 1334657,
+        "bytes": 9515,
+        "sha256": "66043aa0572b70cc833eb80b15920bb5b1c8d402fb3ad715379d90b70e7ce3f6"
+      },
+      {
+        "path": "docs/ENGINE_BLOCK_ACTION_INVENTORY.md",
+        "offset": 1344348,
+        "bytes": 10758,
+        "sha256": "c7e22c588d4cb6861488c35b44b41d758106a8f0e20915b04b0c31ae81e24b14"
+      },
+      {
+        "path": "docs/M2_AUDIT_VERDICT_CODING_REFERENCE_2026-09-08.md",
+        "offset": 1355297,
+        "bytes": 20223,
+        "sha256": "ee8ef506e3b3b39cd132e7fc5aedb53484edca61a2d345875a3e0f6334c409c0"
+      },
+      {
+        "path": "docs/M3_1_CANONICAL_PRICE_INTELLIGENCE_MIGRATION_PLAN_2026-09-08.md",
+        "offset": 1375726,
+        "bytes": 24795,
+        "sha256": "e31e7b4f155a4338627e821ba8f0d42bd829c626feedaee860bb1a5a07ab6899"
+      },
+      {
+        "path": "docs/M3_2_CANONICAL_CONTEXT_INTELLIGENCE_ANALYSIS_AND_BUILD_PLAN_2026-09-08.md",
+        "offset": 1400738,
+        "bytes": 28785,
+        "sha256": "77c020f15a8579f9ecb1375b479842fddb970ba3eba3b078e86ef278f5cbd975"
+      },
+      {
+        "path": "docs/M3_3_CANONICAL_MEMORY_INTELLIGENCE_ANALYSIS_AND_BUILD_PLAN_2026-09-08.md",
+        "offset": 1429739,
+        "bytes": 30917,
+        "sha256": "9263f9577f1eb6eac97c69f2af736e2b0f9543404ef2fa699c3d77448be54aaf"
+      },
+      {
+        "path": "docs/MILESTONE_EASY_EXPLANATION.md",
+        "offset": 1460829,
+        "bytes": 10646,
+        "sha256": "37b23134ad8c2a64a3b95dcdbce6935ed97f23c10987b06be873c0b1132e5245"
+      },
+      {
+        "path": "docs/REMAINING_PY_INVENTORY.md",
+        "offset": 1471644,
+        "bytes": 10847,
+        "sha256": "03d0d853f12a779961f103b0640dfcf8eea385c2b461a03aa55e5b8fb547f60a"
+      },
+      {
+        "path": "docs/TEST_ID_INDEX.md",
+        "offset": 1482651,
+        "bytes": 22429,
+        "sha256": "8639aa48a2b7033c150f2f8f6c443321cc2493c52d74d5d4490556233b752cf7"
+      },
+      {
+        "path": "docs/INDICATOR_GROUP_AND_USE_MAP.md",
+        "offset": 1505254,
+        "bytes": 19634,
+        "sha256": "2bae3ed75ccdfc4bbf3eb1cf860039690901debe36ada69fc1978c568a6b4b10"
+      },
+      {
+        "path": "docs/context.md",
+        "offset": 1525042,
+        "bytes": 15219,
+        "sha256": "2685d07e954def8fbad35969c77a80964fb91031cbc20873026c1bdf96ed99ed"
+      },
+      {
+        "path": "docs/graph.md",
+        "offset": 1540413,
+        "bytes": 18786,
+        "sha256": "6753da2f2d761c1f11f71e584827b3cfbbd4abaa05f335327172b9b4f04ae284"
+      },
+      {
+        "path": "docs/generated/INDICATOR_CATALOG_TABLE.md",
+        "offset": 1559379,
+        "bytes": 12772,
+        "sha256": "c70514edf350021fb1be9048a8e560894e3ab68d39e2dd1da9ce38821d0ca5ca"
+      },
+      {
+        "path": "docs/plans/FINAL_REQUIRED_FLOW.md",
+        "offset": 1572323,
+        "bytes": 66519,
+        "sha256": "59e0a58fc39f26775470e5a3e80d30d1f9416188da278a27c81bb8bbfc3ee1ab"
+      },
+      {
+        "path": "docs/plans/PROJECT_GOD_VIEW_FOR_AI.md",
+        "offset": 1639018,
+        "bytes": 40526,
+        "sha256": "1a5c00698dfeb9aa8642dc5354601f722798c934c86f455368478a1f79b0272f"
+      },
+      {
+        "path": "docs/plans/TRADE_VISION_ARCHITECTURE_DESIGN.md",
+        "offset": 1679730,
+        "bytes": 155692,
+        "sha256": "b1db7131cddee77f4c685a50f1a0fd6f75710183ee01d4cee52f3f9487e8c9bb"
+      },
+      {
+        "path": "docs/plans/TRADE_VISION_FULL_INDICATOR_MEMORY_PLAN.md",
+        "offset": 1835615,
+        "bytes": 111321,
+        "sha256": "82f303956eaa2192329078971628c822b18032fa8176f8f5bdf5e7c42a533afc"
+      },
+      {
+        "path": "docs/fable/CAMPAIGN.md",
+        "offset": 1947096,
+        "bytes": 1793,
+        "sha256": "03c58237b6cc69ff026bc2024ff359b4518ea5469b2b71975311be0aac6db478"
+      },
+      {
+        "path": "docs/fable/CAMP_ARCHITECTURE.md",
+        "offset": 1949058,
+        "bytes": 1824,
+        "sha256": "174cf24c4644e892d9624ee100a65c6f917f9b1dbbf8454561730d47a19050fe"
+      },
+      {
+        "path": "docs/fable/CONTEXT.md",
+        "offset": 1951041,
+        "bytes": 1168,
+        "sha256": "f964abc9dea3f8fc0c96f4f75bd430e9242e084aa03316c6f5b2721e20e7365f"
+      },
+      {
+        "path": "docs/fable/DECISIONS.md",
+        "offset": 1952370,
+        "bytes": 2789,
+        "sha256": "f829daa5172e97af68dbf402e890f3706e00336aadc46917e0cb7b5b18a2c278"
+      },
+      {
+        "path": "docs/fable/PLAN.md",
+        "offset": 1955316,
+        "bytes": 24198,
+        "sha256": "9d07471340ab901fc7566fdb2ce432cb9676f27779830e7c3d1247fabe3f589c"
+      },
+      {
+        "path": "docs/fable/REVIEW.md",
+        "offset": 1979672,
+        "bytes": 4765,
+        "sha256": "3007f5c67e1b649304e130d2e976ac2c1c584e15956a55017f5520062ca1a350"
+      },
+      {
+        "path": "docs/fable/SPEC.md",
+        "offset": 1984593,
+        "bytes": 2218,
+        "sha256": "93957683d0592b435dca04b95aa07f68157dec833816977b4baa4bf43b077bac"
+      },
+      {
+        "path": "docs/fable/TRACEABILITY.md",
+        "offset": 1986975,
+        "bytes": 3443,
+        "sha256": "f05b13ecdfb77348ae039ef047b6d2798a31ad4e866fcf55096393bd7094dd5f"
+      },
+      {
+        "path": "GATES.md",
+        "offset": 1990564,
+        "bytes": 3369,
+        "sha256": "e96177d2a5569ef9a8b304782e0d85246e690bd2ef3280c8dffba456d05598a2"
+      },
+      {
+        "path": "configs/afre/README.md",
+        "offset": 1994092,
+        "bytes": 405,
+        "sha256": "5408223a6c0f9bf6e1cf832a76c1da4cc8bc370977d26a531fbdeef874d42bd9"
+      },
+      {
+        "path": "delete/daytype_validation.md",
+        "offset": 1994662,
+        "bytes": 456,
+        "sha256": "7637125cf10f735bde586e3ccbe63d1f4e22db97b713be98bc86dc4b04abffd2"
+      },
+      {
+        "path": "docs/CANONICAL_BUILD_STATUS.md",
+        "offset": 1995286,
+        "bytes": 6187,
+        "sha256": "5a192e3161fab3bab3641a36e3ccc76dc3324d8b22a67e9b37fa78d0686ae932"
+      },
+      {
+        "path": "docs/NEXT_BUILD_TARGET.md",
+        "offset": 2001636,
+        "bytes": 4878,
+        "sha256": "29c83e0de171754e2cf938bcc741729602004e15a34e62912760e1cd0008fb39"
+      },
+      {
+        "path": "docs/SAFETY_INVARIANTS.md",
+        "offset": 2006677,
+        "bytes": 2080,
+        "sha256": "24eeec9f2cbfc4747d3f5c89ae3207eb46d1405ab154941a8d9bbe58f5d9fe3d"
+      },
+      {
+        "path": "docs/afre/SCENARIO_COVERAGE.md",
+        "offset": 2008925,
+        "bytes": 6443,
+        "sha256": "c4be4bdf82e8fed572e90abb6bf9fc11349abc0267e44c2cfb21c84700485c81"
+      },
+      {
+        "path": "docs/INDICATOR_INTELLIGENCE_CATALOG.md",
+        "offset": 2015544,
+        "bytes": 6218,
+        "sha256": "f50d6a5755ea27e70649b992288f391888015f8b9657ba4b0a4226f3eeefc5df"
+      }
+    ]
+  }
 }
