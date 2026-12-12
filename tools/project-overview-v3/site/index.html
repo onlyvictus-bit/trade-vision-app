@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local, evidence-aware project overview for Trade Vision.">
+  <title>Trade Vision — Project Overview v3</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="orb-graph.css">
+  <link rel="stylesheet" href="orb-documents.css">
+  <!-- This is the frozen-export fallback.  HTTP refresh prefers data/project.json. -->
+  <script src="data/project.js"></script>
+  <script defer src="orb-flow.js"></script>
+  <script defer src="orb-documents.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the project overview</a>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">TRADE VISION / LOCAL DECISION LEDGER</p>
+      <h1>Project Overview <span>v3</span></h1>
+      <p class="subtitle">A calm place to restart: what is known, what is only claimed, and one useful next move.</p>
+    </div>
+    <div class="mast-actions">
+      <span id="source-status" class="source-status" role="status">Loading project record…</span>
+      <button id="refresh-button" class="button button-quiet" type="button">Refresh data</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="alert-region" class="alert-region" aria-live="polite"></section>
+
+    <section class="resume card" aria-labelledby="resume-title">
+      <div class="section-kicker">RESUME PROJECT</div>
+      <div class="resume-grid">
+        <div>
+          <h2 id="resume-title">Your last reliable stopping point</h2>
+          <p id="resume-summary" class="lead">Loading the saved checkpoint…</p>
+          <details><summary>Snapshot and review details</summary><dl class="resume-meta" id="resume-meta"></dl></details>
+        </div>
+        <div class="next-action" id="next-action" aria-label="One recommended next action"></div>
+      </div>
+      <div class="resume-actions">
+        <button id="copy-context" class="button" type="button">Copy context for AI</button>
+        <button id="confirm-review" class="button button-quiet" type="button">Confirm this review locally</button>
+        <button id="export-checkpoint" class="text-button" type="button">Export my review checkpoint</button>
+      </div>
+      <p id="review-note" class="fine-print">A refresh never advances your confirmed review. Confirmation is stored only in this browser.</p>
+    </section>
+
+    <section class="status-strip" aria-label="Project data summary">
+      <div class="stat"><span>Snapshot</span><strong id="snapshot-value">Unknown</strong></div>
+      <div class="stat"><span>Inventory</span><strong id="inventory-value">Unknown</strong></div>
+      <div class="stat"><span>Records</span><strong id="records-value">Unknown</strong></div>
+      <div class="stat"><span>Unread / partial</span><strong id="read-value">Unknown</strong></div>
+      <div class="stat"><span>Open issues</span><strong id="conflict-value">Unknown</strong></div>
+    </section>
+
+    <section class="workspace" aria-label="Project explorer">
+      <aside class="rail card">
+        <nav aria-label="Overview sections">
+          <button class="nav-link active" data-view="map" type="button">Project map</button>
+          <button class="nav-link" data-view="inventory" type="button">Files &amp; folders</button>
+          <button class="nav-link" data-view="documents" type="button">Documents</button>
+          <button class="nav-link" data-view="orb-documents" type="button">ORB document guide</button>
+          <button class="nav-link" data-view="implementation" type="button">Implementation</button>
+          <button class="nav-link" data-view="evidence" type="button">Evidence</button>
+          <button class="nav-link" data-view="next" type="button">Next work</button>
+          <button class="nav-link" data-view="issues" type="button">Issues</button>
+          <button class="nav-link" data-view="history" type="button">History</button>
+          <button class="nav-link" data-view="memory" type="button">AI memory</button>
+          <button class="nav-link" data-view="legacy" type="button">Historical v2 cockpit</button>
+        </nav>
+        <div class="rail-rule"></div>
+        <p class="fine-print">Every coloured status is text-labelled. Select any item for its original source references.</p>
+      </aside>
+
+      <section class="content card">
+        <div class="tool-row">
+          <label class="search-control" for="search-input"><span>Search the saved record</span><input id="search-input" type="search" autocomplete="off" placeholder="files, evidence, decisions, ORB…"></label>
+          <div id="area-filter" class="chip-group" role="group" aria-label="Filter by area"></div>
+        </div>
+        <div class="filter-row" aria-label="Read and evidence filters">
+          <label><input type="checkbox" data-filter="unread"> unread</label>
+          <label><input type="checkbox" data-filter="partial"> partial</label>
+          <label><input type="checkbox" data-filter="outdated"> outdated / stale</label>
+          <label><input type="checkbox" data-filter="unknown"> unknown</label>
+          <button id="clear-filters" class="text-button" type="button">Clear filters</button>
+        </div>
+        <div id="view-title" class="view-title"><p class="section-kicker">PROJECT MAP</p><h2>How the recorded work connects</h2></div>
+        <div id="view" class="view" aria-live="polite"></div>
+      </section>
+
+      <aside id="detail-panel" class="detail card" aria-live="polite" aria-label="Selected item details">
+        <p class="section-kicker">DETAIL</p>
+        <h2>Select a record</h2>
+        <p>Choose a map node, row, or source reference to inspect its purpose, status, dependencies, and preserved evidence.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <p>Trade Vision Project Overview v3 is a local static record. It distinguishes source claims, located code, tests, and observed checks; it does not perform trading or silently publish anything.</p>
+  </footer>
+</body>
+</html>

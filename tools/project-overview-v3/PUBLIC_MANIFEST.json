@@ -1,0 +1,485 @@
+{
+  "schema": "overview-public-export/1",
+  "at": "2026-12-12T18:16:31.722098+00:00",
+  "source_commit": "5472e5d2585abf86398c8cd90d0da0091436446a",
+  "content_digest": "32f52f33bc3f89a5ef44ce2ab51e8c93411e175e66e31031e41e965b9ff0f416",
+  "files": [
+    {
+      "path": "site/app.js",
+      "bytes": 23850,
+      "sha256": "f5a14241ef5b7578ce17ca0fe18f9d4e8d7610acc86d6da0840953fa2653ee2f",
+      "source_path": "site/app.js"
+    },
+    {
+      "path": "site/data/project.js",
+      "bytes": 15940112,
+      "sha256": "52ba493efe8bdd804b98ea36f2db7a196c8feda730f82d4650585dd59ea66687",
+      "source_path": "site/data/project.js"
+    },
+    {
+      "path": "site/data/project.json",
+      "bytes": 18063090,
+      "sha256": "74a1fa2730e27010317f94397748d631a6b521c8fa970833609e36af9161199d",
+      "source_path": "site/data/project.json"
+    },
+    {
+      "path": "site/data/sync-status.json",
+      "bytes": 112,
+      "sha256": "85033ec827ca178c1e29b74d5a93423cad2ecff53162661949878019807e9522",
+      "source_path": "site/data/sync-status.json"
+    },
+    {
+      "path": "site/index.html",
+      "bytes": 6196,
+      "sha256": "ceac4016810b46884fad7f2b124a645d8097a479547692088dc2d5dee4184d95",
+      "source_path": "site/index.html"
+    },
+    {
+      "path": "site/legacy/orb-state.json",
+      "bytes": 104798,
+      "sha256": "b963e47e1458ef12926a6c50485724a16c8a92ce7bf13b71732d28bb6997df0f",
+      "source_path": "site/legacy/orb-state.json"
+    },
+    {
+      "path": "site/legacy/trade-vision-orb-strategy-check-v2.html",
+      "bytes": 126686,
+      "sha256": "044402c5f15ad1e7fbd972fccbd42d51be8c786dc72076af6d8162e0e5f83a24",
+      "source_path": "site/legacy/trade-vision-orb-strategy-check-v2.html"
+    },
+    {
+      "path": "site/orb-documents.css",
+      "bytes": 1052,
+      "sha256": "bd39b88bfc5ebf2297a916e858ecde5f95c17d47024033235c44e7d6a5f10de7",
+      "source_path": "site/orb-documents.css"
+    },
+    {
+      "path": "site/orb-documents.js",
+      "bytes": 6479,
+      "sha256": "1c2256214244e09216f06ee6bff9fa92a279b9863afb1abb548d5942627d494d",
+      "source_path": "site/orb-documents.js"
+    },
+    {
+      "path": "site/orb-flow.js",
+      "bytes": 15281,
+      "sha256": "1f7798c8159a44c0a1b5b1545be3efc638ed78c573863fd8c48d715a2f82aa4b",
+      "source_path": "site/orb-flow.js"
+    },
+    {
+      "path": "site/orb-graph.css",
+      "bytes": 9384,
+      "sha256": "4e58ec46fa4e039f43062c1a769596c311a1c9c6e64487c8cef45edff85b908d",
+      "source_path": "site/orb-graph.css"
+    },
+    {
+      "path": "site/styles.css",
+      "bytes": 14662,
+      "sha256": "18713413f92fd0558fc0256f045928a2209356817141e5f8a16e63b0166d77dd",
+      "source_path": "site/styles.css"
+    },
+    {
+      "path": "scripts/audit_inputs.py",
+      "bytes": 2168,
+      "sha256": "707c6820addc16376e952d7cf66146ad7e34bd3d64b26de09283391b69eb24b4",
+      "source_path": "scripts/audit_inputs.py"
+    },
+    {
+      "path": "scripts/bootstrap_public.py",
+      "bytes": 2315,
+      "sha256": "84c92ff97330fa77173132d62081f252dc38736779d8ccf8408187f49d24ece8",
+      "source_path": "scripts/bootstrap_public.py"
+    },
+    {
+      "path": "scripts/orb_documents.py",
+      "bytes": 11146,
+      "sha256": "c23c610a8d0ee6f8aade6dd566523ea875f5a867978f1d8ebf4a2d40cf7e9551",
+      "source_path": "scripts/orb_documents.py"
+    },
+    {
+      "path": "scripts/orb_map.py",
+      "bytes": 34632,
+      "sha256": "e404b8519211ce9e825c3e8bc9a8031bca3555e318441bc476b319266ba09e56",
+      "source_path": "scripts/orb_map.py"
+    },
+    {
+      "path": "scripts/overview.py",
+      "bytes": 70224,
+      "sha256": "401bc427db2e10c0032f6d7beed073ca5a7418ac594748d6185bb028b9dd2ab9",
+      "source_path": "scripts/overview.py"
+    },
+    {
+      "path": "scripts/package_export.py",
+      "bytes": 3440,
+      "sha256": "f7b3b8531382a81ebced6261d2f0bebd88a5cbb02ba1e2dd2aa3fdebbf43329b",
+      "source_path": "scripts/package_export.py"
+    },
+    {
+      "path": "scripts/preview.py",
+      "bytes": 1332,
+      "sha256": "c027e6adb4e8f46f6e5bab9dcf75f897463d0d2e885ddb84220220e2bc00cf67",
+      "source_path": "scripts/preview.py"
+    },
+    {
+      "path": "scripts/public_export.py",
+      "bytes": 6551,
+      "sha256": "b895deec4665636adac3be24580520c93f90a49261757c6e7b85d292ae55acf8",
+      "source_path": "scripts/public_export.py"
+    },
+    {
+      "path": "scripts/record_review.py",
+      "bytes": 2615,
+      "sha256": "9c41fae0d72491d28d67e2679aeb5b964fdb6f133324d6bc5ee5f1c6d276d194",
+      "source_path": "scripts/record_review.py"
+    },
+    {
+      "path": "scripts/refresh.py",
+      "bytes": 933,
+      "sha256": "ca1a6c2cb6a453f1bbb02448b4535806d3c6b161c81caae276649f3b7de6ef87",
+      "source_path": "scripts/refresh.py"
+    },
+    {
+      "path": "scripts/verify_delivery.py",
+      "bytes": 3601,
+      "sha256": "afc47fb7e1e5e94dc37883ffc38f3e455d1ff143ecc2fb57be0445fed9bfb073",
+      "source_path": "scripts/verify_delivery.py"
+    },
+    {
+      "path": "scripts/write_orb_map_docs.py",
+      "bytes": 3498,
+      "sha256": "01487ae5e2f6918ed52f7a6aa708910dcc62326dda8ee49b006c6a046805d578",
+      "source_path": "scripts/write_orb_map_docs.py"
+    },
+    {
+      "path": "scripts/write_reports.py",
+      "bytes": 13271,
+      "sha256": "637a0696e986c3823eb3daf89a74c655c71c75825d0bdaf549045928cacd9c0d",
+      "source_path": "scripts/write_reports.py"
+    },
+    {
+      "path": "schema/project-overview.schema.json",
+      "bytes": 1349,
+      "sha256": "06bb8364da00ee65dd66c4632572f2a8fa00d62dd17cb66e5f27b04a7b150ad4",
+      "source_path": "schema/project-overview.schema.json"
+    },
+    {
+      "path": "tests/test_browser.py",
+      "bytes": 12201,
+      "sha256": "c416875ece9f561419fccb8ea7c78774c7fce41c2c5cca197635bf6314e11ead",
+      "source_path": "tests/test_browser.py"
+    },
+    {
+      "path": "tests/test_orb_documents.py",
+      "bytes": 4835,
+      "sha256": "24f23091ae7f86d7e31fc3bdb5433c7d90c2367c3096638dcfc1b27080cae559",
+      "source_path": "tests/test_orb_documents.py"
+    },
+    {
+      "path": "tests/test_orb_map.py",
+      "bytes": 8313,
+      "sha256": "a92af394cc8d8be0a2cee2c756884612b788b71ebd42712c3a33bce316adade8",
+      "source_path": "tests/test_orb_map.py"
+    },
+    {
+      "path": "tests/test_orb_status.py",
+      "bytes": 5155,
+      "sha256": "3773ccd2d69d1b975c5b1b61ba91e8be4fc2a076e8a0cfa5da53e2fee7c71fef",
+      "source_path": "tests/test_orb_status.py"
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "bytes": 14114,
+      "sha256": "ac09716c6f8d9f39c9d682f78ac3f62eb7f3ae52385d9d5fcd1700893f24d897",
+      "source_path": "tests/test_pipeline.py"
+    },
+    {
+      "path": "tests/test_source_navigation.py",
+      "bytes": 1538,
+      "sha256": "bdc03a014bc64400dbc86bba2464c4734692a11ab6c1f4d644be2c86e90ded9a",
+      "source_path": "tests/test_source_navigation.py"
+    },
+    {
+      "path": "docs/fable/CAMP_ARCHITECTURE.md",
+      "bytes": 1120,
+      "sha256": "bbcc4119f78d6da7a569602388e4ff6f7434cdd87847ff1703e189c54a85a3b2",
+      "source_path": "docs/fable/CAMP_ARCHITECTURE.md"
+    },
+    {
+      "path": "docs/fable/CAMPAIGN.md",
+      "bytes": 1107,
+      "sha256": "34715cf14f954d3f390cba17003fa6232ebcb5541bd549894f50bad3e47848fc",
+      "source_path": "docs/fable/CAMPAIGN.md"
+    },
+    {
+      "path": "docs/fable/CONTEXT.md",
+      "bytes": 2019,
+      "sha256": "bab76429fedeed11bc636d4b99a246f4857dcf087272bc238c1a42a6aa37c086",
+      "source_path": "docs/fable/CONTEXT.md"
+    },
+    {
+      "path": "docs/fable/DECISIONS.md",
+      "bytes": 2048,
+      "sha256": "b66d2c4ab74f5a617f91f209fc5d069f035e32cb0dabb5a5618ad0783d02985f",
+      "source_path": "docs/fable/DECISIONS.md"
+    },
+    {
+      "path": "docs/fable/ORB_DOCUMENT_GUIDE_PLAN.md",
+      "bytes": 2427,
+      "sha256": "3385bd1c5c294ab5ade3965ed6af139ca33b6bc868f649fe30348e646b86fce3",
+      "source_path": "docs/fable/ORB_DOCUMENT_GUIDE_PLAN.md"
+    },
+    {
+      "path": "docs/fable/ORB_GRAPH_REVIEW.md",
+      "bytes": 3575,
+      "sha256": "86e40c1fc5445d5e780a83c166775fbee71862f4c5bef7770f2e819a62d20ae6",
+      "source_path": "docs/fable/ORB_GRAPH_REVIEW.md"
+    },
+    {
+      "path": "docs/fable/ORB_MAP_UPGRADE.md",
+      "bytes": 4303,
+      "sha256": "847dd9305785048f48ce919632b4f4157aaf0f9caa780abfab649291e001edce",
+      "source_path": "docs/fable/ORB_MAP_UPGRADE.md"
+    },
+    {
+      "path": "docs/fable/PLAN.md",
+      "bytes": 2529,
+      "sha256": "6e411a1bf79f86f588c54be8793d8d5c6abefe7708a094db717de484a2c1fa34",
+      "source_path": "docs/fable/PLAN.md"
+    },
+    {
+      "path": "docs/fable/REVIEW.md",
+      "bytes": 1086,
+      "sha256": "c1dcdf21633822b87c0ebf85b095bb5faa0e0912405237b71da28ff3e3b80bc2",
+      "source_path": "docs/fable/REVIEW.md"
+    },
+    {
+      "path": "docs/fable/SPEC.md",
+      "bytes": 753,
+      "sha256": "69e9e1403b78aef9d4797d17433e1d303dda42b34eadc24600550fcad5f224b2",
+      "source_path": "docs/fable/SPEC.md"
+    },
+    {
+      "path": "docs/fable/TRACEABILITY.md",
+      "bytes": 2169,
+      "sha256": "c906bc84d5815f6ef7259841d2a5e30e3eab7469ed281a701232668ed8f52d8e",
+      "source_path": "docs/fable/TRACEABILITY.md"
+    },
+    {
+      "path": "docs/FRONTEND_INPUT_AUDIT.json",
+      "bytes": 248,
+      "sha256": "9d5a822b976a1bea753dd8d54543e347932f1ce34c846a2cd67f820a7795f4ae",
+      "source_path": "docs/FRONTEND_INPUT_AUDIT.json"
+    },
+    {
+      "path": "docs/FRONTEND_INPUT_RECEIPT.json",
+      "bytes": 225,
+      "sha256": "051e2b8c5da33a1cde2b9a0ace42e713a3d4d5cdf07c650386308a5994fb6ffd",
+      "source_path": "docs/FRONTEND_INPUT_RECEIPT.json"
+    },
+    {
+      "path": "docs/INPUT_AUDIT.md",
+      "bytes": 6684,
+      "sha256": "09a59bdf021f7aed9b6f8d970f7aebbe371e5ffa71f63805cec40c58841e645c",
+      "source_path": "docs/INPUT_AUDIT.md"
+    },
+    {
+      "path": "docs/MIGRATION.md",
+      "bytes": 4475,
+      "sha256": "d6ebf403162e69087ee47c4904eaebed5ee182947ff9b463231be7a0df12877c",
+      "source_path": "docs/MIGRATION.md"
+    },
+    {
+      "path": "docs/ORB_MERGE_SAFETY.md",
+      "bytes": 1715,
+      "sha256": "919fe93c65631037ef96ccc52f8c93f476ffa988a0dc0358189aaf78331ce479",
+      "source_path": "docs/ORB_MERGE_SAFETY.md"
+    },
+    {
+      "path": "docs/ORB_PASTED_RECORD_COMPARISON.md",
+      "bytes": 4028,
+      "sha256": "d82097de18a9a493180112fa05b942a1938cde2065a1067ef6de433e12b84ddf",
+      "source_path": "docs/ORB_PASTED_RECORD_COMPARISON.md"
+    },
+    {
+      "path": "docs/ORB_PILOT.md",
+      "bytes": 1117,
+      "sha256": "6f0707bb567b82be8b407f4a85f687d26e6606ccc9d11a935e30c2044d72fcef",
+      "source_path": "docs/ORB_PILOT.md"
+    },
+    {
+      "path": "docs/ORB_RESPONSIBILITY_MAP.md",
+      "bytes": 49020,
+      "sha256": "91401388aca910b346cb77557f3c977d8a47d525ed1e6006fa3aabc79aa483e2",
+      "source_path": "docs/ORB_RESPONSIBILITY_MAP.md"
+    },
+    {
+      "path": "docs/PRESERVED_FEATURES.md",
+      "bytes": 2842,
+      "sha256": "5d8ce1313c32069f04371a0a0fbefa9266e8d81a590d1f0d55bcd24b9857f639",
+      "source_path": "docs/PRESERVED_FEATURES.md"
+    },
+    {
+      "path": "docs/REQUIREMENTS.md",
+      "bytes": 5969,
+      "sha256": "acc631965f868003a01e2f5a264fa4f22ae98f26e8d259353b6dbebb8c27f330",
+      "source_path": "docs/REQUIREMENTS.md"
+    },
+    {
+      "path": "workflows/overview-sync.yml",
+      "bytes": 1283,
+      "sha256": "391c61f5e2037f8e1d50e437e80970ec17f977480e209c79aa59ff6e9f041c76",
+      "source_path": "workflows/overview-sync.yml"
+    },
+    {
+      "path": "originals/orb-state.json",
+      "bytes": 104798,
+      "sha256": "b963e47e1458ef12926a6c50485724a16c8a92ce7bf13b71732d28bb6997df0f",
+      "source_path": "originals/orb-state.json"
+    },
+    {
+      "path": "originals/trade-vision-orb-strategy-check-v2.html",
+      "bytes": 126686,
+      "sha256": "044402c5f15ad1e7fbd972fccbd42d51be8c786dc72076af6d8162e0e5f83a24",
+      "source_path": "originals/trade-vision-orb-strategy-check-v2.html"
+    },
+    {
+      "path": "OPEN_PREVIEW.cmd",
+      "bytes": 50,
+      "sha256": "e65fd7d30d1fe1c02f757a2e2bb1468341b6ef4e42a12abe27a160e486d08e51",
+      "source_path": "OPEN_PREVIEW.cmd"
+    },
+    {
+      "path": "reports/VERIFICATION.md",
+      "bytes": 11549,
+      "sha256": "7e25830c0df9495c3de2797b62b3bedbc5a7b0d21d80d133e843592ffc077e78",
+      "source_path": "reports/VERIFICATION.md"
+    },
+    {
+      "path": "reports/orb-map-checks.json",
+      "bytes": 2263,
+      "sha256": "db6a44ea7462e68b3d82bdaafd1e51b00072dfd03679e6641bb4d1ee0ccc265d",
+      "source_path": "reports/orb-map-checks.json"
+    },
+    {
+      "path": "reports/orb-status-checks.json",
+      "bytes": 416,
+      "sha256": "ba80fb468284037ad14ef0f1b054b2c5bed2acaf77927c7bbe19bbd873fcfab6",
+      "source_path": "reports/orb-status-checks.json"
+    },
+    {
+      "path": "reports/pipeline-tests.json",
+      "bytes": 3249,
+      "sha256": "99ebe3124aeaa708920c7ad1a818a0aba10d00e36aac3b71ee4ebaf4ba83126f",
+      "source_path": "reports/pipeline-tests.json"
+    },
+    {
+      "path": "reports/browser-tests.json",
+      "bytes": 4426,
+      "sha256": "854715481ac41d4484f46f6eb01ff4393ba1e0257706c6bc11e12bc23e22005d",
+      "source_path": "reports/browser-tests.json"
+    },
+    {
+      "path": "reports/orb-index-recheck-20261212.json",
+      "bytes": 1038,
+      "sha256": "0c4b9353055c4bad032cad8920b48c0c8cb59eea1719e11b105e0f0f2c80e93d",
+      "source_path": "reports/orb-index-recheck-20261212.json"
+    },
+    {
+      "path": "reports/orb-document-browser-checks.json",
+      "bytes": 686,
+      "sha256": "c4bcca36cc196b9010f28b50638a317be2dae179fb7b1cf0e5501fa0f0c5344b",
+      "source_path": "reports/orb-document-browser-checks.json"
+    },
+    {
+      "path": "reports/orb-document-inputs.json",
+      "bytes": 1070,
+      "sha256": "221fb6b5551bb695fa675433990a967a096c2833df8eadddd240ff636a934598",
+      "source_path": "reports/orb-document-inputs.json"
+    },
+    {
+      "path": "reports/orb-graph-preview.png",
+      "bytes": 244803,
+      "sha256": "f0a871e852e0a0b0fd1174e6df04f5b1609446ae6d205bc80f089369508a40fd",
+      "source_path": "reports/orb-graph-preview.png"
+    },
+    {
+      "path": "reports/orb-graph-mobile-preview.png",
+      "bytes": 65394,
+      "sha256": "8aca19de2ee1baab7aff5024b84e44ebd19528ff2df7a592a9b22a7018c739c9",
+      "source_path": "reports/orb-graph-mobile-preview.png"
+    },
+    {
+      "path": "reports/orb-document-guide-desktop.png",
+      "bytes": 274740,
+      "sha256": "bce4fcf2c4f1293aeded76d2ee2cb965a2c2c08149b52fe049e78243af38d362",
+      "source_path": "reports/orb-document-guide-desktop.png"
+    },
+    {
+      "path": "reports/orb-document-guide-mobile.png",
+      "bytes": 66808,
+      "sha256": "48e9651a8f9f02587871fc846ef4ce682f6397c16d97e8f77cfa128ae00a8225",
+      "source_path": "reports/orb-document-guide-mobile.png"
+    },
+    {
+      "path": "evidence/orb-application-tests.xml",
+      "bytes": 34997,
+      "sha256": "cbefb85bff078c71e4f97a0576c2669c2a10983257960e32982d1837656a51a9",
+      "source_path": "private/orb-map-upgrade/tests.xml"
+    },
+    {
+      "path": "evidence/orb-map-application-tests.json",
+      "bytes": 5502,
+      "sha256": "287beab3fc070e69e99b227fe8eb4659d038bd88c06e4d23515d7b2349f0db6c",
+      "source_path": "reports/orb-map-application-tests.json"
+    },
+    {
+      "path": "evidence/pilot-records.json",
+      "bytes": 2477,
+      "sha256": "33d7b59173a305d9ba6829e04d5e00cdfaf8cf94bbcfc2144a6055cbda4e4b19",
+      "source_path": "private/pilot-records.json"
+    },
+    {
+      "path": "evidence/pilot-run.json",
+      "bytes": 743,
+      "sha256": "f21e78ec1af626884ae6ec5301a0611f22a1957d64f3209e1bb6af470fd9f11e",
+      "source_path": "reports/pilot-run.json"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3850,
+      "sha256": "fdddd63bbdce4a188b78fab6cc3a8a691d4f9af85cdf20843de8fbee3660d023",
+      "source_path": "publication/README.md"
+    },
+    {
+      "path": "RESUME.md",
+      "bytes": 2072,
+      "sha256": "8ee5f7341e5e6e067214bef516457bdd82c46086be3d4c6df37b51eb5ad2e87b",
+      "source_path": "publication/RESUME.md"
+    },
+    {
+      "path": "PUBLICATION_SCOPE.md",
+      "bytes": 1672,
+      "sha256": "bff52fb94ad5ef10fa4da3eae52dc4224ff5d644aefe12696f4a9eced47a8796",
+      "source_path": "publication/PUBLICATION_SCOPE.md"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 64,
+      "sha256": "8050d40e75852e0088d348c02ac3e9a9d08228967f6959bac02fe08640070d9c",
+      "source_path": ".gitignore"
+    }
+  ],
+  "transformations": [
+    {
+      "path": "docs/FRONTEND_INPUT_RECEIPT.json",
+      "reason": "Machine-specific user path redacted",
+      "original_sha256": "fd3eab355482ed1fd31332eb868b1346b07af275e65168c21f26546d45260c23"
+    }
+  ],
+  "excluded": [
+    "private/ source archives, machine access and checkpoints",
+    "originals/ private briefs and pasted conversations (hash/coverage receipt included)",
+    "raw local logs",
+    "private ZIP and runtime caches"
+  ],
+  "credential_pattern_matches": [],
+  "limits": "Pattern scan is not a universal secret detector. Included page/state originate from the explicitly requested overview. Workflow remains a template; no Pages deployment."
+}

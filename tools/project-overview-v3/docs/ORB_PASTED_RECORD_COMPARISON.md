@@ -1,0 +1,20 @@
+# Comparison with the pasted ORB records
+
+Both pasted records were read completely in this follow-up: 148 lines and 86 lines. Exact original bytes are retained locally and identified in reports/orb-document-inputs.json. Their claims describe different historical audits, not interchangeable current results.
+
+| Topic in supplied records | Existing overview before this addition | Required useful presentation | Evidence / limit |
+|---|---|---|---|
+| 67-file local audit, later 68-file index, then 68 appended originals | Sources existed in inventory; progression was not a simple guide | A dated source/history explanation and direct full-text link | 7a15bfb is the original source snapshot; d983b905 is navigation publication; 5472e5d is appendix publication |
+| Every file, folder, data and purpose | Generic Documents view plus original source links | Dedicated file table with all selected registry paths, original explanations and review scope | Exact membership must match registry; this is not a fresh full semantic review of every original |
+| Similar topics and consolidation | Historical consolidation data imported, but no clear grouped guide | Activity groups with source-linked recommendations and files that should stay separate | All actual groups in the index, not only the shorter pasted summary |
+| Built / pending / not built | Existing ORB responsibility map has separate work and evidence fields | Link relevant map responsibilities from the document guide and show their exact limits | A plan or related code file cannot establish that the entire proposal shipped |
+| Double build | Not established | Separate same-topic documents, exact-byte copies, and parallel implementations | Repository-wide duplicate implementation remains Unknown; no code-duplication audit was performed |
+| Variants, classic families, windows, panels, scenario cases | Existing graph, variant catalogue and historical v2 | Link existing evidence and explain different counting units | Do not add strategy, screen, milestone and safety-case counts |
+| M0-M6 context plans and negative findings | Plans/map and preserved records | Keep conditional research gates, current unknowns and negative evidence accessible | M0 does not reject every future gap/CPR idea; canonical D6 M4 is a different milestone |
+| External reviews and historical decisions | Source documents and History view | Keep separate originals; use finding/decision groups | Repeated external AI advice is not independent market evidence |
+| Corrections: missing indicator document, review stages, indicator grouping, AFRE versions, stale inventories | Preserved inside original index, not easy to find | Show correction register in the new guide with pinned sources | Old counts and status text keep their stated snapshot/version |
+| Reversal-stop difference and memo inconsistencies | Existing map gaps and historical findings | Keep unresolved differences visible alongside related rules | Classic/adaptive parity does not repair the original core/discovery stop difference |
+| Full-text preservation and coverage limits | Inventory, source archive and saved verifier receipt | Direct index/appendix access and separate preservation/review/runtime labels | Copied appendix is another representation, not independent corroboration |
+| Original UI and graph | Preserved v2 and working v3 graph | Preserve unchanged controls and links, add navigation to guide | Re-run overview/graph browser checks after integration |
+
+Fresh read-only recheck: python scripts/verify_orb_document_index.py --self-test at 5472e5d passed. It checked 97 original identities/current freshness, 68 table paths, 68 embedded blocks, all68 group membership, 180 relative links,80 pinned links, one location map, and zero exact duplicate Markdown hash groups in its97-source baseline. Missing-row and changed-byte fixtures were rejected. These results are recorded in orb-index-recheck-20261212.json. They do not establish complete understanding or runtime correctness.

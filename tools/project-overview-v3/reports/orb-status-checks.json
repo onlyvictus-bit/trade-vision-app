@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-12T12:46:21.486094+00:00",
+  "result": "PASS",
+  "tests_run": 9,
+  "failures": [],
+  "scope": "Synthetic test-evidence attribution checks; not application behavior",
+  "artifact_hashes": {
+    "scripts/orb_map.py": "e404b8519211ce9e825c3e8bc9a8031bca3555e318441bc476b319266ba09e56",
+    "tests/test_orb_status.py": "3773ccd2d69d1b975c5b1b61ba91e8be4fc2a076e8a0cfa5da53e2fee7c71fef"
+  }
+}

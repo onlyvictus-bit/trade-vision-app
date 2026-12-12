@@ -1,0 +1,37 @@
+# Reviewable example ONLY. Not deployed or activated by this delivery.
+# After separate approval, place the package at tools/project-overview-v3/ and
+# this file at .github/workflows/project-overview.yml in the same repository.
+name: Validate private project overview
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'docs/**'
+      - 'scripts/**'
+      - 'tools/project-overview-v3/**'
+permissions:
+  contents: read
+concurrency:
+  group: project-overview-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  overview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate pinned inventory and validate export
+        working-directory: tools/project-overview-v3
+        run: |
+          python scripts/overview.py build --repo ../.. --legacy originals/orb-state.json --out .
+          python scripts/overview.py verify --out .
+          python scripts/overview.py recover --out .
+      # No bot commit, push, Pages deployment or upload of private checkpoints.
+      # Inspect job status; manually preserve outputs locally if desired.

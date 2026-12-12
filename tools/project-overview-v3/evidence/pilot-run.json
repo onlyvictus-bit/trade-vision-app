@@ -1,0 +1,18 @@
+{
+  "id": "run:TV-ORB-003-pilot",
+  "scope": "Original v1.91 synthetic proof/promotion tests only",
+  "command": "PYTHONPATH=apps/api python -m pytest apps/api/tests/test_orb_v191.py -q --basetemp <isolated-temp>",
+  "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+  "timestamp": "2026-12-12T06:54:25.360660+00:00",
+  "exit_code": 0,
+  "summary": "..............                                                           [100%]\n14 passed in 5.31s\n",
+  "prior_attempt": {
+    "outcome": "14 setup errors; temporary parent directory missing",
+    "evidence": "private/pilot-attempt1.json"
+  },
+  "not_proved": [
+    "real-data profitability",
+    "all application regressions",
+    "application browser behavior"
+  ]
+}

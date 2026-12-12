@@ -1,0 +1,52 @@
+[
+  {
+    "id": "pilot:TV-ORB-003",
+    "kind": "requirement",
+    "title": "TV-ORB-003 \u2014 prove before promotion",
+    "area": "ORB",
+    "purpose": "A recipe must pass the server-stored proof gates before becoming a saved active playbook.",
+    "example": "An invented proof ID is rejected; a losing holdout cannot earn promotion.",
+    "work_status": "implemented",
+    "evidence_status": "verified for stated scope",
+    "readiness": "dependency unknown",
+    "read_status": "reviewed for stated pilot scope",
+    "source_refs": [
+      {
+        "path": "docs/fable/TRACEABILITY.md",
+        "line_start": 19,
+        "line_end": 19,
+        "sha256": "f05b13ecdfb77348ae039ef047b6d2798a31ad4e866fcf55096393bd7094dd5f",
+        "hash_normalization": "LF checkout",
+        "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+        "url": "https://github.com/onlyvictus-bit/trade-vision-app/blob/5472e5d2585abf86398c8cd90d0da0091436446a/docs/fable/TRACEABILITY.md#L19"
+      },
+      {
+        "path": "apps/api/app/orb/proof.py",
+        "line_start": 134,
+        "line_end": 145,
+        "sha256": "56c091d6dd1c7f5d81a68a9dace7c5ab0aec227b1e6ddd7ac1cae711e2df2cbd",
+        "hash_normalization": "LF checkout",
+        "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+        "url": "https://github.com/onlyvictus-bit/trade-vision-app/blob/5472e5d2585abf86398c8cd90d0da0091436446a/apps/api/app/orb/proof.py#L134"
+      },
+      {
+        "path": "apps/api/tests/test_orb_v191.py",
+        "line_start": 173,
+        "line_end": 223,
+        "sha256": "1612e0962474cb4694dc49e6217e138497d06f39fde92e885ebcaf136b0c36c1",
+        "hash_normalization": "LF checkout",
+        "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+        "url": "https://github.com/onlyvictus-bit/trade-vision-app/blob/5472e5d2585abf86398c8cd90d0da0091436446a/apps/api/tests/test_orb_v191.py#L173"
+      }
+    ],
+    "dependencies": [],
+    "verification_scope": "14 existing synthetic v1.91 unit/API tests passed at the pinned revision. This is one requirement, not full project or real-market verification.",
+    "run_evidence": "reports/pilot-run.json",
+    "gaps": [
+      "No new real-data profit proof",
+      "No full application regression",
+      "No real broker or live-order authority"
+    ],
+    "next_check": "Inspect required real-data proof and current policy before any separate promotion decision."
+  }
+]

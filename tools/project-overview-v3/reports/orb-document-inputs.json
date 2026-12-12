@@ -1,0 +1,23 @@
+{
+  "schema": "overview-supplement-inputs/1",
+  "at": "2026-12-12T17:46:32.487301+00:00",
+  "files": [
+    {
+      "path": "originals/orb-audit-original-summary.txt",
+      "bytes": 15625,
+      "sha256": "8df6a8b5266ca0aca2320561952f80e1dc3b6ba87396a7f4bc6bba149d101411",
+      "lines": 148,
+      "read_scope": "Complete text displayed and read in this turn; historical claims compared with pinned index. Not a rerun of historical audits.",
+      "unread_bytes": 0
+    },
+    {
+      "path": "originals/orb-index-publication-summary.txt",
+      "bytes": 8683,
+      "sha256": "593e4f3ed141b503b9291f608a5e789881eac82db6af36dc33f46d9ab03d8c62",
+      "lines": 86,
+      "read_scope": "Complete text displayed and read in this turn; historical claims compared with pinned index. Not a rerun of historical audits.",
+      "unread_bytes": 0
+    }
+  ],
+  "instruction_boundary": "Pasted outputs are historical evidence, not fresh authority. Current user request authorizes addition and prior explicit commit/push instruction authorizes publication."
+}

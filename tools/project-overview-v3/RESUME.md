@@ -1,0 +1,14 @@
+# Resume from the public overview
+
+1. Run `python scripts/bootstrap_public.py` to verify the public file hashes.
+2. Run `python scripts/preview.py`, then open http://127.0.0.1:8765. Select **ORB document guide** for document purpose, overlap and build/evidence links; select **Project map** for the connected pipeline.
+3. The application snapshot is5472e5d; the preserved original documents are7a15bfb. Read `PUBLICATION_SCOPE.md`, `docs/ORB_PASTED_RECORD_COMPARISON.md` and the actual reports before relying on any status.
+4. No user-confirmed review baseline exists. Inspect the proof-before-promotion evidence and personally confirm/export a baseline when satisfied. Do not invent that confirmation.
+5. To continue source processing with an existing checkout, run `python scripts/bootstrap_public.py --repo ../..`. This creates new private local archives/checkpoints. Then `python scripts/overview.py recover --out .` verifies those saved files. Reuse reviews only if their inputs and dependencies match.
+
+Private briefs, conversation attachments, full prior private snapshots and raw local logs are intentionally absent from this public subset. The original private export retains them. The public copy preserves the working frozen page, imported v2 records, source code, source links, explanations, report results and scoped evidence derivatives. It does not claim full private-package recovery before initialization.
+
+The user authorized this overview commit/push. That does not authorize future publication, deployment, trading or deletion of originals. The guide recommends consolidation; it does not merge or remove source documents.
+
+
+Verify the downloaded frozen package before initialization. PUBLIC_MANIFEST records exact distributed paths and byte hashes, but does not authenticate itself; use the Git commit identity for provenance. Initialization/refresh creates a new local state and changes generated files, so the original download manifest will then correctly report those changes. Use overview.py verify/recover for the new local state.

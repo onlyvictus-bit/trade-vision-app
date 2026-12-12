@@ -1,0 +1,18 @@
+# Overview traceability
+
+## Connected ORB graph revision
+
+| User requirement | Implementation | Check |
+|---|---|---|
+| Connected visual flow with folder cards and arrows | site/orb-flow.js, site/orb-graph.css | tests/test_orb_map.py: actual desktop graph, selectable routes and controls |
+| Detailed inspector in easy English | Shared orb_flow nodes; source-bound purpose, example, steps, inputs, outputs, gaps | Required fields and source identities; desktop/mobile inspector checks |
+| Documents/code/tests/pending-work review view | Selected-node evidence groups from existing node fields | Real group selection and return to the graph |
+| Correct built/pending and test status | scripts/orb_map.py; recorded JUnit cases and exact source revision | Every reference hash, separate proof boundaries, actual passed/skipped case records |
+| Preserve v2 and general project view | Existing historical iframe and general map retained | tests/test_browser.py plus graph keyboard/general-view check |
+| Portable progress and verified package | RESUME.md, operator checkpoint, immutable snapshots, package_export.py | Fresh-process recovery; reopened ZIP exact path/length/hash comparison |
+
+Native Groma/Backlog installation was observed; their application project integration is not established. The source role map uses their responsibility/flow guidance without inventing native managed records. App behavior was not edited.
+
+The complete requirement → implementation → check table is `../REQUIREMENTS.md`. Source input audit is `../INPUT_AUDIT.md`; preservation list is `../PRESERVED_FEATURES.md`; migration contract is `../MIGRATION.md`. Actual commands/results are retained in `../../reports/` and the source tree identity in the immutable private manifests.
+
+OV-M1 maps to input hash checks, installed Claude-Mon reassembly, Memory Integrity source audit and repository ORB index verifier. OV-M2 maps to `scripts/overview.py`, schema, static frontend and source/review ledgers. OV-M3 maps to pipeline and browser test scripts, fresh-process recovery, source navigation and package verification. Passing overview checks does not requalify unrelated trading code.

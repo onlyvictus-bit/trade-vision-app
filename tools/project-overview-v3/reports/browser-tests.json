@@ -1,0 +1,135 @@
+{
+  "scope": "Local static overview desktop/mobile and browser-only synthetic failure fixtures; not trading application acceptance",
+  "browser": "Installed Chromium via Python Playwright",
+  "results": [
+    {
+      "name": "desktop resume and exactly one action",
+      "status": "passed",
+      "detail": "Review the pilot evidence and establish your first stopping point"
+    },
+    {
+      "name": "pilot evidence and revision-pinned source",
+      "status": "passed",
+      "detail": "https://github.com/onlyvictus-bit/trade-vision-app/blob/5472e5d2585abf86398c8cd90d0da0091436446a/docs/fable/TRACEABILITY.md#L19"
+    },
+    {
+      "name": "file inventory search",
+      "status": "passed",
+      "detail": "matching file selected"
+    },
+    {
+      "name": "all section views share the record model",
+      "status": "passed",
+      "detail": [
+        "Documents",
+        "Implementation",
+        "Evidence",
+        "Next work",
+        "Issues",
+        "History",
+        "AI memory",
+        "Project map"
+      ]
+    },
+    {
+      "name": "keyboard navigation and focus",
+      "status": "passed",
+      "detail": "Tab and Enter operated controls and detail selection"
+    },
+    {
+      "name": "untrusted title renders as text",
+      "status": "passed",
+      "detail": "No HTML execution"
+    },
+    {
+      "name": "missing JSON retains last good with visible warning",
+      "status": "passed",
+      "detail": "404 and cached state both visible"
+    },
+    {
+      "name": "duplicate item is rejected",
+      "status": "passed",
+      "detail": "same-count duplicate rejected"
+    },
+    {
+      "name": "schema mismatch is rejected",
+      "status": "passed",
+      "detail": "schema failure visible"
+    },
+    {
+      "name": "generator failure remains visible",
+      "status": "passed",
+      "detail": "last generator failure visible"
+    },
+    {
+      "name": "partial read remains explicit",
+      "status": "passed",
+      "detail": "partial state is filterable"
+    },
+    {
+      "name": "refresh does not confirm review baseline",
+      "status": "passed",
+      "detail": "refresh left confirmed baseline unset"
+    },
+    {
+      "name": "Copy Context for AI is usable",
+      "status": "passed",
+      "detail": "clipboard or selectable-text fallback"
+    },
+    {
+      "name": "stale snapshot warning",
+      "status": "passed",
+      "detail": "age warning shown for a synthetic old snapshot"
+    },
+    {
+      "name": "review checkpoint can be exported explicitly",
+      "status": "passed",
+      "detail": "synthetic browser confirmation exported; real portable baseline untouched"
+    },
+    {
+      "name": "fresh browser can resume without prior chat or storage",
+      "status": "passed",
+      "detail": "four restart facts exposed in a clean browser; actual new-AI interpretation and human usability remain unverified"
+    },
+    {
+      "name": "mobile stacked page without document overflow",
+      "status": "passed",
+      "detail": {
+        "scroll": 390,
+        "width": 390
+      }
+    },
+    {
+      "name": "original v2 cockpit remains accessible",
+      "status": "passed",
+      "detail": "original iframe and separate source link available"
+    },
+    {
+      "name": "direct-file opening clearly labels frozen export",
+      "status": "passed",
+      "detail": "Frozen export \u00b7 5472e5d2585a"
+    },
+    {
+      "name": "private checkpoints are not served",
+      "status": "passed",
+      "detail": "HTTP 404 for private state"
+    },
+    {
+      "name": "new page has no JavaScript exceptions",
+      "status": "passed",
+      "detail": "zero pageerror events"
+    }
+  ],
+  "passed": 21,
+  "failed": 0,
+  "human_months_away_ease_of_use": "UNVERIFIED until user tries it",
+  "at": "2026-12-12T18:16:02.921769+00:00",
+  "command": "python tests/test_browser.py",
+  "artifact_hashes": {
+    "site/index.html": "ceac4016810b46884fad7f2b124a645d8097a479547692088dc2d5dee4184d95",
+    "site/app.js": "f5a14241ef5b7578ce17ca0fe18f9d4e8d7610acc86d6da0840953fa2653ee2f",
+    "site/styles.css": "18713413f92fd0558fc0256f045928a2209356817141e5f8a16e63b0166d77dd",
+    "tests/test_browser.py": "c416875ece9f561419fccb8ea7c78774c7fce41c2c5cca197635bf6314e11ead"
+  },
+  "source_commit": "5472e5d2585abf86398c8cd90d0da0091436446a"
+}

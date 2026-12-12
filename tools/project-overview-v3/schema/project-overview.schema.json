@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project-overview/3.0",
+  "title": "Trade Vision Project Overview static data",
+  "type": "object",
+  "required": ["schema", "snapshot", "counts", "inventory", "records", "relationships", "conflicts", "changes", "checkpoint", "next_action", "adapters", "sync", "coverage"],
+  "properties": {
+    "schema": {"const": "project-overview/3.0"},
+    "snapshot": {"type": "object", "required": ["commit", "tree", "branch", "scan_time", "history", "local_changes"]},
+    "counts": {"type": "object"},
+    "inventory": {"type": "array", "items": {"type": "object", "required": ["path", "mode", "type", "object_id"]}},
+    "records": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "title", "work_status", "evidence_status", "read_status", "source_refs", "dependencies"]}},
+    "relationships": {"type": "array"},
+    "conflicts": {"type": "array"},
+    "changes": {"type": "object"},
+    "checkpoint": {"type": "object", "required": ["latest_scan"]},
+    "next_action": {"type": "object", "required": ["title", "reasons", "finish_condition", "record_id"]},
+    "adapters": {"type": "array"},
+    "sync": {"type": "object"},
+    "coverage": {"type": "object", "required": ["queue", "mechanically_read", "semantic_review"]}
+  },
+  "additionalProperties": true
+}

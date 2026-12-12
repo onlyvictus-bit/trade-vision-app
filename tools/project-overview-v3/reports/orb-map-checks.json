@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-12T18:16:16.168239+00:00",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "all responsibilities, source fields and separate proof boundaries",
+      "result": "PASS"
+    },
+    {
+      "name": "every map source hash and ORB file identity is accounted for",
+      "result": "PASS"
+    },
+    {
+      "name": "desktop full map, labeled flow and detailed node inspector",
+      "result": "PASS"
+    },
+    {
+      "name": "exact node and arrow sets, full source paths and no overlapping cards",
+      "result": "PASS"
+    },
+    {
+      "name": "horizontal and vertical scrolling, fit width and working zoom controls",
+      "result": "PASS"
+    },
+    {
+      "name": "four inspector branches open actual sources and preserve planned-status disagreement",
+      "result": "PASS"
+    },
+    {
+      "name": "global filters and selected inspector survive a data refresh",
+      "result": "PASS"
+    },
+    {
+      "name": "keyboard inspector, all named situations and preserved general map",
+      "result": "PASS"
+    },
+    {
+      "name": "mobile scroll frame, route filter and readable boundary inspector",
+      "result": "PASS"
+    },
+    {
+      "name": "no new uncaught browser exceptions",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "node_count": 27,
+  "edge_count": 29,
+  "variant_count": 18,
+  "source_commit": "5472e5d2585abf86398c8cd90d0da0091436446a",
+  "scope": "Map content structure/source identity and real desktop/mobile/keyboard UI; not full app/runtime or profitability proof",
+  "artifact_hashes": {
+    "scripts/orb_map.py": "e404b8519211ce9e825c3e8bc9a8031bca3555e318441bc476b319266ba09e56",
+    "site/orb-flow.js": "1f7798c8159a44c0a1b5b1545be3efc638ed78c573863fd8c48d715a2f82aa4b",
+    "site/orb-graph.css": "4e58ec46fa4e039f43062c1a769596c311a1c9c6e64487c8cef45edff85b908d",
+    "site/app.js": "f5a14241ef5b7578ce17ca0fe18f9d4e8d7610acc86d6da0840953fa2653ee2f",
+    "site/index.html": "ceac4016810b46884fad7f2b124a645d8097a479547692088dc2d5dee4184d95",
+    "site/styles.css": "18713413f92fd0558fc0256f045928a2209356817141e5f8a16e63b0166d77dd",
+    "tests/test_orb_map.py": "a92af394cc8d8be0a2cee2c756884612b788b71ebd42712c3a33bce316adade8"
+  }
+}

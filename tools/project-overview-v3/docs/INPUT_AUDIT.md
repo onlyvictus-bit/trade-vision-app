@@ -1,0 +1,33 @@
+# Input and synchronization audit
+
+2026-12-12 graph follow-up: both supplied screenshots were inspected visually and copied unchanged. The complete 42,928-byte pasted checkpoint text was read; its embedded shortened command excerpts remain shortened as provided. Their historical results were checked against the actual saved report files. See `reports/orb-graph-inputs.json` for all three lengths and hashes. Groma 0.8.0 and Backlog 1.57.4 were observed installed during this follow-up; this updates the installation uncertainty recorded below, while native application-project integration remains unestablished.
+
+This record supersedes the provisional `FRONTEND_INPUT_AUDIT.json` / `FRONTEND_INPUT_RECEIPT.json` read labels. Those earlier receipts disagree (`complete` versus `pending`) and are preserved as history. The primary agent subsequently inspected all five supplied inputs for the software/input audit. This is a scoped interpretation record, not a strict Claude-Mon semantic COMPLETE receipt or proof of perfect understanding.
+
+| Input | Complete accounting | Result / original locator |
+|---|---|---|
+| Original v2 HTML | All structure/styles and executable code inspected. Embedded JSON is byte-preserved and parsed-equal to the separately read external state; it is one evidence family. | `originals/trade-vision-orb-strategy-check-v2.html`, lines 1–421. A clipped tool display around `renderAll` was reread at lines 400–417. |
+| `orb-state.json` | All 2,659 lines inspected, retaining every field. Identity fields, folders/modules/nodes/edges, every document, findings, negative evidence, consolidation, similarity, tasks, unknowns and changes are preserved. | `originals/orb-state.json`; records remain historical assertions until separately supported. |
+| Original workflow | Entire 47-line file inspected. | `originals/orb-sync-workflow.yml`. |
+| Pasted brief | Entire source inspected; prose and embedded Mermaid styling text remain unchanged. | `originals/Pasted text.txt`. Quoted project/AI instructions are historical input, not authorization to publish. |
+| Located master prompt | Entire 75-line file inspected, including acceptance tests and private-only boundary. | `originals/Trade-Vision-AI-Prompt.md`. |
+
+Hashes, byte lengths and fresh original-vs-copy comparisons are in `reports/input-checks.json`; initial identities remain in `originals/source-manifest.json`. Nothing in Downloads or the attachments folder was overwritten. Input full-source inspection does not imply that the many repository documents described by those inputs were all semantically reviewed in v3.
+
+| Finding | Why it misleads or can fail | v3 treatment |
+|---|---|---|
+| HTML says every count is rendered from JSON, but contains fixed numbers/statuses | Header line 96; fixed PASS/counts in `renderArch` lines 324–340; fixed folder/index arithmetic lines 355–364. Changing JSON alone leaves these claims stale. | Compute current counts from records; preserve original claims under `legacy_state` and the historical view. No overall completion percentage. |
+| Refresh failure is silent when an embedded fallback exists | Fetch/catch lines 416–418 retain old data; “live” means local JSON loaded, not repository synchronization. Only one fetch occurs; there is no recurring refresh. | Poll local generated JSON every 30 seconds while visible, retain last good data, show failure and age warnings. Git scan remains an explicit local command. |
+| Missing synchronization script | Workflow names `scripts/sync_orb_state.py`; HTML instructions name a different root-level path. Neither path is in the pinned Git tree. Only the supplied HTML, JSON and workflow were received for v2. | Deliver actual `overview.py` and `refresh.py` with tested arguments. |
+| Workflow hides arbitrary errors | `--in-place || true` swallows all failures, and write permissions plus a bot commit/push publish generated state. | Reviewable workflow uses contents:read and fails on errors; no commit, push or deployment. It has not run on GitHub. |
+| Baseline is named “last reviewed” without a confirmation record | A revision string is insufficient evidence that the user reviewed it. | Retain it as reported comparison only. Browser/CLI explicit confirmation is separate from scan time and saved stopping point. |
+| Document filter vocabulary disagrees | HTML buttons use `dedicated`, `shared`, `other`; state categories include `dedicated_orb`, `shared_orb`, `outside_orb_explanation_scope`. Some buttons produce no matching rows. | Search all shared records and filter by current area/read/evidence state. Original control remains accessible as history. |
+| Wrong map document reference | Core node lists `docs/plans/ORB_SIMPLE_FLOW.md`; actual tracked file is `docs/ORB_SIMPLE_FLOW.md`. | Preserve both original reference and real path; flag the broken link with its source. |
+| Python count mixes all files with Python modules | State claims `pyUnderOrbRecursive=34`, while folder listing includes `source_scenarios.json`. A file count is not a Python module count. | Exact inventory includes type, extension, mode and object ID; original claim is retained. |
+| Historical partial/unread records coexist with older full-review labels | JSON `reviewScope` records earlier audits while `readStatus` describes its own later inspection. These are different periods. | Separate historical assertions, current byte coverage, interpretation ledger and actual runs. Never silently choose the newest prose. |
+| `Code exists` / test filenames are not run results | v2 often labels code as implemented from tree presence. Its embedded verifier output is a past claim. | Downgrade imported claims to document-only evidence, with original values preserved; add the separately observed pilot run. |
+| Version records predate documentation commits | `docs/fable/CONTEXT.md` is July v1.94 history. November/December commits maintain the ORB index. | Keep application milestones and documentation follow-ups separate. |
+
+Groma: no configured native source discovered in this Git snapshot. Backlog: `docs/runbooks/openalgo-transport-backlog.md` is a project document; its name does not establish a Backlog service or installation. The live tools, versions and connection status remain Unknown. Explicit local JSON interchange adapters and synthetic checks are delivered; real native integrations are unverified.
+
+The pinned application entry points are `apps/web/src/main.tsx` → `App.tsx`, and the backend `apps/api/app/main.py`. The existing React/Vite application remains intact. v3 is an accompanying static overview, preserving the existing cockpit rather than changing the trading application.

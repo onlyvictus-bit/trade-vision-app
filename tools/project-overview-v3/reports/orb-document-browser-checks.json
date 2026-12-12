@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "checks": [
+    "68 exact selected documents",
+    "15 topic groups cover every selected path",
+    "desktop guide opens",
+    "68 rows reachable",
+    "source inspector link present",
+    "mobile no document overflow"
+  ],
+  "scope": "Guide page and selected document membership; not runtime use of every repository file",
+  "artifact_hashes": {
+    "scripts/orb_documents.py": "c23c610a8d0ee6f8aade6dd566523ea875f5a867978f1d8ebf4a2d40cf7e9551",
+    "site/orb-documents.js": "1c2256214244e09216f06ee6bff9fa92a279b9863afb1abb548d5942627d494d",
+    "site/orb-documents.css": "bd39b88bfc5ebf2297a916e858ecde5f95c17d47024033235c44e7d6a5f10de7"
+  }
+}

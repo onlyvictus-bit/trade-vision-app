@@ -1479,3 +1479,8 @@ Get-ChildItem -Recurse -Filter *.md |
 | What shipped | `docs/IMPLEMENTATION_STATUS.md` |
 
 **Audit conclusion:** First index was useful but incomplete. §12 names essentially all product documentation paths and product folders; code modules remain intentionally summarized by folder/count + ownership map. The 2026-09-08 update adds the application-brain/skeleton/wiring reference and its Part II roadmap so future architecture work has both a durable mental model and an explicit sequence for consolidating the system into one correctly wired trading brain before adding new decision authority.
+
+
+## Project Overview v3: ORB document guide
+
+[Open the overview instructions](../tools/project-overview-v3/README.md). The static page includes the ORB responsibility graph, all68 indexed source documents grouped by topic, consolidation recommendations and separate work/evidence status. Original documents remain in place. Its saved application snapshot is5472e5d; publication does not imply a live rescan. [Public scope and recovery limits](../tools/project-overview-v3/PUBLICATION_SCOPE.md).

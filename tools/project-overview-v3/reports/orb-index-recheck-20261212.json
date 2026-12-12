@@ -1,0 +1,8 @@
+{
+  "command": "python scripts/verify_orb_document_index.py --self-test",
+  "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+  "exit_code": 0,
+  "stdout": "{\n  \"verdict\": \"PASS_DOCUMENT_INDEX_CHECKS\",\n  \"source_commit\": \"7a15bfb3717d34ea75d19a6584a3ef814fae8001\",\n  \"baseline_md\": 97,\n  \"indexed_files\": 68,\n  \"original_hashes_checked\": 97,\n  \"current_source_freshness_checked\": 97,\n  \"file_tables\": 6,\n  \"visual_maps\": 1,\n  \"activity_grouped_source_files\": 68,\n  \"relative_links_checked\": 180,\n  \"pinned_links_checked\": 80,\n  \"exact_duplicate_md_groups\": 0,\n  \"strict_semantic_complete\": false,\n  \"application_tests\": \"NOT_RUN_DOCUMENTATION_ONLY\",\n  \"verbatim_source_blocks_verified\": 68,\n  \"self_test\": {\n    \"verdict\": \"PASS_CONTROLLED_REJECTION_PROBES\",\n    \"rejected\": [\n      \"missing_required_file_row\",\n      \"changed_source_bytes\"\n    ],\n    \"real_files_modified\": false\n  }\n}\n",
+  "stderr": "",
+  "at": "2026-12-12T17:46:34.611048+00:00"
+}

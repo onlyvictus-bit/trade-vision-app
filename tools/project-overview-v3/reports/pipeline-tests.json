@@ -1,0 +1,105 @@
+{
+  "scope": "Synthetic isolated Git repos and file fixtures; fixture commits never touch user repository",
+  "tests_run": 22,
+  "passed": 22,
+  "failures": [],
+  "errors": [],
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "__main__.Checks.test_blocked_object_access_is_explicit",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_changed_cached_hash_cannot_claim_read",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_conflicts_cycles_and_broken_links_keep_evidence",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_equal_count_missing_duplicate_names",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_exact_tree_and_hidden_unusual_names",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_idempotent_and_immutable_snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_interrupt_fresh_process_matches_uninterrupted",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_legacy_ids_survive_reordering_and_orb_area",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_lfs_and_symlink_objects_are_not_followed",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_missing_overlapping_ranges",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_missing_repo_failure_preserves_last_good",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_missing_source_and_section_corruption_fail_recovery",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_missing_tools_and_import_fixture_validation",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_refresh_preserves_decision_and_confirmed_stop",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_review_history_conflict_and_staleness",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_review_import_requires_current_explicit_export",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_selective_change_impact",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_source_branch_move_detected",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_status_combinations_and_impossible_ones",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_truncated_and_mismatched_listing",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_unreadable_utf8_is_not_silently_replaced",
+      "status": "passed"
+    },
+    {
+      "name": "__main__.Checks.test_writer_lock_is_not_overwritten",
+      "status": "passed"
+    }
+  ],
+  "at": "2026-12-12T18:16:15.635337+00:00",
+  "command": "python tests/test_pipeline.py",
+  "artifact_hashes": {
+    "scripts/overview.py": "401bc427db2e10c0032f6d7beed073ca5a7418ac594748d6185bb028b9dd2ab9",
+    "scripts/record_review.py": "9c41fae0d72491d28d67e2679aeb5b964fdb6f133324d6bc5ee5f1c6d276d194",
+    "tests/test_pipeline.py": "ac09716c6f8d9f39c9d682f78ac3f62eb7f3ae52385d9d5fcd1700893f24d897"
+  }
+}
