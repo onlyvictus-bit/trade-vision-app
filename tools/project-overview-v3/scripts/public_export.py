@@ -24,7 +24,7 @@ def main():
             put(rel,raw)
     for rel in ['originals/orb-state.json','originals/trade-vision-orb-strategy-check-v2.html','OPEN_PREVIEW.cmd']:
         put(rel,(ROOT/rel).read_bytes())
-    names=['VERIFICATION.md','orb-map-checks.json','orb-status-checks.json','pipeline-tests.json','browser-tests.json','orb-index-recheck-20261212.json','orb-document-guide-checks.json','orb-document-browser-checks.json','orb-document-inputs.json','orb-graph-preview.png','orb-graph-mobile-preview.png','orb-document-guide-desktop.png','orb-document-guide-mobile.png']
+    names=['orb-desk-plan-checks.json','orb-desk-plan-sources.json','orb-desk-plan-desktop.png','orb-desk-plan-mobile.png','orb-desk-publication-verification.json','VERIFICATION.md','orb-map-checks.json','orb-status-checks.json','pipeline-tests.json','browser-tests.json','orb-index-recheck-20261212.json','orb-document-guide-checks.json','orb-document-browser-checks.json','orb-document-inputs.json','orb-graph-preview.png','orb-graph-mobile-preview.png','orb-document-guide-desktop.png','orb-document-guide-mobile.png']
     for name in names:
         p=ROOT/'reports'/name
         if not p.exists():continue

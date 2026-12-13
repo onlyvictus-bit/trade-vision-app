@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "at": "2026-12-13T05:40:20.384437+00:00",
+  "command": "python tests/test_orb_desk_plan.py --url http://127.0.0.1:8765/",
+  "checks": [
+    "Complete original brief preserved in rendered view and saved plan",
+    "All 16 named requirements and every explanatory cell match the original",
+    "Four tables, proposed layout, source pins and open capability limits visible",
+    "Copy button payload, denied-clipboard fallback and AI context pointer work",
+    "Desktop and mobile layout stays within page width",
+    "Existing ORB guide, map and v2 navigation preserved; no JavaScript exceptions",
+    "Direct-file frozen export includes the complete plan"
+  ],
+  "requirements_verified": 16,
+  "requirement_names": [
+    "Main purpose",
+    "Trading mode",
+    "Market and instruments",
+    "Stock selection",
+    "Data source",
+    "Data freshness",
+    "Opening-range settings",
+    "Strategy selection",
+    "Setup explanation",
+    "Decision and blockers",
+    "Entry and risk details",
+    "Evidence",
+    "Confirmation flow",
+    "Trade management",
+    "History and recovery",
+    "Device and usability"
+  ],
+  "scope": "Planning-section content and browser behavior; no trading execution or API runtime acceptance",
+  "artifact_hashes": {
+    "site/orb-desk-plan.js": "f5dec4bc105a75620d372584f479ba8a12deb54a2b2533266fbf2f696fc9f48e",
+    "site/app.js": "83e6bd696a8d03bea97b1130bd00d42953caab56f5e70ac517f96fdad7d25a27",
+    "site/index.html": "ba0f98099d5986d46d3d907d1f443705f26d60afd2bb448ac8210f72bc6f60a5",
+    "docs/ORB_TRADING_DESK_PLAN.md": "538af4dd61a29018f69ffc8cb168a28baea4621ec40f707de80bdadc6664d64c",
+    "tests/test_orb_desk_plan.py": "f97d576cd4862c9f77b4a09d0213ec91181f07000ef85313db1c857d2773f7fb"
+  }
+}

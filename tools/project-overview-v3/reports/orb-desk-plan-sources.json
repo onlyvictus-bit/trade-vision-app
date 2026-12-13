@@ -1,0 +1,69 @@
+{
+  "schema": "orb-desk-plan-sources/1",
+  "at": "2026-12-12T18:47:21.961012+00:00",
+  "brief": {
+    "path": "originals/orb-trading-desk-brief.txt",
+    "bytes": 9678,
+    "sha256": "5a0ad10308a3464e669a7b8726af72c7931a66e345c29488cbe8192960d7bc21",
+    "read_scope": "Complete attachment read in this turn"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/App.tsx",
+      "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+      "sha256": "d3dcb5eb307dce0cd1e00ea2097bd83df48fe5fed0be3df50a2a58da4e8ddea8",
+      "bytes": 369540,
+      "url": "https://github.com/onlyvictus-bit/trade-vision-app/blob/5472e5d2585abf86398c8cd90d0da0091436446a/apps/web/src/App.tsx",
+      "scope": "Source reference for frontend planning; complete API contract and live behavior not verified in this planning task"
+    },
+    {
+      "path": "apps/web/src/api/client.ts",
+      "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+      "sha256": "92feb5903a0bef6f3b10b8c390f8cbb0aa2d141f416c2f6a5ff7bef337186987",
+      "bytes": 47391,
+      "url": "https://github.com/onlyvictus-bit/trade-vision-app/blob/5472e5d2585abf86398c8cd90d0da0091436446a/apps/web/src/api/client.ts",
+      "scope": "Source reference for frontend planning; complete API contract and live behavior not verified in this planning task"
+    },
+    {
+      "path": "apps/api/app/behavior/orb_guidance.py",
+      "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+      "sha256": "12a8e85ca8cda86ea9ab565d5b51e75ed8fe98c86ce83f9ca8aae3cb2c322b7c",
+      "bytes": 23861,
+      "url": "https://github.com/onlyvictus-bit/trade-vision-app/blob/5472e5d2585abf86398c8cd90d0da0091436446a/apps/api/app/behavior/orb_guidance.py",
+      "scope": "Source reference for frontend planning; complete API contract and live behavior not verified in this planning task"
+    },
+    {
+      "path": "apps/api/app/orb/core.py",
+      "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+      "sha256": "5cc915088f59124763bfca591007e2447d73387f623062475f1603efd69e9443",
+      "bytes": 19789,
+      "url": "https://github.com/onlyvictus-bit/trade-vision-app/blob/5472e5d2585abf86398c8cd90d0da0091436446a/apps/api/app/orb/core.py",
+      "scope": "Source reference for frontend planning; complete API contract and live behavior not verified in this planning task"
+    },
+    {
+      "path": "apps/api/app/orb/discovery.py",
+      "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+      "sha256": "86cc26318bca632c20801765bb1d0437e44eb570e277cd737d71c3aac55d79d6",
+      "bytes": 13307,
+      "url": "https://github.com/onlyvictus-bit/trade-vision-app/blob/5472e5d2585abf86398c8cd90d0da0091436446a/apps/api/app/orb/discovery.py",
+      "scope": "Source reference for frontend planning; complete API contract and live behavior not verified in this planning task"
+    },
+    {
+      "path": "apps/api/app/orb/proof.py",
+      "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+      "sha256": "56c091d6dd1c7f5d81a68a9dace7c5ab0aec227b1e6ddd7ac1cae711e2df2cbd",
+      "bytes": 16199,
+      "url": "https://github.com/onlyvictus-bit/trade-vision-app/blob/5472e5d2585abf86398c8cd90d0da0091436446a/apps/api/app/orb/proof.py",
+      "scope": "Source reference for frontend planning; complete API contract and live behavior not verified in this planning task"
+    },
+    {
+      "path": "apps/api/app/orb/adaptive/integration.py",
+      "revision": "5472e5d2585abf86398c8cd90d0da0091436446a",
+      "sha256": "515816cd98cdf93284740980c06ac712daa3eec0cb59194b71729da2d945150c",
+      "bytes": 6462,
+      "url": "https://github.com/onlyvictus-bit/trade-vision-app/blob/5472e5d2585abf86398c8cd90d0da0091436446a/apps/api/app/orb/adaptive/integration.py",
+      "scope": "Source reference for frontend planning; complete API contract and live behavior not verified in this planning task"
+    }
+  ],
+  "source_change_rule": "Before implementation compare target branch blob hashes; if changed recheck only affected contracts/dependencies. This avoids unnecessary rereads without assuming sources remain current."
+}

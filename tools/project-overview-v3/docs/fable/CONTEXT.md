@@ -14,3 +14,17 @@ Graph follow-up is now verified for its stated local scope. Latest result: `ORB_
 ## 12 December 2026: approved document guide and Git publication
 
 See [ORB_DOCUMENT_GUIDE_PLAN.md](ORB_DOCUMENT_GUIDE_PLAN.md). This is the current scope; earlier no-publication statements above are historical. The real user review baseline remains unset.
+
+
+## 13 December 2026: Trading Desk frontend planning
+
+Local overview now includes ORB Trading Desk plan. Read docs/ORB_TRADING_DESK_PLAN.md, reports/orb-desk-plan-sources.json and reports/orb-desk-plan-checks.json. Complete attached brief,16requirements,4tables,proposedlayout,source/APIpointers and open decisions preserved. Desktop/mobile checks passed for planning view. Actual Trading Desk implementation has not started; mode/market/feed/single-stock choices remain proposals. This local addition has not been pushed or added to the prior ZIP. Existing generated application snapshot and user-review baseline remain unchanged.
+
+
+## 13 December 2026: authorized publication
+
+AUTH: user requested "Commit and push the new ORB Trading Desk plan section to GitHub. Verify all 16 requirements and existing overview features are preserved, then give me the verified commit link."
+
+Plan: (1) compare the complete brief and all16 requirement cells with the rendered view; (2) run existing overview/ORB graph regression checks and compare public path/hash sets with baseline60b3585d; (3) copy only the planning section, navigation, reusable tests, documentation and current evidence; preserve application data and existing originals; (4) refresh the public manifest, verify staged bytes, commit/push and read back the pinned GitHub files. Private briefs/logs remain local.
+
+Choice: publish the existing additive static section rather than rebuild the overview. Keep application snapshot5472e5d and source snapshot7a15bfb unchanged. The new publication is planning evidence, not Trading Desk implementation.

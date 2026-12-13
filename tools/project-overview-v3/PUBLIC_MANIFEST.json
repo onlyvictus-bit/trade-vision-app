@@ -1,13 +1,13 @@
 {
   "schema": "overview-public-export/1",
-  "at": "2026-12-12T18:16:31.722098+00:00",
+  "at": "2026-12-13T05:42:31.622684+00:00",
   "source_commit": "5472e5d2585abf86398c8cd90d0da0091436446a",
   "content_digest": "32f52f33bc3f89a5ef44ce2ab51e8c93411e175e66e31031e41e965b9ff0f416",
   "files": [
     {
       "path": "site/app.js",
-      "bytes": 23850,
-      "sha256": "f5a14241ef5b7578ce17ca0fe18f9d4e8d7610acc86d6da0840953fa2653ee2f",
+      "bytes": 24166,
+      "sha256": "83e6bd696a8d03bea97b1130bd00d42953caab56f5e70ac517f96fdad7d25a27",
       "source_path": "site/app.js"
     },
     {
@@ -30,8 +30,8 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 6196,
-      "sha256": "ceac4016810b46884fad7f2b124a645d8097a479547692088dc2d5dee4184d95",
+      "bytes": 6461,
+      "sha256": "ba0f98099d5986d46d3d907d1f443705f26d60afd2bb448ac8210f72bc6f60a5",
       "source_path": "site/index.html"
     },
     {
@@ -120,8 +120,8 @@
     },
     {
       "path": "scripts/public_export.py",
-      "bytes": 6551,
-      "sha256": "b895deec4665636adac3be24580520c93f90a49261757c6e7b85d292ae55acf8",
+      "bytes": 6704,
+      "sha256": "c48b6fecf73277002f4e1d338335c9ded88de3d2751514d873ab4481aa91d981",
       "source_path": "scripts/public_export.py"
     },
     {
@@ -210,8 +210,8 @@
     },
     {
       "path": "docs/fable/CONTEXT.md",
-      "bytes": 2019,
-      "sha256": "bab76429fedeed11bc636d4b99a246f4857dcf087272bc238c1a42a6aa37c086",
+      "bytes": 3637,
+      "sha256": "e3b0aca838be385ae84890d817c2834068ecc1ab10bf55b1ee42e9c70dba05d5",
       "source_path": "docs/fable/CONTEXT.md"
     },
     {
@@ -246,8 +246,8 @@
     },
     {
       "path": "docs/fable/REVIEW.md",
-      "bytes": 1086,
-      "sha256": "c1dcdf21633822b87c0ebf85b095bb5faa0e0912405237b71da28ff3e3b80bc2",
+      "bytes": 1965,
+      "sha256": "394317c17980db814d1740ba391b1768b150dbcef8b8f1b2c3732e193a0c4329",
       "source_path": "docs/fable/REVIEW.md"
     },
     {
@@ -258,8 +258,8 @@
     },
     {
       "path": "docs/fable/TRACEABILITY.md",
-      "bytes": 2169,
-      "sha256": "c906bc84d5815f6ef7259841d2a5e30e3eab7469ed281a701232668ed8f52d8e",
+      "bytes": 3149,
+      "sha256": "eea31c16af9510d3305d78c41ca078cf7dbcda4f0e68ed789e4cb1849c7558c5",
       "source_path": "docs/fable/TRACEABILITY.md"
     },
     {
@@ -355,7 +355,7 @@
     {
       "path": "reports/orb-map-checks.json",
       "bytes": 2263,
-      "sha256": "db6a44ea7462e68b3d82bdaafd1e51b00072dfd03679e6641bb4d1ee0ccc265d",
+      "sha256": "b6c2776865ecaaa2182b7753722450272f2b08653888d05ca1364bc302240e2c",
       "source_path": "reports/orb-map-checks.json"
     },
     {
@@ -373,7 +373,7 @@
     {
       "path": "reports/browser-tests.json",
       "bytes": 4426,
-      "sha256": "854715481ac41d4484f46f6eb01ff4393ba1e0257706c6bc11e12bc23e22005d",
+      "sha256": "1896ad2c7a1c019bca705d345e5e8983a753e0310eeb9778c73e26973be5f04e",
       "source_path": "reports/browser-tests.json"
     },
     {
@@ -444,14 +444,14 @@
     },
     {
       "path": "README.md",
-      "bytes": 3850,
-      "sha256": "fdddd63bbdce4a188b78fab6cc3a8a691d4f9af85cdf20843de8fbee3660d023",
+      "bytes": 4184,
+      "sha256": "a87abe1a2901544da05d6eeb15cb0a8328f4e651643e5ee95bb708bcfc712ba1",
       "source_path": "publication/README.md"
     },
     {
       "path": "RESUME.md",
-      "bytes": 2072,
-      "sha256": "8ee5f7341e5e6e067214bef516457bdd82c46086be3d4c6df37b51eb5ad2e87b",
+      "bytes": 2406,
+      "sha256": "ef750f7e911c9b2a7c2887cd543019be16955adb04885e130157915516a41ec1",
       "source_path": "publication/RESUME.md"
     },
     {
@@ -465,6 +465,60 @@
       "bytes": 64,
       "sha256": "8050d40e75852e0088d348c02ac3e9a9d08228967f6959bac02fe08640070d9c",
       "source_path": ".gitignore"
+    },
+    {
+      "path": "docs/ORB_TRADING_DESK_PLAN.md",
+      "bytes": 10899,
+      "sha256": "538af4dd61a29018f69ffc8cb168a28baea4621ec40f707de80bdadc6664d64c",
+      "source_path": "docs/ORB_TRADING_DESK_PLAN.md"
+    },
+    {
+      "path": "docs/fable/ORB_DESK_PLAN_STATUS.md",
+      "bytes": 2320,
+      "sha256": "cc56ce0b7cfd810d30a45e4045b87078c18d7d380421fc5d34e51eeeb1c32698",
+      "source_path": "docs/fable/ORB_DESK_PLAN_STATUS.md"
+    },
+    {
+      "path": "reports/orb-desk-plan-checks.json",
+      "bytes": 1797,
+      "sha256": "ca70d5e000b072b00817e106d466c864e93a1496277a7fb151ecc98744fcd5d8",
+      "source_path": "reports/orb-desk-plan-checks.json"
+    },
+    {
+      "path": "reports/orb-desk-plan-desktop.png",
+      "bytes": 192673,
+      "sha256": "ed4b220898a1c7bb051d6367741b340aeaf6ca40003417aacf858ab31aec0815",
+      "source_path": "reports/orb-desk-plan-desktop.png"
+    },
+    {
+      "path": "reports/orb-desk-plan-mobile.png",
+      "bytes": 64364,
+      "sha256": "c973c5f940fc24503907465f35cb4188444d102f5ca617683c6606bedb78fcda",
+      "source_path": "reports/orb-desk-plan-mobile.png"
+    },
+    {
+      "path": "reports/orb-desk-plan-sources.json",
+      "bytes": 4132,
+      "sha256": "de0534b5c96ae3c3a84d2c395607b7ea328c6285398db962235ce6a5ad52db4e",
+      "source_path": "reports/orb-desk-plan-sources.json"
+    },
+    {
+      "path": "reports/orb-desk-publication-verification.json",
+      "bytes": 4092,
+      "sha256": "a35db5845c599b4eefa53a18cfe3c6d5d3a01a5e89a0028abb8de22387e9106b",
+      "source_path": "reports/orb-desk-publication-verification.json"
+    },
+    {
+      "path": "site/orb-desk-plan.js",
+      "bytes": 25543,
+      "sha256": "f5dec4bc105a75620d372584f479ba8a12deb54a2b2533266fbf2f696fc9f48e",
+      "source_path": "site/orb-desk-plan.js"
+    },
+    {
+      "path": "tests/test_orb_desk_plan.py",
+      "bytes": 6568,
+      "sha256": "f97d576cd4862c9f77b4a09d0213ec91181f07000ef85313db1c857d2773f7fb",
+      "source_path": "tests/test_orb_desk_plan.py"
     }
   ],
   "transformations": [
@@ -481,5 +535,9 @@
     "private ZIP and runtime caches"
   ],
   "credential_pattern_matches": [],
-  "limits": "Pattern scan is not a universal secret detector. Included page/state originate from the explicitly requested overview. Workflow remains a template; no Pages deployment."
+  "limits": "Pattern scan is not a universal secret detector. Included page/state originate from the explicitly requested overview. Workflow remains a template; no Pages deployment.",
+  "publication_update": {
+    "baseline_commit": "60b3585d11cde64b972ec2c58e96656e09abf1fd",
+    "scope": "Add ORB Trading Desk planning section and its tests; retain existing page/data/features"
+  }
 }

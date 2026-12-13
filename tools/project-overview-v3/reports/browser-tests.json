@@ -123,11 +123,11 @@
   "passed": 21,
   "failed": 0,
   "human_months_away_ease_of_use": "UNVERIFIED until user tries it",
-  "at": "2026-12-12T18:16:02.921769+00:00",
+  "at": "2026-12-13T05:40:51.584510+00:00",
   "command": "python tests/test_browser.py",
   "artifact_hashes": {
-    "site/index.html": "ceac4016810b46884fad7f2b124a645d8097a479547692088dc2d5dee4184d95",
-    "site/app.js": "f5a14241ef5b7578ce17ca0fe18f9d4e8d7610acc86d6da0840953fa2653ee2f",
+    "site/index.html": "ba0f98099d5986d46d3d907d1f443705f26d60afd2bb448ac8210f72bc6f60a5",
+    "site/app.js": "83e6bd696a8d03bea97b1130bd00d42953caab56f5e70ac517f96fdad7d25a27",
     "site/styles.css": "18713413f92fd0558fc0256f045928a2209356817141e5f8a16e63b0166d77dd",
     "tests/test_browser.py": "c416875ece9f561419fccb8ea7c78774c7fce41c2c5cca197635bf6314e11ead"
   },

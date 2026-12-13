@@ -12,3 +12,6 @@ The user authorized this overview commit/push. That does not authorize future pu
 
 
 Verify the downloaded frozen package before initialization. PUBLIC_MANIFEST records exact distributed paths and byte hashes, but does not authenticate itself; use the Git commit identity for provenance. Initialization/refresh creates a new local state and changes generated files, so the original download manifest will then correctly report those changes. Use overview.py verify/recover for the new local state.
+
+
+ORB Trading Desk plan is available in the navigation. It preserves all16 frontend requirements, the complete original brief, proposed layout, reuse/API source pointers and open decisions. See docs/ORB_TRADING_DESK_PLAN.md and reports/orb-desk-plan-checks.json. The Trading Desk itself is not implemented by this planning change.
