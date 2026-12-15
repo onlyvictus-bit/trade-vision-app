@@ -1,0 +1,258 @@
+{
+  "revision": "cc573c2321c538a2609aae21df5407d32e412abe",
+  "manifest": "cf9c69a929e28699972f20d5b2ed3f1b231d12dc640f7fdacfe42887c1b62b7a",
+  "checked_at": "2026-12-15T14:26:50.625540+00:00",
+  "scope": "Local MOCK, archived data and isolated tests. No live execution or repository-wide coverage.",
+  "topics": 37,
+  "functions": 251,
+  "investigated": 68,
+  "batch_count": 7,
+  "missing_ids": 0,
+  "duplicate_ids": 0,
+  "previously_connected_lost": 0,
+  "previous_green_lost": 0,
+  "source_hashes_checked": 299,
+  "occurrences": 2426,
+  "route_status": {
+    "CONNECTED": 56,
+    "RESTRICTED": 1
+  },
+  "new_routes": [
+    [
+      "GET",
+      "/api/v1/behavior/9c-dna/model-promotion-guard"
+    ],
+    [
+      "GET",
+      "/api/v1/behavior/9c-dna/ood-status/{symbol}"
+    ],
+    [
+      "GET",
+      "/api/v1/behavior/9c-dna/setup-memory/{symbol}"
+    ],
+    [
+      "GET",
+      "/api/v1/behavior/capability-manifest"
+    ],
+    [
+      "GET",
+      "/api/v1/behavior/indicator-cache/results/{symbol}"
+    ],
+    [
+      "GET",
+      "/api/v1/behavior/replay/golden-fixtures"
+    ],
+    [
+      "GET",
+      "/api/v1/behavior/replay/golden-fixtures/{fixture_id}/verify"
+    ],
+    [
+      "GET",
+      "/api/v1/orb/discover/{job_id}"
+    ],
+    [
+      "GET",
+      "/api/v1/orb/timing-research/runs/{run_id}"
+    ],
+    [
+      "POST",
+      "/api/v1/behavior/context/gap"
+    ],
+    [
+      "POST",
+      "/api/v1/kronos/forecast"
+    ],
+    [
+      "POST",
+      "/api/v1/orb/discover"
+    ],
+    [
+      "POST",
+      "/api/v1/orb/prove"
+    ]
+  ],
+  "reused_handlers": [
+    "behavior_capability_manifest",
+    "behavior_context_gap",
+    "behavior_golden_replay_fixture_verify",
+    "behavior_golden_replay_fixtures",
+    "behavior_indicator_cache_results",
+    "behavior_nine_candle_model_promotion_guard",
+    "behavior_nine_candle_ood_status",
+    "behavior_nine_candle_setup_memory",
+    "kronos_forecast",
+    "orb_discover",
+    "orb_discover_status",
+    "orb_prove",
+    "orb_timing_research_run",
+    "twin_current"
+  ],
+  "connections": {
+    "CONNECTED": 179,
+    "RESTRICTED": 14,
+    "LOCAL_UI": 34,
+    "NOT_CONNECTED": 24
+  },
+  "connected_verification": {
+    "PARTIAL": 165,
+    "VERIFIED": 14
+  },
+  "original_unknown_results": {
+    "NOT_CONNECTED": 21,
+    "CONNECTED": 27,
+    "LOCAL_UI": 20
+  },
+  "newly_mapped": [
+    "C03.04",
+    "C05.01",
+    "C05.02",
+    "C06.05",
+    "D01.02",
+    "R01.01",
+    "R01.03",
+    "R04.03",
+    "R05.03",
+    "R06.01",
+    "R06.02",
+    "R06.05",
+    "R07.01",
+    "R07.04",
+    "R09.03",
+    "R09.04",
+    "R10.01",
+    "R10.02",
+    "R11.02",
+    "R11.03",
+    "R11.04",
+    "R12.03",
+    "V02.05",
+    "V03.01",
+    "V04.02",
+    "V04.03",
+    "V05.01",
+    "V07.03",
+    "V08.04"
+  ],
+  "new_function_bindings": [
+    "C03.04",
+    "C05.01",
+    "C05.02",
+    "C06.05",
+    "D01.02",
+    "R01.01",
+    "R01.03",
+    "R04.03",
+    "R06.01",
+    "R06.02",
+    "R06.05",
+    "R07.04",
+    "R09.03",
+    "R09.04",
+    "R10.01",
+    "R10.02",
+    "R11.02",
+    "R11.03",
+    "R11.04",
+    "V02.05",
+    "V04.02",
+    "V04.03",
+    "V08.04"
+  ],
+  "expanded_existing_bindings": [
+    "R05.03",
+    "R12.03",
+    "V03.01",
+    "V05.01",
+    "V07.03"
+  ],
+  "previously_present_bindings": [
+    "R07.01"
+  ],
+  "active_api": {
+    "schema_matches": 14,
+    "saved_timing_rows": 4
+  },
+  "original_five": {
+    "D01.02": "CONNECTED",
+    "D03.29": "NOT_CONNECTED",
+    "V01.04": "NOT_CONNECTED",
+    "V01.05": "NOT_CONNECTED",
+    "V02.05": "CONNECTED"
+  },
+  "missing_contracts": {
+    "R05.04": "invalidation reason",
+    "V01.04": "modify request",
+    "V01.05": "reject request"
+  },
+  "unresolved_partial": {
+    "D02.04": "candidate ranking",
+    "D03.29": "retest annotations",
+    "D05.04": "advisor cell",
+    "D06.01": "exposure ceiling",
+    "D06.02": "session allowance",
+    "D07.01": "risk amount",
+    "C01.06": "contract identity",
+    "C02.04": "pattern inspector",
+    "C04.01": "derivatives scope tabs",
+    "C04.02": "OI positioning",
+    "C04.03": "implied volatility",
+    "C04.04": "event calendar",
+    "C05.03": "net expectation",
+    "C05.04": "path sketch",
+    "C05.05": "observation windows",
+    "C05.06": "argument graph",
+    "C06.01": "fusion score",
+    "C06.02": "calibrated probability",
+    "C06.04": "input-absent reason",
+    "R09.01": "event definition",
+    "R09.02": "horizon"
+  },
+  "restricted_backend_unknown": [
+    "D01.04",
+    "D02.05",
+    "R02.01",
+    "R02.02",
+    "R02.03",
+    "R02.04",
+    "R02.05",
+    "R08.01",
+    "R08.02",
+    "R08.03",
+    "R08.04",
+    "V05.02",
+    "V05.03",
+    "V05.04"
+  ],
+  "confirmed_broken": [],
+  "backend_tests": {
+    "followup-chart-tests": 27,
+    "followup-research-tests": 36,
+    "receipt-tests": 54
+  },
+  "browser_audit": {
+    "leaves": 251,
+    "parentRows": 37,
+    "counts": {
+      "AMBER": 199,
+      "BLUE": 14,
+      "RED": 24,
+      "GREEN": 14
+    },
+    "sourceIndex": 2426,
+    "manualCopy": true,
+    "export": true,
+    "mobileOverflow": 0,
+    "sample": {
+      "alphamot": 37,
+      "betastl": 37,
+      "gammapharm": 37,
+      "deltacem": 37,
+      "epsilonfmg": 37,
+      "crudeoil": 37,
+      "synvolt": 37
+    },
+    "errors": []
+  },
+  "served_registry_matches": true,
+  "active_mode": "MOCK"
+}

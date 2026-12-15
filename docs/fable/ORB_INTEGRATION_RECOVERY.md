@@ -1,5 +1,11 @@
 # Continue Trade Vision ORB locally · 14 December 2026
 
+## Current local connection checkpoint · 15 December 2026
+
+Main at `cc573c2321c538a2609aae21df5407d32e412abe` plus uncommitted local changes. The following older indicator and integration entries are historical. See [the recovery report](orb-integration/connection-followup/REPORT.md), [68-ID ledger](orb-integration/connection-followup/COVERAGE.json) and [independent reconciliation](orb-integration/connection-followup/RECONCILIATION.json).
+
+Open http://127.0.0.1:5197/#orb in MOCK. The API on 8017 was reloaded with the discovery retry guard. The chart stays on 8766. The latest machine verification is under connection_followup in ORB_VERIFICATION_RESULTS.json. Run `python scripts/orb-checks/reconcile_connections.py` from this checkout with the saved sibling runtime evidence available. Preserve this base and the original indicator report. Follow the linked report for isolated test prerequisites and the rebuild order.
+
 ## Current indicator checkpoint - 15 December 2026
 
 local uncommitted / 4140a9c25abc9ad0 on a447c1b9. Earlier checkpoints below are historical. Select 800 saved rows and run paper guidance for complete prior-session context when available. 126 unique entries after matching the duplicate RSI alias. Verified 119 nonempty chart payloads and 5 with no event on saved RELIANCE. All five showed markers on independent INFY history. Two disabled, TA-Lib missing and FlowScope blocked. FMFM300 skips early invalid zones until ATR exists. 46 computed, 3 no signal, 0 guidance errors. All 37 topics, browser audit, replay and 27 focused tests passed their scoped checks. See docs/fable/orb-integration/ORB_CHART_TESTS.json and outputs/indicators/REPORT.md. Restart via outputs/chart/Start-Chart.ps1. No live orders or installation. Five pattern tools display geometry only. No standalone ML scores or trading policy change.

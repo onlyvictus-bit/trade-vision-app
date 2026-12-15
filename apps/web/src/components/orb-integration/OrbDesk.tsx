@@ -1,4 +1,4 @@
-import {TimingLab,ReplayControls} from "./SharedLabs";
+import {DiscoveryProofLab,TimingLab,ReplayControls} from "./SharedLabs";
 import {lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode} from "react";
 import {api} from "../../api/client";
 import {buildOrbGuidancePayload,buildOrbSeriesMap,ORB_TIMEFRAME_MINUTES} from "../../orbShared";
@@ -7,6 +7,8 @@ import {useOrbConnection, type OrbCsvInput} from "./useOrbConnection";
 import {type OrbDeskDirection, type OrbDeskTimeframe, isEligibleOrbTicket} from "./contracts";
 import {Reliability,DependencyGraph,Evidence,Facts,Lines,Runs,pick,timeIST,value,type Row} from "./DeskEvidence";
 import {DeskChart,type ReplayPoint} from "./DeskChart";
+import {ReferenceEvidence} from "./ReferenceEvidence";
+import {UnknownConnectionsB} from "./UnknownConnectionsB";
 import {topics} from "./topics";
 import type {AuditMode,RegistryDocument} from "./registry";
 import "./desk.css";
@@ -97,6 +99,7 @@ export default function OrbDesk(){
  const canonical=indicator?.output_summary?.canonical;
  const execution=summary("EXECUTION_EVENT_OI_RISK");
  const risk=guidance?.risk_summary;
+ const researchSeries=useMemo(()=>{try{return source&&guidance&&!replay&&!c.analysisInvalidated?buildOrbGuidancePayload({series:source},tf,direction,reserve).series:undefined}catch{return undefined}},[source,guidance,replay,c.analysisInvalidated,tf,direction,reserve]);
  const records=c.records.filter(r=>r.symbol===symbol&&r.timeframe===tf);
  const [ledgerSide,filterSide]=useState("ALL");
  const shownRecords=records.filter(r=>ledgerSide==="ALL"||r.side===ledgerSide);
@@ -148,6 +151,21 @@ export default function OrbDesk(){
      replayRun.current={data:c.importResult,bars:replayBars};setReserve(replayBars);
    }else void c.run(csv,replay?c.importResult??undefined:undefined);
  };
+ // Limit date navigation to complete 09:15–15:30 IST sessions in this exact import.
+ const dates=useMemo(()=>{
+   if(!source)return [];
+   const bars=source.bars;
+   const firstByDate=new Map<string,number>();
+   bars.forEach((bar,i)=>{const date=new Date(bar.timestamp_ns/1e6+330*60000).toISOString().slice(0,10);
+     if(!firstByDate.has(date))firstByDate.set(date,i)});
+   const primary=buildOrbSeriesMap(source)[tf].bars;
+   return [...firstByDate].flatMap(([date,i])=>{
+     const open=Date.parse(date+"T09:15:00+05:30")*1e6;
+     if(bars.length-i<375||bars.slice(i,i+375).some((bar,j)=>bar.timestamp_ns!==open+j*60e9))return [];
+     const later=primary.filter((b:Row)=>b.timestamp_ns>=open+375*60e9).length;
+     return [{date,later}];
+   });
+ },[source,tf]);
  const filters=<div className="od-tool">
   <select aria-label="Instrument" disabled={busy} value={symbol} onChange={()=>{c.clear();setCsv(undefined)}}><option>RELIANCE</option>{csv&&<option>{symbol}</option>}</select>
   <select aria-label="Timeframe" disabled={c.phase==="recording"||c.phase==="observing"} value={tf} onChange={e=>timeframe(e.target.value as OrbDeskTimeframe)}>{["1m","5m","15m"].map(t=><option key={t}>{t}</option>)}</select>
@@ -190,6 +208,12 @@ export default function OrbDesk(){
 
  const content:Record<string,ReactNode>={
  D01:<><p>Classic ORB · local historical replay. The active playbook controls range and stops. Where no playbook matches, the chart uses the backend research defaults.</p>
+ <label>Session date · loaded complete days<select aria-label="Loaded session date" value={dates.find(x=>x.later===reserve)?.date??""} disabled={busy||!!replay||!dates.length} onChange={e=>{
+   const next=dates.find(x=>x.date===e.target.value);
+   if(!next||!c.importResult||reserve===next.later)return;
+   replayRun.current={data:c.importResult,bars:next.later};setReserve(next.later);
+ }}><option disabled value="">Choose loaded session</option>{dates.map(x=><option key={x.date}>{x.date}</option>)}</select></label>
+ <p>Load 800 rows or a multi-day CSV to switch days. Selecting a day reruns historical guidance at its close.</p>
  <label>Reserve later candles<select aria-label="Reserved bars" disabled={c.phase==="recording"||c.phase==="observing"} value={reserve} onChange={e=>setReserve(Number(e.target.value))}>{[...new Set([0,1,3,5,10,reserve])].map(n=><option value={n} key={n}>{n} bars · {tf}</option>)}</select></label>
  <p>Changing instrument, timeframe, direction or reserve clears the current analysis. Saved records stay on the server.</p></>,
  D02:<><strong>{symbol} · NSE</strong><p>{csv?"User-supplied CSV · identity declared by user":"Saved 1-minute data · latest "+localRows+" rows"}</p>
@@ -217,16 +241,16 @@ export default function OrbDesk(){
  {vwap&&<Facts items={{"Session VWAP at decision":vwap}}/>}<p>Previous open and candle patterns are unverified.</p></>,
  C04:<><p>Selected snapshot only. No contract-matched chain or live calendar.</p><Facts items={pick(execution,"liquidity_grade slippage_risk event_context_status options_context_status depth_context_status unavailable_reasons")}/></>,
  C03:guidance?<><p>Multi-timeframe evidence for this decision. The full context matrix is pending.</p><Facts items={{Evidence:guidance.mtf_evidence,Trend:pick(summary("CHART_REASONING"),"trend_health chop_risk volatility_regime trend_persistence_score"),Liquidity:pick(summary("MARKET_STRUCTURE_LIQUIDITY"),"auction_state profile_shape value_area_position trap_score"),Quality:levels?.quality,Integrity:risk?.decision_context?.integrity}}/></>:<p>Awaiting a matching decision snapshot.</p>,
- C06:<><Evidence id="C06" symbol={symbol} tf={tf}/><Evidence id="micro" symbol={symbol} tf={tf}/></>,
- R01:<><p>Independent 5m research on saved server history. This does not use your pasted CSV or change the active playbook.</p><TimingLab key={symbol} initial={symbol}/><a href="#research">Open Research →</a></>,
+ C06:<><p>Application mode · {guard?.mode??"Unavailable"}. Separate model inputs can be missing. No calibrated ORB probability.</p><Evidence id="C06" symbol={symbol} tf={tf}/><Evidence id="micro" symbol={symbol} tf={tf}/></>,
+ R01:<><p>Independent timing research on saved server history. This does not use your pasted CSV or change the active playbook.</p><TimingLab key={symbol} initial={symbol}/><a href="#research">Open Research →</a></>,
  V02:<><Evidence id="V02" symbol={symbol} tf={tf}/><p>Independent seeded simulation. Start a session to use replay controls. It does not advance the selected chart.</p><ReplayControls/></>,
  R04:<Runs/>,
- R05:c.errors.playbooks?<p>Playbook lookup failed.</p>:c.playbooks.length?c.playbooks.map(b=><Facts key={String(b.playbook_id)} items={pick(b,"symbol timeframe status playbook_id config proof_id proof_hash research_only")}/>):<p>{busy?"Checking playbooks…":"No matching playbook returned for "+symbol+" · "+tf+"."}</p>,
- R06:<><p>Playbook proof only. Discovery and promotion are separate research steps.</p>{ticket?.proof_id?<Facts items={pick(ticket,"proof_id proof_hash proof_metrics historical_match_count minimum_evidence_count")}/>:<p>Missing proposal proof. Paper recording stays blocked.</p>}</>,
+ R05:c.errors.playbooks?<p>Playbook lookup failed.</p>:c.playbooks.length?c.playbooks.map(b=><Facts key={String(b.playbook_id)} items={pick(b,"symbol timeframe status playbook_id config proof_id proof_hash research_only promoted_at storage_backend")}/>):<p>{busy?"Checking playbooks…":"No matching playbook returned for "+symbol+" · "+tf+"."}</p>,
+ R06:<><p>Discovery and proof use the loaded historical source. A proof report never promotes a playbook or enables paper recording.</p><DiscoveryProofLab key={symbol+tf+cutoff} source={replay||busy||c.analysisInvalidated||reserve?null:c.importResult}/>{ticket?.proof_id?<Facts items={pick(ticket,"proof_id proof_hash proof_metrics historical_match_count minimum_evidence_count")}/>:<p>Missing proposal proof. Paper recording stays blocked.</p>}</>,
  R12:<>{canonical?<>{canonical.status_counts?.ERROR>0&&<p className="od-indicator-error">Indicator errors · {canonical.status_counts.ERROR} of {canonical.requested_count}. Excluded from this display.</p>}<Facts items={pick(canonical,"requested_count accounted_count status_counts used_for_probability")}/><Lines list={indicator.warnings}/><details><summary>Individual indicator results</summary>
  {indicator.output_summary.telemetry?.map((r:Row)=><details key={r.indicator_id}><summary>{r.indicator_id} · {r.canonical_status??r.status}</summary><Facts items={pick(r,"status canonical_status cache_hit latency_ms output_present error")}/></details>)}</details></>:<p>No matched indicator receipt.</p>}<Evidence id="R12" symbol={symbol} tf={tf}/></>,
  V01:paper,
- V03:source?<><Facts items={{Source:csv?"User CSV":"Saved RELIANCE CSV","Rows parsed":c.importResult?.parsed_bar_count,"Source hash":c.sourcePayloadHash,"Decision hash":guidance?.snapshot_hash,"Last closed":cutoff?timeIST(cutoff):null,"Data quality":c.dataQuality,"Point in time":c.importResult?.point_in_time,Integrity:risk?.decision_context?.integrity}}/><Lines list={c.sourceWarnings}/></>:<p>Source unverified. Run guidance to check timestamps and quality.</p>,
+ V03:source?<><Facts items={{"Selected data provider":csv?"User CSV":"Local RELIANCE archive","Other provider coverage":"No live feed attached",Source:csv?"User CSV":"Saved RELIANCE CSV","Rows parsed":c.importResult?.parsed_bar_count,"Source hash":c.sourcePayloadHash,"Decision hash":guidance?.snapshot_hash,"Last closed":cutoff?timeIST(cutoff):null,"Data quality":c.dataQuality,"Point in time":c.importResult?.point_in_time,Integrity:risk?.decision_context?.integrity}}/><Lines list={c.sourceWarnings}/></>:<p>Source unverified. Run guidance to check timestamps and quality.</p>,
  V06:<>{c.monitor&&!c.errors.monitor?<Facts items={pick(c.monitor,"generated_at integrity_passed guidance_ticket_count paper_record_count completed_outcome_count stale_ticket_count orphan_outcome_count retention_days blockers")}/>:<p>Storage status unavailable.</p>}<Evidence id="obs" symbol={symbol} tf={tf}/><Evidence id="V09" symbol={symbol} tf={tf}/></>,
  V11:<><p>Current application workspaces · the sample remains a design reference.</p><div className="od-tool">{["cockpit","marketdna","behavior","research","jarvis","replay","knowledge","implementation","system"].map(w=><a key={w} href={"#"+w}>{w} ↗</a>)}</div></>,
  V10:<><DependencyGraph/><Evidence id="V10" symbol={symbol} tf={tf}/></>
@@ -236,6 +260,8 @@ export default function OrbDesk(){
   const status=registry?.features.find(f=>f.feature_id===id);
   return <Panel key={id} id={id} title={title+(id==="D03"?" · "+symbol:"")} hint={mode!=="trading"?<span className="od-tag" data-status={status?.overall_status}> ● {id} {status?.overall_status}</span>:undefined}>
    {content[id]??(pending[id]?<p>{pending[id]}</p>:<Evidence key={symbol+tf} id={id} symbol={symbol} tf={tf}/>)}
+   <ReferenceEvidence topic={id} registry={registry} technical={mode!=="trading"}/>
+   <UnknownConnectionsB key={[symbol,tf,cutoff,c.sourcePayloadHash,!!researchSeries].join("|")} topic={id} symbol={symbol} timeframe={tf} series={researchSeries} cutoff={cutoff} prior={prior}/>
    {import.meta.env.DEV&&<div className="od-ref"><a target="_blank" rel="noreferrer" href={"/orb-sample.html#"+anchor}>Sample details ↗</a>
    {mode!=="trading"&&<button onClick={()=>navigate(id)}>Inspect {id} · Copy AI task</button>}</div>}
   </Panel>

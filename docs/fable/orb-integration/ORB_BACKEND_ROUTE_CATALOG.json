@@ -41,7 +41,8 @@
       ],
       "api_client_function": "behaviorImportLocalReliancePreview",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -94,7 +95,8 @@
       ],
       "api_client_function": "behaviorImportOhlcv",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -142,7 +144,8 @@
       ],
       "api_client_function": "orbBuild",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -181,7 +184,8 @@
       ],
       "api_client_function": "orbPlaybooks",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -226,7 +230,8 @@
       ],
       "api_client_function": "orbTimingSubmit",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -259,7 +264,8 @@
       ],
       "api_client_function": "orbTimingJob",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -297,7 +303,8 @@
       ],
       "api_client_function": "orbTimingRuns",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -319,7 +326,8 @@
       "response_fields": [],
       "api_client_function": "orbTimingExportUrl",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -337,7 +345,8 @@
       "response_fields": [],
       "api_client_function": "mode",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -355,7 +364,8 @@
       "response_fields": [],
       "api_client_function": "killswitch",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -373,7 +383,8 @@
       "response_fields": [],
       "api_client_function": "orderPath",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -391,7 +402,8 @@
       "response_fields": [],
       "api_client_function": "risk",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -409,7 +421,8 @@
       "response_fields": [],
       "api_client_function": "portfolio",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -427,7 +440,8 @@
       "response_fields": [],
       "api_client_function": "marketDna",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -445,7 +459,8 @@
       "response_fields": [],
       "api_client_function": "microstructure",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -465,7 +480,8 @@
       "response_fields": [],
       "api_client_function": "replay",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -483,7 +499,8 @@
       "response_fields": [],
       "api_client_function": "replayArchive",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -501,7 +518,8 @@
       "response_fields": [],
       "api_client_function": "aiCredentialStatus",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -519,7 +537,8 @@
       "response_fields": [],
       "api_client_function": "graph",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -537,7 +556,8 @@
       "response_fields": [],
       "api_client_function": "features",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -555,7 +575,8 @@
       "response_fields": [],
       "api_client_function": "auditIntegrity",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -573,7 +594,8 @@
       "response_fields": [],
       "api_client_function": "pipeline",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -595,7 +617,8 @@
       "response_fields": [],
       "api_client_function": "nineCandleHypotheses",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -617,7 +640,8 @@
       "response_fields": [],
       "api_client_function": "nineCandlePathAnalogs",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -638,7 +662,8 @@
       "response_fields": [],
       "api_client_function": "nineCandleCalibration",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -656,7 +681,8 @@
       "response_fields": [],
       "api_client_function": "kronosStatus",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -674,9 +700,10 @@
       ],
       "response_model": "Unknown",
       "response_fields": [],
-      "api_client_function": "twinCurrent",
-      "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "api_client_function": "twinCurrent, orbTwin",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -697,7 +724,8 @@
       "response_fields": [],
       "api_client_function": "indicatorCacheStatus",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -770,7 +798,8 @@
       ],
       "api_client_function": "paperGuidanceRun",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -826,7 +855,8 @@
       ],
       "api_client_function": "paperGuidanceOrbTickets",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -877,7 +907,8 @@
       ],
       "api_client_function": "paperGuidancePaperRecords",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -933,7 +964,8 @@
       ],
       "api_client_function": "paperGuidanceRecordSimulated",
       "scope": "isolated ticket test",
-      "evidence": "fixture only"
+      "evidence": "fixture only",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1006,7 +1038,8 @@
       ],
       "api_client_function": "paperGuidanceObserveSimulated",
       "scope": "isolated ticket test",
-      "evidence": "fixture only"
+      "evidence": "fixture only",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1075,7 +1108,8 @@
       ],
       "api_client_function": "paperGuidancePaperOutcomes",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1123,7 +1157,8 @@
       ],
       "api_client_function": "paperGuidanceOrbReliability",
       "scope": "isolated ticket test",
-      "evidence": "fixture only"
+      "evidence": "fixture only",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1161,7 +1196,8 @@
       ],
       "api_client_function": "paperGuidanceStorageMonitor",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1183,7 +1219,8 @@
       "response_fields": [],
       "api_client_function": "playReplay",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1205,7 +1242,8 @@
       "response_fields": [],
       "api_client_function": "pauseReplay",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1228,7 +1266,8 @@
       "response_fields": [],
       "api_client_function": "stepReplay",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1250,7 +1289,8 @@
       "response_fields": [],
       "api_client_function": "seekReplay",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1273,7 +1313,8 @@
       "response_fields": [],
       "api_client_function": "startReplay",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1291,7 +1332,8 @@
       "response_fields": [],
       "api_client_function": "observability",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1311,7 +1353,8 @@
       "response_fields": [],
       "api_client_function": "trendforgeIntakes",
       "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check"
+      "evidence": "HTTP and screen check",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1350,9 +1393,10 @@
         "order_routing_enabled",
         "live_trading_blocked"
       ],
-      "api_client_function": "Unknown",
-      "scope": "Not called by connected desk",
-      "evidence": "source only"
+      "api_client_function": "orbDiscover",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1382,9 +1426,10 @@
         "order_routing_enabled",
         "live_trading_blocked"
       ],
-      "api_client_function": "Unknown",
-      "scope": "Not called by connected desk",
-      "evidence": "source only"
+      "api_client_function": "orbDiscoveryJob",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1427,9 +1472,10 @@
         "order_routing_enabled",
         "live_trading_blocked"
       ],
-      "api_client_function": "Unknown",
-      "scope": "Not called by connected desk",
-      "evidence": "source only"
+      "api_client_function": "orbProve",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
     },
     {
       "service_sources": [
@@ -1470,7 +1516,8 @@
       ],
       "api_client_function": "Unknown",
       "scope": "Restricted",
-      "evidence": "source only"
+      "evidence": "source only",
+      "connection_status": "RESTRICTED"
     },
     {
       "service_sources": [
@@ -1506,9 +1553,216 @@
         "live_trading_blocked",
         "deterministic_hash"
       ],
-      "api_client_function": "Unknown",
-      "scope": "Not called by connected desk",
-      "evidence": "source only"
+      "api_client_function": "orbTimingRun",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
+    },
+    {
+      "service_sources": [
+        "apps/api/app/behavior/data_quality.py#scan_data_quality",
+        "apps/api/app/behavior/context_engines.py#analyze_gap_context",
+        "apps/api/app/state.py#audit"
+      ],
+      "http_method": "POST",
+      "api_route": "/api/v1/behavior/context/gap",
+      "backend_path": "apps/api/app/main.py",
+      "backend_symbol": "behavior_context_gap",
+      "backend_service": "scan_data_quality, analyze_gap_context, audit",
+      "handler_line": 2786,
+      "request_model": "GapContextRequest",
+      "request_fields": [
+        "series",
+        "previous_close",
+        "atr"
+      ],
+      "response_model": "Unknown",
+      "response_fields": [],
+      "api_client_function": "orbGap",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
+    },
+    {
+      "service_sources": [
+        "apps/api/app/behavior/nine_candle_hybrid.py#build_setup_memory"
+      ],
+      "http_method": "GET",
+      "api_route": "/api/v1/behavior/9c-dna/setup-memory/{symbol}",
+      "backend_path": "apps/api/app/main.py",
+      "backend_symbol": "behavior_nine_candle_setup_memory",
+      "backend_service": "build_setup_memory",
+      "handler_line": 5078,
+      "request_model": "query/path",
+      "request_fields": [
+        "symbol",
+        "timeframe",
+        "limit"
+      ],
+      "response_model": "Unknown",
+      "response_fields": [],
+      "api_client_function": "nineCandleSetupMemory",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
+    },
+    {
+      "service_sources": [
+        "apps/api/app/behavior/nine_candle_history.py#build_ood_status_report"
+      ],
+      "http_method": "GET",
+      "api_route": "/api/v1/behavior/9c-dna/ood-status/{symbol}",
+      "backend_path": "apps/api/app/main.py",
+      "backend_symbol": "behavior_nine_candle_ood_status",
+      "backend_service": "build_ood_status_report",
+      "handler_line": 5217,
+      "request_model": "query/path",
+      "request_fields": [
+        "symbol",
+        "timeframe"
+      ],
+      "response_model": "Unknown",
+      "response_fields": [],
+      "api_client_function": "nineCandleOodStatus",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
+    },
+    {
+      "service_sources": [
+        "apps/api/app/behavior/nine_candle_calibration.py#build_model_promotion_guard"
+      ],
+      "http_method": "GET",
+      "api_route": "/api/v1/behavior/9c-dna/model-promotion-guard",
+      "backend_path": "apps/api/app/main.py",
+      "backend_symbol": "behavior_nine_candle_model_promotion_guard",
+      "backend_service": "build_model_promotion_guard",
+      "handler_line": 5255,
+      "request_model": "query/path",
+      "request_fields": [
+        "symbol",
+        "timeframe"
+      ],
+      "response_model": "Unknown",
+      "response_fields": [],
+      "api_client_function": "nineCandlePromotionGuard",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
+    },
+    {
+      "service_sources": [
+        "apps/api/app/behavior/kronos_proxy.py#build_kronos_forecast_with_optional_service",
+        "apps/api/app/state.py#audit"
+      ],
+      "http_method": "POST",
+      "api_route": "/api/v1/kronos/forecast",
+      "backend_path": "apps/api/app/main.py",
+      "backend_symbol": "kronos_forecast",
+      "backend_service": "build_kronos_forecast_with_optional_service, audit",
+      "handler_line": 5675,
+      "request_model": "KronosForecastRequest",
+      "request_fields": [
+        "symbol",
+        "timeframe",
+        "seed",
+        "lookback_candles",
+        "forecast_horizon_bars",
+        "decision_time_ns",
+        "series",
+        "replay_snapshot_id",
+        "model_name"
+      ],
+      "response_model": "Unknown",
+      "response_fields": [],
+      "api_client_function": "orbKronos",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
+    },
+    {
+      "service_sources": [
+        "apps/api/app/behavior/indicator_result_cache.py#indicator_cache_results"
+      ],
+      "http_method": "GET",
+      "api_route": "/api/v1/behavior/indicator-cache/results/{symbol}",
+      "backend_path": "apps/api/app/main.py",
+      "backend_symbol": "behavior_indicator_cache_results",
+      "backend_service": "indicator_cache_results",
+      "handler_line": 5154,
+      "request_model": "query/path",
+      "request_fields": [
+        "symbol",
+        "timeframe",
+        "limit"
+      ],
+      "response_model": "Unknown",
+      "response_fields": [],
+      "api_client_function": "indicatorCacheResults",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
+    },
+    {
+      "service_sources": [
+        "apps/api/app/storage.py#list_golden_replay_fixtures"
+      ],
+      "http_method": "GET",
+      "api_route": "/api/v1/behavior/replay/golden-fixtures",
+      "backend_path": "apps/api/app/main.py",
+      "backend_symbol": "behavior_golden_replay_fixtures",
+      "backend_service": "list_golden_replay_fixtures",
+      "handler_line": 3438,
+      "request_model": "query/path",
+      "request_fields": [],
+      "response_model": "Unknown",
+      "response_fields": [],
+      "api_client_function": "behaviorGoldenFixtures",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
+    },
+    {
+      "service_sources": [
+        "apps/api/app/storage.py#load_golden_replay_fixture",
+        "apps/api/app/state.py#deterministic_events",
+        "apps/api/app/behavior/operational_safety.py#verify_golden_replay_fixture"
+      ],
+      "http_method": "GET",
+      "api_route": "/api/v1/behavior/replay/golden-fixtures/{fixture_id}/verify",
+      "backend_path": "apps/api/app/main.py",
+      "backend_symbol": "behavior_golden_replay_fixture_verify",
+      "backend_service": "load_golden_replay_fixture, deterministic_events, verify_golden_replay_fixture",
+      "handler_line": 3444,
+      "request_model": "query/path",
+      "request_fields": [
+        "fixture_id"
+      ],
+      "response_model": "Unknown",
+      "response_fields": [],
+      "api_client_function": "behaviorGoldenVerify",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
+    },
+    {
+      "service_sources": [
+        "apps/api/app/main.py#behavior_capability_manifest"
+      ],
+      "http_method": "GET",
+      "api_route": "/api/v1/behavior/capability-manifest",
+      "backend_path": "apps/api/app/main.py",
+      "backend_symbol": "behavior_capability_manifest",
+      "backend_service": "set, CapabilityManifest",
+      "handler_line": 5634,
+      "request_model": "query/path",
+      "request_fields": [],
+      "response_model": "Unknown",
+      "response_fields": [],
+      "api_client_function": "orbCapabilityManifest",
+      "scope": "MOCK research or local evidence",
+      "evidence": "Browser receipt in connection-followup/ROUTES.json",
+      "connection_status": "CONNECTED"
     }
   ]
 }

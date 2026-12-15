@@ -1,0 +1,41 @@
+{
+  "owner": "unknown-a",
+  "scope": "First 34 original unknown functions, D02.04 through R05.04",
+  "revision": "cc573c2321c538a2609aae21df5407d32e412abe",
+  "batch_files": ["A_BATCH_01.json", "A_BATCH_02.json", "A_BATCH_03.json"],
+  "original_ids": ["D02.04","D05.04","D06.01","D06.02","D07.01","C01.06","C02.04","C03.04","C03.05","C04.01","C04.02","C04.03","C04.04","C05.01","C05.02","C05.03","C05.04","C05.05","C05.06","C06.01","C06.02","C06.04","C06.05","R01.01","R01.03","R01.07","R03.01","R03.02","R03.03","R03.04","R03.05","R04.03","R05.03","R05.04"],
+  "completed_ids": ["D02.04","D05.04","D06.01","D06.02","D07.01","C01.06","C02.04","C03.04","C03.05","C04.01","C04.02","C04.03","C04.04","C05.01","C05.02","C05.03","C05.04","C05.05","C05.06","C06.01","C06.02","C06.04","C06.05","R01.01","R01.03","R01.07","R03.01","R03.02","R03.03","R03.04","R03.05","R04.03","R05.03","R05.04"],
+  "remaining_ids": [],
+  "deterministic_reconciliation": {"original_count":34,"completed_count":34,"remaining_count":0,"duplicates":0,"missing":0,"unaccounted":0},
+  "classification_counts": {"PARTIAL":18,"NOT_CONNECTED":4,"RESTRICTED":7,"LOCAL_UI":5,"note":"Counts describe each investigated original ID. A feature can have reusable backend support while its exact panel field stays disconnected."},
+  "source_hashes": {
+    "apps/web/src/components/orb-design/decision-zone.tsx":"1633fe17213aa8a4150b5cc35402bb5141316c93d751edb9076343d31eed21e2",
+    "apps/web/src/components/orb-design/context-zone.tsx":"a7f47cb5963df5be01f309ee24f9bca246c31571acf6a0bf2c886c0533eb86c9",
+    "apps/web/src/components/orb-design/research-zone.tsx":"6dacb54420b85fcc70cc86ee03e0a23932e88873f6a46388b80eefb34a5e6a51",
+    "apps/api/app/main.py":"6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+    "apps/api/app/models.py":"be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c",
+    "apps/api/app/behavior/context_engines.py":"13ffc548c4a91635b6a3c94dda18d854c48a1781ff2fd0d92d47aee8033e09ab",
+    "apps/api/app/behavior/execution_event_oi_risk.py":"ec453a3f6712a4abbfcb7ef6b9795653d12197bdcd8229e69d8bc44453b1cabc",
+    "apps/api/app/orb/discovery.py":"0084bc0e28ccff9fa33146f061f7b13a5c828b26dde5c60ffff55ae10625c2fd",
+    "apps/api/app/orb/timing_research.py":"43272447a26a6fcbc609ed884a9b8fdf601385e439d20c051c94ccba11fd5695",
+    "apps/api/app/orb/proof.py":"8c9a471b16e57511067aed73eca9b76df1e6cab0c0cdcba62d4bb6804e8e9bc8",
+    "apps/web/src/components/orb-integration/OrbDesk.tsx":"5b218a13909c643607b153199dce1a0eddbc97bec7cae33eb46e38bb1f97b223",
+    "apps/web/src/components/orb-integration/SharedLabs.tsx":"3b79c23055a2c1aa0347098e8b5fcc4f11e7c799f9d75b055502af09f1390727",
+    "apps/web/src/api/client.ts":"6608c92603d02fe711cad51fd5fa1f5dfb482ae893a664fbe2301c1d49eaa381"
+  },
+  "reusable_existing_capabilities": [
+    {"feature_ids":["D02.04"],"capability":"ORB discovery ranking","source":"apps/api/app/orb/discovery.py#run_orb_discovery","contract":"OrbDiscoveryResult.ranked_combinations"},
+    {"feature_ids":["C03.04"],"capability":"Gap context","source":"apps/api/app/behavior/context_engines.py#analyze_gap_context","contract":"POST /api/v1/behavior/context/gap"},
+    {"feature_ids":["C03.05","C02.04"],"capability":"Stock App chart catalog and overlays","source":"scripts/stock_chart_service.py","contract":"local /orb/menu and chart calculation bridge"},
+    {"feature_ids":["R01.01","R01.03","R01.07","R04.03"],"capability":"Timing research and saved results","source":"apps/api/app/orb/timing_research.py","contract":"/api/v1/orb/timing-research and runs/{run_id}"},
+    {"feature_ids":["R05.03","R05.04"],"capability":"Playbook lookup and proposal invalidation","source":"apps/api/app/orb/proof.py and paper guidance","contract":"GET /api/v1/orb/playbooks and paper guidance entry_plan"}
+  ],
+  "specific_remaining_blockers": [
+    "C03.04 has a safe reusable route but requires selected closed candles and a verified previous close. A generic adapter must clear the response on selection or replay change.",
+    "D06.01, D06.02 and D07.01 lack account-risk ownership and response fields for the displayed money and allowance values.",
+    "C04.02 through C04.04 lack verified options, IV and event-calendar sources. Current backend reports unavailable instead of values.",
+    "C05 and C06 fixture panels request thesis graph, forecast path, fusion and calibration contracts that current paper guidance intentionally does not expose.",
+    "R05 playbook state has active or retired status. It does not expose a validity date or retirement reason."
+  ],
+  "next_action": "Parent merges A and B ledgers, performs actual route runtime tests, then applies only evidence-supported registry overrides."
+}

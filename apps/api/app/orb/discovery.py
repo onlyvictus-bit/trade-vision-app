@@ -32,20 +32,34 @@ _LOCK = RLock()
 def submit_orb_discovery(request: OrbDiscoveryRequest) -> OrbDiscoveryJob:
     request_hash = _hash(request.model_dump(mode="json"))
     job_id = str(uuid5(NAMESPACE_URL, f"tradevision:orb-discovery:{request_hash}"))
-    job = OrbDiscoveryJob(
-        job_version=ORB_JOB_VERSION,
-        job_id=job_id,
-        request_hash=request_hash,
-        status="queued",
-        progress_pct=0.0,
-    )
     with _LOCK:
+        # A client can lose a POST response after the server queued the work.
+        # The deterministic request identity makes the safe retry the same job,
+        # rather than a second background calculation.
+        existing = _JOBS.get(job_id)
+        if existing is not None and existing.status != "failed":
+            return existing.model_copy(deep=True)
+        job = OrbDiscoveryJob(
+            job_version=ORB_JOB_VERSION,
+            job_id=job_id,
+            request_hash=request_hash,
+            status="queued",
+            progress_pct=0.0,
+        )
         _JOBS[job_id] = job
-    return job
+        return job.model_copy(deep=True)
 
 
 def run_orb_discovery_job(job_id: str, request: OrbDiscoveryRequest) -> None:
-    _update_job(job_id, status="running", progress_pct=5.0)
+    # Atomically claim the queued job. Repeated POSTs can schedule more than
+    # one background task, but only the first task may calculate this request.
+    with _LOCK:
+        current = _JOBS.get(job_id)
+        if current is None or current.status != "queued":
+            return
+        _JOBS[job_id] = current.model_copy(
+            update={"status": "running", "progress_pct": 5.0}, deep=True
+        )
     try:
         result = run_orb_discovery(request)
         _update_job(

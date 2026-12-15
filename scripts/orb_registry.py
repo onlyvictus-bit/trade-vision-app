@@ -284,6 +284,8 @@ def main() -> None:
         "source_index": [{k:o[k] for k in ("occurrence_id","relative_path","function_name","panel_ids","line","element","field_or_event","kind")} for o in json.loads((OUT/"ORB_SOURCE_OCCURRENCES.json").read_text(encoding="utf8"))["occurrences"]],
         "features": rows,
     }
+    coverage=OUT/"connection-followup"/"COVERAGE.json"
+    if coverage.exists():doc["checkpoint"]=json.loads(coverage.read_text(encoding="utf8")).get("checkpoint")
     (OUT / "ORB_FEATURE_REGISTRY.json").write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
     (OUT / "ORB_FEATURE_REGISTRY.md").write_text(markdown(rows), encoding="utf-8")
     print(f"Generated {len(rows)} registry rows ({len(PANEL_SOURCE)} panels) in {relative(OUT)}")

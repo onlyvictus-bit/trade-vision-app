@@ -1,0 +1,7 @@
+# Approved local connection follow-up
+
+M1 captures cc573c23 and all 68 original unknown IDs before implementation. M2 reuses existing discovery, proof and timing services behind four API client calls. M3 traces both groups of 34 original IDs and records source and runtime limits individually. M4 reconciles the five disconnected controls, applies per-ID generator overrides and tests the application, sample, export and source graph. M5 independently compares the original IDs, all current code, ledger and runtime receipts.
+
+Keeping the current app leaves four available routes inaccessible. Sharing the current component architecture and adding only missing client controls is the smallest adequate approach. A broader backend redesign would add policy decisions outside this task. Preserve the Classic and AFRE separation and playbook promotion restriction. Required new backend business workflows are reported as gaps. All five local milestones were approved in the attached brief. Commits, pushes, installs, deployment and external AI are excluded.
+
+The pasted brief was read completely. Historical uncommitted-state wording is superseded by the observed clean published cc573c23 checkout. The registry and saved indicator audit match for the original 68 grey IDs. Existing local services on 5197, 8017 and 8766 were listening. Registry has 37 panels and 251 named functions. Current source and live evidence govern final statuses.

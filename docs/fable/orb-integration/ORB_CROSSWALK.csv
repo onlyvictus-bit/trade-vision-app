@@ -1,38 +1,38 @@
-﻿saved_reference,row,subject,related_ids,current_related_status,limit
-ORB_16_REQUIREMENT_COVERAGE.csv,1,Main purpose,D01+D04,RED / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+saved_reference,row,subject,related_ids,current_related_status,limit
+ORB_16_REQUIREMENT_COVERAGE.csv,1,Main purpose,D01+D04,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_16_REQUIREMENT_COVERAGE.csv,2,Trading mode,D08+V01,AMBER / RED,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_16_REQUIREMENT_COVERAGE.csv,3,Market and instruments,C01+D02,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_16_REQUIREMENT_COVERAGE.csv,4,Stock selection,D02,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_16_REQUIREMENT_COVERAGE.csv,5,Data source,V03+D02,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_16_REQUIREMENT_COVERAGE.csv,3,Market and instruments,C01+D02,RED / RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_16_REQUIREMENT_COVERAGE.csv,4,Stock selection,D02,RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_16_REQUIREMENT_COVERAGE.csv,5,Data source,V03+D02,AMBER / RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_16_REQUIREMENT_COVERAGE.csv,6,Data freshness,V03,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_16_REQUIREMENT_COVERAGE.csv,7,Opening-range settings,D01+D03,RED / RED,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_16_REQUIREMENT_COVERAGE.csv,8,Strategy selection,R02+R03+R05,BLUE / GREY / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_16_REQUIREMENT_COVERAGE.csv,9,Setup explanation,D05+C03,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_16_REQUIREMENT_COVERAGE.csv,7,Opening-range settings,D01+D03,AMBER / RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_16_REQUIREMENT_COVERAGE.csv,8,Strategy selection,R02+R03+R05,BLUE / AMBER / RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_16_REQUIREMENT_COVERAGE.csv,9,Setup explanation,D05+C03,RED / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_16_REQUIREMENT_COVERAGE.csv,10,Decision and blockers,D04+D08,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_16_REQUIREMENT_COVERAGE.csv,11,Entry and risk details,D06+D07,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_16_REQUIREMENT_COVERAGE.csv,11,Entry and risk details,D06+D07,RED / RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_16_REQUIREMENT_COVERAGE.csv,12,Evidence,R06+V09,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_16_REQUIREMENT_COVERAGE.csv,13,Confirmation flow,V01+D08,RED / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_16_REQUIREMENT_COVERAGE.csv,14,Trade management,V01,RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_16_REQUIREMENT_COVERAGE.csv,15,History and recovery,V01+V04+V06,RED / AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_16_REQUIREMENT_COVERAGE.csv,16,Device and usability,D01+V11,RED / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,1,orb-map:data,D02+V03,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_16_REQUIREMENT_COVERAGE.csv,16,Device and usability,D01+V11,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,1,orb-map:data,D02+V03,RED / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,2,orb-map:discovery,R06,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,3,orb-map:timing,R01+R04,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,4,orb-map:proof,R06,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,5,orb-map:playbook,R05,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,5,orb-map:playbook,R05,RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,6,orb-map:research-files,R04,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,7,orb-map:safety,D08,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,8,orb-map:context,C02+C03,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,8,orb-map:context,C02+C03,RED / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,9,orb-map:core,D03,RED,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,10,orb-map:shared-context,C04+C05+C06,AMBER / AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,10,orb-map:shared-context,C04+C05+C06,RED / RED / RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,11,orb-map:decision,D04,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,12,orb-map:jarvis,D05,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,12,orb-map:jarvis,D05,RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,13,orb-map:approval,V01,RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,14,orb-map:ledger,V01,RED,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,15,orb-map:replay,V02+V04,RED / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,15,orb-map:replay,V02+V04,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,16,orb-map:feedback,V01,RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,17,orb-map:adaptive-input,R02,BLUE,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,18,orb-map:variants,R02+R03,BLUE / GREY,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,18,orb-map:variants,R02+R03,BLUE / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,19,orb-map:adaptive-controller,R02,BLUE,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,20,orb-map:adaptive-models,R02,BLUE,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,21,orb-map:adaptive-proof,R02+R06,BLUE / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
@@ -43,38 +43,38 @@ ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,25,orb-map:adaptive-host,R02,BLUE,Navig
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,26,orb-map:storage,V06,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_OVERVIEW_RESPONSIBILITY_COVERAGE.csv,27,orb-map:plans,V09+V10+V11,AMBER / AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_15_DOCUMENT_GROUP_COVERAGE.csv,1,Research engine,R01,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_15_DOCUMENT_GROUP_COVERAGE.csv,2,Context upgrade,C02+C03,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_15_DOCUMENT_GROUP_COVERAGE.csv,3,Strategy rules,R03,GREY,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_15_DOCUMENT_GROUP_COVERAGE.csv,2,Context upgrade,C02+C03,RED / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_15_DOCUMENT_GROUP_COVERAGE.csv,3,Strategy rules,R03,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_15_DOCUMENT_GROUP_COVERAGE.csv,4,External review preparation,V09,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_15_DOCUMENT_GROUP_COVERAGE.csv,5,External review source archives,V09,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_15_DOCUMENT_GROUP_COVERAGE.csv,6,Review decisions,V09,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_15_DOCUMENT_GROUP_COVERAGE.csv,7,Research evidence,R06,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_15_DOCUMENT_GROUP_COVERAGE.csv,8,Failure and negative evidence,R04,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_15_DOCUMENT_GROUP_COVERAGE.csv,9,Adaptive engine,R02,BLUE,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_15_DOCUMENT_GROUP_COVERAGE.csv,10,Simple orientation and product flow,D01+D04,RED / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_15_DOCUMENT_GROUP_COVERAGE.csv,10,Simple orientation and product flow,D01+D04,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_15_DOCUMENT_GROUP_COVERAGE.csv,11,"Screens, APIs and file navigation",V11,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_15_DOCUMENT_GROUP_COVERAGE.csv,12,"Requirements, tests and build status",V09,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_15_DOCUMENT_GROUP_COVERAGE.csv,13,Shared decision authority and migration,D04+D08,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_15_DOCUMENT_GROUP_COVERAGE.csv,14,Indicator dependencies,R12,RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_15_DOCUMENT_GROUP_COVERAGE.csv,14,Indicator dependencies,R12,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_15_DOCUMENT_GROUP_COVERAGE.csv,15,Fable delivery and evidence,V09,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,1,Mode and safety header,D08,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FIELD_API_READINESS.csv,2,Stock selector / shortlist row,D02,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FIELD_API_READINESS.csv,3,Session date,D01.02,RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FIELD_API_READINESS.csv,2,Stock selector / shortlist row,D02,RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FIELD_API_READINESS.csv,3,Session date,D01.02,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,4,Candle length,D01.03,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,5,Opening range duration,D01.04,BLUE,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FIELD_API_READINESS.csv,6,Strategy / path / version,R02+R03+R05,BLUE / GREY / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FIELD_API_READINESS.csv,6,Strategy / path / version,R02+R03+R05,BLUE / AMBER / RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,7,Run paper guidance,D04,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,8,Direction control,D01.07,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,9,Source and candles,D03.01,GREEN,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,10,Decision time / last completed candle,D03.06,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,11,Freshness / data-health chip,V03,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,12,OR window / ORH / ORL / width,D03,RED,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FIELD_API_READINESS.csv,13,ATR / range-width multiple,D03.23+D03.28,AMBER / RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FIELD_API_READINESS.csv,13,ATR / range-width multiple,D03.23+D03.28,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,14,Decision / next action,D04,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FIELD_API_READINESS.csv,15,Reasons / blockers / warnings,D04+D05,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FIELD_API_READINESS.csv,16,Entry / stop / target / invalidation,D07,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FIELD_API_READINESS.csv,15,Reasons / blockers / warnings,D04+D05,AMBER / RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FIELD_API_READINESS.csv,16,Entry / stop / target / invalidation,D07,RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,17,Quantity,D07.02,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FIELD_API_READINESS.csv,18,Money at risk / account limits,D07.01+D06,GREY / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FIELD_API_READINESS.csv,18,Money at risk / account limits,D07.01+D06,RED / RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,19,Proof / snapshot / evidence votes,R06+D04.07,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,20,Valid-until / proposal expiry,V01.14,GREEN,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,21,Review and explicitly confirm,V01.03,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
@@ -87,23 +87,23 @@ ORB_FIELD_API_READINESS.csv,27,Stop-first ambiguity,V01.11,AMBER,Navigation to r
 ORB_FIELD_API_READINESS.csv,28,History filter,V01.06+V01.07,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,29,Duplicates / idempotent retry,V01.16+V01.18,GREEN / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,30,Storage health / recovery warning,V06,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FIELD_API_READINESS.csv,31,Daily allowance / no re-entry,D06,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FIELD_API_READINESS.csv,31,Daily allowance / no re-entry,D06,RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,32,Adaptive profile and permission,R02,BLUE,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,33,Adaptive proposal approval,R02,BLUE,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,34,Timing research run / progress / saved export,R01+R04,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,35,Help / sources / project overview,V09+V11,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FIELD_API_READINESS.csv,36,Refresh / Replay Play / Pause / Step / speed,V02,RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FIELD_API_READINESS.csv,36,Refresh / Replay Play / Pause / Step / speed,V02,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FIELD_API_READINESS.csv,37,Export receipt / CSV,R04.05+D01.12,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FIELD_API_READINESS.csv,38,Context / derivatives / forecasts / advisors / indicators / system panels,C04+R08+R10+R12+V06,AMBER / BLUE / AMBER / RED / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FINDINGS.csv,1,"Prototype is a separate app, not integrated Trade Vision",D01,RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FIELD_API_READINESS.csv,38,Context / derivatives / forecasts / advisors / indicators / system panels,C04+R08+R10+R12+V06,RED / BLUE / AMBER / AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FINDINGS.csv,1,"Prototype is a separate app, not integrated Trade Vision",D01,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FINDINGS.csv,2,Settings do not produce a new analysis,D01.03,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FINDINGS.csv,3,Locally generated levels are labelled server proposal,D07,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FINDINGS.csv,3,Locally generated levels are labelled server proposal,D07,RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FINDINGS.csv,4,Exact confirmation and server expiry are not demonstrated,V01,RED,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FINDINGS.csv,5,LOADED and RESTORED are status examples,V01.10,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FINDINGS.csv,6,Filled-open and pending-trigger need separate states,V01.11,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FINDINGS.csv,7,Adaptive shadow banner conflicts with eligible rows,R02,BLUE,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FINDINGS.csv,8,Daily allowance and risk are not sourced from selected path,D06+D07,AMBER / AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
-ORB_FINDINGS.csv,9,Some enabled controls do nothing,D01,RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FINDINGS.csv,8,Daily allowance and risk are not sourced from selected path,D06+D07,RED / RED,Navigation to related scope. Historical finding retained. No automatic closure.
+ORB_FINDINGS.csv,9,Some enabled controls do nothing,D01,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FINDINGS.csv,10,Help and footer use stale/mixed revisions,V11,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FINDINGS.csv,11,Help modal does not contain focus,V11,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.
 ORB_FINDINGS.csv,12,"No horizontal overflow, but decision is far below first screen",D01.13,AMBER,Navigation to related scope. Historical finding retained. No automatic closure.

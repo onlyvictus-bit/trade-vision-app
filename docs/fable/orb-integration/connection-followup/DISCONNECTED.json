@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "feature_id": "D01.02",
+      "name": "Session date selector",
+      "files_inspected": [
+        "apps/api/app/main.py",
+        "apps/api/app/behavior/data_adapter.py",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx"
+      ],
+      "source_hashes": {
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/behavior/data_adapter.py": "279e8f29b69e44e1ac0a7654ffa33546856686d5d57fe6d2b1e3cfa26ba80264",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "491e71aee284a746858170a021be94255e334595cecc551c65628d3e716a05f6"
+      },
+      "search_evidence": "behavior_local_reliance_1m_preview(rows,position,persist_snapshot); _local_reliance_csv_text supports head/tail only. CSV importer accepts arbitrary historical timestamps.",
+      "existing_capability": "Existing CSV loading can accept a chosen session. There is no historical date catalogue or date query in saved preview.",
+      "current_connection_status": "NOT_CONNECTED",
+      "action": "Trace before minimal integration",
+      "test_results": "Source review only",
+      "remaining_blocker": "Saved date index and date-matched loader are absent. A date input alone cannot retrieve that session.",
+      "verified_at": "2026-12-15T13:32:33.631393+00:00"
+    },
+    {
+      "feature_id": "D03.29",
+      "name": "Retest annotations",
+      "files_inspected": [
+        "apps/api/app/orb/adaptive/features.py",
+        "apps/api/app/orb/adaptive/controller.py",
+        "apps/api/app/orb/adaptive/integration.py",
+        "apps/api/app/behavior/orb_guidance.py"
+      ],
+      "source_hashes": {
+        "apps/api/app/orb/adaptive/features.py": "94d486f5c3ebb24077eac0e6de4c0fc2272b79545154f6731071f0cd639452c6",
+        "apps/api/app/orb/adaptive/controller.py": "a95e97321be8cad35a9d92c3dcab58156539f5ee1b12d39a5d71117d9d882e02",
+        "apps/api/app/orb/adaptive/integration.py": "74999888c9e73066592cbcf92b19f2b93b29acc85a027df01f40d267fde727ec",
+        "apps/api/app/behavior/orb_guidance.py": "ce8de7c87a4877abb190f111a49d33ed348016b13da80e3d7aed9d8cadf690ff"
+      },
+      "search_evidence": "adaptive.features.extract retest_ready, adaptive.controller ORDERLY_RETEST. Classic orb guidance and current chart adapter expose no equivalent snapshot-matched annotation result.",
+      "existing_capability": "AFRE internally computes retest readiness. Integration is a separate opt-in controller policy and does not grant trade permission.",
+      "current_connection_status": "NOT_CONNECTED",
+      "action": "Trace before minimal integration",
+      "test_results": "Source review only",
+      "remaining_blocker": "No verified Classic marker contract. Do not derive chart retests from an unrelated AFRE snapshot or turn on AFRE.",
+      "verified_at": "2026-12-15T13:32:33.682918+00:00"
+    },
+    {
+      "feature_id": "V01.04",
+      "name": "Modify request",
+      "files_inspected": [
+        "apps/api/app/behavior/orb_guidance.py",
+        "apps/api/app/main.py",
+        "apps/web/src/components/orb-integration/useOrbConnection.ts"
+      ],
+      "source_hashes": {
+        "apps/api/app/behavior/orb_guidance.py": "ce8de7c87a4877abb190f111a49d33ed348016b13da80e3d7aed9d8cadf690ff",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/web/src/components/orb-integration/useOrbConnection.ts": "9ee2dd1d2c1de092cd752357a4c0ebf45de59b710e2080379817abd353512140"
+      },
+      "search_evidence": "record-simulated validates deterministic server ticket, identity and explicit human confirmation. No paper-guidance modify route. Release-approval rejection handlers govern deployment approval and cannot mutate ORB tickets.",
+      "existing_capability": "Re-running guidance creates a new evaluated proposal. Existing paper record creation cannot edit signed ticket fields.",
+      "current_connection_status": "NOT_CONNECTED",
+      "action": "Trace before minimal integration",
+      "test_results": "Source review only",
+      "remaining_blocker": "Missing server-side paper ticket amendment workflow and policy. Local changes must never bypass deterministic ticket validation.",
+      "verified_at": "2026-12-15T13:32:33.683934+00:00"
+    },
+    {
+      "feature_id": "V01.05",
+      "name": "Reject request",
+      "files_inspected": [
+        "apps/api/app/behavior/orb_guidance.py",
+        "apps/api/app/main.py",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx"
+      ],
+      "source_hashes": {
+        "apps/api/app/behavior/orb_guidance.py": "ce8de7c87a4877abb190f111a49d33ed348016b13da80e3d7aed9d8cadf690ff",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "491e71aee284a746858170a021be94255e334595cecc551c65628d3e716a05f6"
+      },
+      "search_evidence": "No paper-guidance rejection route or durable rejected ticket state. Closing review dialog cancels locally only.",
+      "existing_capability": "Local close/cancel exists. Unrelated release approval rejection applies to another record type.",
+      "current_connection_status": "NOT_CONNECTED",
+      "action": "Trace before minimal integration",
+      "test_results": "Source review only",
+      "remaining_blocker": "Durable ticket rejection contract/state is absent. A close action is not persisted rejection.",
+      "verified_at": "2026-12-15T13:32:33.684789+00:00"
+    },
+    {
+      "feature_id": "V02.05",
+      "name": "Seeded replay speed selector",
+      "files_inspected": [
+        "apps/api/app/models.py",
+        "apps/api/app/main.py",
+        "apps/web/src/components/orb-integration/SharedLabs.tsx"
+      ],
+      "source_hashes": {
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/web/src/components/orb-integration/SharedLabs.tsx": "b6f951f25d12dbc16dc8ddcaaedf2a24e92b30edc1a06a362137637fe66b61a6"
+      },
+      "search_evidence": "ReplayStepRequest.steps 1..100; step_replay advances recorded events. Play marks state only. Independent Stock App replay is distinct.",
+      "existing_capability": "Reuse existing stepReplay with a local timed controller. No new server speed or chart calculation required.",
+      "current_connection_status": "NOT_CONNECTED",
+      "action": "Trace before minimal integration",
+      "test_results": "Source review only",
+      "remaining_blocker": "Minimal client timer pending.",
+      "verified_at": "2026-12-15T13:32:33.712417+00:00"
+    }
+  ]
+}

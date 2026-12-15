@@ -94,6 +94,11 @@ export function Dashboard({ mode, registry: provided, onNavigate }: AuditProps) 
   };
   return <section style={{ display: "grid", gap: 12 }} aria-label="ORB development audit">
     <div style={card}><b>ORB Development / Audit</b>
+      {registry.checkpoint&&<details><summary>Connection review · {String(registry.checkpoint.investigated)} original unknowns investigated</summary>
+       <p>{String(registry.checkpoint.routes)} · {String(registry.checkpoint.tests)}</p>
+       <p>Recorded on {String(registry.checkpoint.branch)} · {String(registry.checkpoint.revision)}. Counts cover this ORB inventory.</p>
+       <p>{leavesOnly.filter(x=>x.connection_status==="LOCAL_UI").length} local interface functions · {leavesOnly.filter(x=>x.backend_status==="MISSING").length} missing backend capabilities</p>
+       </details>}
       <p>Green verified · Amber partial · Red disconnected or broken · Grey unknown · Blue restricted</p><p style={{ margin: "6px 0" }}>{required} in-scope functions · {leafCounts.green} verified · {leafCounts.amber} partial · {leafCounts.red} disconnected or failed · {leafCounts.grey} unknown · {leafCounts.blue} restricted separately. {leavesOnly.filter(r=>r.last_verified_at).length} functions have retained observations. Panel counts below are separate.</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{(["red", "amber", "blue", "grey", "green"] as StatusColor[]).map((color) => <button key={color} onClick={() => setFilter(filter === color ? "all" : color)} style={button}><Status color={color} label={`${color}: ${counts[color]}`} /></button>)}<button style={button} onClick={exportJson}>Export JSON</button><button style={button} onClick={exportCsv}>Export CSV</button><button style={button} onClick={exportMd}>Export MD</button><button style={button} onClick={copyTask}>{copied ? "Copied" : "Copy AI task"}</button></div>
     </div>

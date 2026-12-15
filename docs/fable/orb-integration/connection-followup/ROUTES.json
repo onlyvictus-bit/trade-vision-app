@@ -1,0 +1,107 @@
+{
+  "revision": "cc573c2321c538a2609aae21df5407d32e412abe",
+  "observed_at": "2026-12-15T14:17:26.724688+00:00",
+  "routes-observed": {
+    "discovery": {
+      "id": "b61d78ef-98bf-55db-9ecb-f3bc04b415d9",
+      "status": "completed",
+      "ranked": 36,
+      "trades": 48
+    },
+    "proof": {
+      "id": "e5637e00-ac0b-5fa5-a0a2-0c0c5892486a",
+      "combinations": 20,
+      "folds": 40,
+      "blocked": 20
+    },
+    "recovered": true,
+    "timing": {
+      "id": "4872a07b-05ed-5939-9c5c-ef2a971b0c28",
+      "rows": 4
+    },
+    "missingRun": true,
+    "retry": true,
+    "mobileOverflow": 0,
+    "errors": []
+  },
+  "boundaries": {
+    "noSource": true,
+    "duplicateSameCompletedJob": true,
+    "invalidDiscovery": 422,
+    "invalidProof": 422,
+    "badTimeframe": 422,
+    "unknownJob": 404,
+    "jobMismatchBlocked": true,
+    "proofMismatchBlocked": true,
+    "lateProofDiscarded": true,
+    "runMismatchBlocked": true,
+    "retried": true,
+    "exported": true,
+    "errors": []
+  },
+  "extra-observed": {
+    "C03": {
+      "fields": 10,
+      "visible": "Refresh connected evidence\n\nSession gap · historical context only · research evidence only\n\nSymbol\nRELIANCE\nTimeframe\n5m\nOpening Price\n1398\nPrevious Close\n1392\nLatest Close\n1414\nGap Pct\n0.431\nGap Type\ngap_up\nGap Trap Risk\n0.15\nBlocks Trade\nNo\nReasons\nGap type is gap_up.\nGap fill probability is 25.0%",
+      "failed": false
+    },
+    "R07": {
+      "fields": 30,
+      "visible": "Refresh connected evidence\n\nMemory and similarity guards · research evidence only\n\nSymbol\nRELIANCE\nTimeframe\n5m\nMemory Version\n9c-setup-outcome-memory.v1\nSetup Count\n0\nComplete Setup Count\n0\nPending Setup Count\n0\nLatest Setup Id\nUnavailable\nOod Flag\nNo\nVolatility Status\nCurrent Atr\n1.38333333\nHistor",
+      "failed": false
+    },
+    "R09": {
+      "fields": 12,
+      "visible": "Refresh connected evidence\n\nCalibration and promotion guard · research evidence only\n\nCalibration Bins\n1\nSymbol\nRELIANCE\nTimeframe\n5m\nPromotion Allowed\nNo\nPaper Candidate Allowed\nNo\nUsable For Probability\nNo\nCalibration Sample Count\n25\nMax Calibration Error\n0.595161\nBlock Reasons\nmodel_version=mock\n",
+      "failed": false
+    },
+    "R10": {
+      "fields": 117,
+      "visible": "Refresh connected evidence\n\nHistorical forecast · mock · research evidence only\n\nSymbol\nRELIANCE\nTimeframe\n5m\nInput Snapshot Id\nuser-csv-reliance-1m-0ab93f0305bdf444:5m:closed-decision-160\nModel Name\nKronos-mock\nModel Version\nkronos.mock.v0.45\nInput Validation\nValidation Version\nkronos-research-adap",
+      "failed": false
+    },
+    "R11": {
+      "fields": 16,
+      "visible": "Refresh connected evidence\n\nApplication comparison · independent snapshot · research evidence only\n\nSymbol\nRELIANCE\nRun Id\nef41b9b4-3b97-55a2-9fb1-9b74ff11a434\nAgreement State\nNO_TRADE\nAgreement Score\n0\nArbiter Action\nNO_TRADE\nConflict Reasons\nBehavior engine is not permitting a trade-like candidate",
+      "failed": false
+    },
+    "R12": {
+      "fields": 12,
+      "visible": "Refresh connected evidence\n\nIndicator cache results · research evidence only\n\nSymbol\nRELIANCE\nTimeframe\n5m\nResult Count\n0\nFailed Count\n0\nCache Version\nindicator-result-cache.v1.64\nClosed Candle Only\nYes\nFuture Bar Blocked\nYes\nNo Future Leakage\nYes\nUsed For Probability\nNo\nLive Trading Blocked\nYes\nOrd",
+      "failed": false
+    },
+    "V04": {
+      "fields": 87,
+      "visible": "Refresh connected evidence\n\nGolden scenarios · first fixture checked · research evidence only\n\nFixtures\nFixture Id\ngolden-nifty-mock-golden-9c-choppy-204\nSymbol\nNIFTY-MOCK\nScenario Id\ngolden_9c_choppy\nSeed\n204\nExpected Event Count\n12\nFixture Id\ngolden-nifty-mock-golden-9c-clean-breakout-201\nSymbol\nN",
+      "failed": false
+    },
+    "V08": {
+      "fields": 590,
+      "visible": "Refresh connected evidence\n\nBehavior capability manifest · research evidence only\n\nCapability Count\n98\nCapabilities\nName\nBehavior Real OHLCV Import\nStatus\nmock\nUi Module\nBehavior\nBackend Services\nbehavior_data\nRequired Data Contracts\nBehaviorOhlcvImportResult\nCandleSeries\nBehaviorDataQualityResult\nP",
+      "failed": false
+    },
+    "rules": true,
+    "stages": "14",
+    "timingControls": "15m",
+    "date": {
+      "options": [
+        "Choose loaded session",
+        "2026-03-19",
+        "2026-03-20"
+      ],
+      "cutoff": 1773914400000000000,
+      "closedOnly": true
+    },
+    "errors": []
+  },
+  "followup-speed": {
+    "scope": "isolated 8020 seeded replay",
+    "selected_speed": 2,
+    "advanced_events": 1,
+    "stopped": true,
+    "pause_stops": true,
+    "failure_stops": true,
+    "chart_unchanged": true,
+    "errors": []
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "rows": [
+    {
+      "feature_id": "V04.03",
+      "name": "determinism check",
+      "intended_purpose": "Inspect determinism check in Seeded replay evidence & registries.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#ReplayEvidence",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx#UnknownConnectionsB",
+        "apps/web/src/api/client.ts#behaviorGoldenVerify",
+        "apps/api/app/main.py#behavior_golden_replay_fixture_verify",
+        "apps/api/app/models.py",
+        "apps/api/app/storage.py#load_golden_replay_fixture",
+        "apps/api/app/state.py#deterministic_events",
+        "apps/api/app/behavior/operational_safety.py#verify_golden_replay_fixture"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx": "708a2c5944114cad9981ac7f67d49dd759d53224ca387ea4bfdc4920587a4615",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c",
+        "apps/api/app/storage.py": "374de3580979b870d5fe9fed0431086787619486cc9deb755b1c9bfbb38ff803",
+        "apps/api/app/state.py": "99e38c616241e384e71bab724fda25c8dbf0008801e02fd4f0ca5057fee11207",
+        "apps/api/app/behavior/operational_safety.py": "716e6c55397b20c778dd413a635c9fbef701474878e7f4389db6e3a75db7ee39"
+      },
+      "search_evidence": "Reviewed ReplayEvidence against UnknownConnectionsB and behaviorGoldenVerify. The existing verify handler recreates deterministic events for the first returned fixture. Other scenarios require individual checks.",
+      "existing_backend_capability": "load_golden_replay_fixture, deterministic_events, verify_golden_replay_fixture",
+      "api_contract": {
+        "client": "behaviorGoldenVerify",
+        "method": "GET",
+        "route": "/api/v1/behavior/replay/golden-fixtures/{fixture_id}/verify",
+        "request": [
+          "fixture_id"
+        ],
+        "response": [
+          "fixture.fixture_id",
+          "deterministic",
+          "actual_chain_hash",
+          "actual_event_count",
+          "passed",
+          "issues"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused UnknownConnectionsB for determinism check",
+      "tests_executed": "Source and schema comparison and followup-evidence.cjs",
+      "actual_observed_result": "Refresh connected evidence\n\nGolden scenarios · first fixture checked · research evidence only\n\nFixtures\nFixture Id\ngolden-nifty-mock-golden-9c-choppy-204\nSymbol\nNIFTY-MOCK\nScenario Id\ngolden_9c_choppy\nSeed\n204\nExpected Event Count\n12\nFixture Id\ngolden-nifty-mock-golden-9c-clean-breakout-201\nSymbol\nN",
+      "blocker": "The existing verify handler recreates deterministic events for the first returned fixture. Other scenarios require individual checks.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:30.071629+00:00"
+    },
+    {
+      "feature_id": "V04.04",
+      "name": "evidence guide",
+      "intended_purpose": "Inspect evidence guide in Seeded replay evidence & registries.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#ReplayEvidence",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9"
+      },
+      "search_evidence": "Reviewed ReplayEvidence against ReferenceEvidence and local. Evidence guide explains seed and chain comparison. It does not change the replay state.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "expected_event_count",
+          "actual_chain_hash"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for evidence guide",
+      "tests_executed": "Source and schema comparison and followup-evidence.cjs",
+      "actual_observed_result": "Refresh connected evidence\n\nGolden scenarios · first fixture checked · research evidence only\n\nFixtures\nFixture Id\ngolden-nifty-mock-golden-9c-choppy-204\nSymbol\nNIFTY-MOCK\nScenario Id\ngolden_9c_choppy\nSeed\n204\nExpected Event Count\n12\nFixture Id\ngolden-nifty-mock-golden-9c-clean-breakout-201\nSymbol\nN",
+      "blocker": "Evidence guide explains seed and chain comparison. It does not change the replay state.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.071674+00:00"
+    },
+    {
+      "feature_id": "V05.01",
+      "name": "provider display contract",
+      "intended_purpose": "Inspect provider display contract in AI credential vault.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#SystemPanels",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/DeskEvidence.tsx#Evidence",
+        "apps/web/src/api/client.ts#aiCredentialStatus",
+        "apps/api/app/main.py#ai_credentials_status",
+        "apps/api/app/models.py",
+        "apps/api/app/behavior/ai_credentials_vault.py#build_ai_credential_status"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/DeskEvidence.tsx": "61a353cc8d7e3ba76e1c77e7270bd2e2b0554cb0cc4e44877c763515ef90e89d",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c",
+        "apps/api/app/behavior/ai_credentials_vault.py": "d6a8635ebaffe40e985dfca1c862ffd02ef9e4a4c29a079c6789951129c912f3"
+      },
+      "search_evidence": "Reviewed SystemPanels against DeskEvidence and aiCredentialStatus. Provider display limited to configured-status fields. No key display or provider calls.",
+      "existing_backend_capability": "build_ai_credential_status",
+      "api_contract": {
+        "client": "aiCredentialStatus",
+        "method": "GET",
+        "route": "/api/v1/ai/credentials/status",
+        "request": [],
+        "response": [
+          "vault_locked",
+          "vault_file_exists",
+          "gemini.configured_slots",
+          "grok.configured"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused DeskEvidence for provider display contract",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "Provider display limited to configured-status fields. No key display or provider calls.",
+      "blocker": "Provider display limited to configured-status fields. No key display or provider calls.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:30.072152+00:00"
+    },
+    {
+      "feature_id": "V07.02",
+      "name": "file counts",
+      "intended_purpose": "Inspect file counts in Knowledge graph.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#SystemPanels",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9"
+      },
+      "search_evidence": "Reviewed SystemPanels against ReferenceEvidence and local. Unique indexed ORB UI files only. The graph API exposes node and edge counts. Whole-repository file counts are outside the selected source index.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "source_index.relative_path"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for file counts",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "Unique indexed ORB UI files only. The graph API exposes node and edge counts. Whole-repository file counts are outside the selected source index.",
+      "blocker": "Unique indexed ORB UI files only. The graph API exposes node and edge counts. Whole-repository file counts are outside the selected source index.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.072186+00:00"
+    },
+    {
+      "feature_id": "V07.03",
+      "name": "offline graph",
+      "intended_purpose": "Inspect offline graph in Knowledge graph.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#SystemPanels",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/DeskEvidence.tsx#Evidence",
+        "apps/web/src/api/client.ts#graph",
+        "apps/api/app/main.py#get_knowledge_graph",
+        "apps/api/app/models.py",
+        "apps/api/app/main.py#get_knowledge_graph"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/DeskEvidence.tsx": "61a353cc8d7e3ba76e1c77e7270bd2e2b0554cb0cc4e44877c763515ef90e89d",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c"
+      },
+      "search_evidence": "Reviewed SystemPanels against DeskEvidence and graph. Backend loads KNOWLEDGE_GRAPH_PATH from disk. Browser still needs the local API. No standalone offline application was tested.",
+      "existing_backend_capability": "get_knowledge_graph",
+      "api_contract": {
+        "client": "graph",
+        "method": "GET",
+        "route": "/api/knowledge/graph",
+        "request": [],
+        "response": [
+          "summary",
+          "nodes",
+          "edges",
+          "generated_at"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused DeskEvidence for offline graph",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "Backend loads KNOWLEDGE_GRAPH_PATH from disk. Browser still needs the local API. No standalone offline application was tested.",
+      "blocker": "Backend loads KNOWLEDGE_GRAPH_PATH from disk. Browser still needs the local API. No standalone offline application was tested.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:30.072220+00:00"
+    },
+    {
+      "feature_id": "V07.04",
+      "name": "codebase-navigation caveat",
+      "intended_purpose": "Inspect codebase-navigation caveat in Knowledge graph.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#SystemPanels",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9"
+      },
+      "search_evidence": "Reviewed SystemPanels against ReferenceEvidence and local. Navigation graph coverage is explicitly separated from feature verification.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "navigation",
+          "caveat"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for codebase-navigation caveat",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "Navigation graph coverage is explicitly separated from feature verification.",
+      "blocker": "Navigation graph coverage is explicitly separated from feature verification.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.072244+00:00"
+    },
+    {
+      "feature_id": "V08.04",
+      "name": "manifest source",
+      "intended_purpose": "Inspect manifest source in Capability manifest.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#SystemPanels",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx#UnknownConnectionsB",
+        "apps/web/src/api/client.ts#orbCapabilityManifest",
+        "apps/api/app/main.py#behavior_capability_manifest",
+        "apps/api/app/models.py",
+        "apps/api/app/main.py#behavior_capability_manifest"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx": "708a2c5944114cad9981ac7f67d49dd759d53224ca387ea4bfdc4920587a4615",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c"
+      },
+      "search_evidence": "Reviewed SystemPanels against UnknownConnectionsB and orbCapabilityManifest. Behavior manifest returned 98 rows. Labels describe application capabilities and do not certify their implementations.",
+      "existing_backend_capability": "set, CapabilityManifest",
+      "api_contract": {
+        "client": "orbCapabilityManifest",
+        "method": "GET",
+        "route": "/api/v1/behavior/capability-manifest",
+        "request": [],
+        "response": [
+          "capabilities[].name",
+          "status",
+          "ui_module",
+          "backend_services",
+          "required_data_contracts",
+          "promotion_gates"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused UnknownConnectionsB for manifest source",
+      "tests_executed": "Source and schema comparison and followup-evidence.cjs",
+      "actual_observed_result": "Refresh connected evidence\n\nBehavior capability manifest · research evidence only\n\nCapability Count\n98\nCapabilities\nName\nBehavior Real OHLCV Import\nStatus\nmock\nUi Module\nBehavior\nBackend Services\nbehavior_data\nRequired Data Contracts\nBehaviorOhlcvImportResult\nCandleSeries\nBehaviorDataQualityResult\nP",
+      "blocker": "Behavior manifest returned 98 rows. Labels describe application capabilities and do not certify their implementations.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:30.072287+00:00"
+    },
+    {
+      "feature_id": "V09.01",
+      "name": "branch identity",
+      "intended_purpose": "Inspect branch identity in System verification & audit.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#AuditPanel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9"
+      },
+      "search_evidence": "Reviewed AuditPanel against ReferenceEvidence and local. Generated from local Git reference at verification time. A later checkout must regenerate the evidence.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "checkpoint.branch",
+          "checkpoint.revision"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for branch identity",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "Generated from local Git reference at verification time. A later checkout must regenerate the evidence.",
+      "blocker": "Generated from local Git reference at verification time. A later checkout must regenerate the evidence.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.072308+00:00"
+    }
+  ],
+  "completed_ids": [
+    "R06.01",
+    "R06.02",
+    "R06.05",
+    "R07.01",
+    "R07.04",
+    "R09.01",
+    "R09.02",
+    "R09.03",
+    "R09.04",
+    "R10.01",
+    "R10.02",
+    "R11.02",
+    "R11.03",
+    "R11.04",
+    "R12.03",
+    "V03.01",
+    "V03.04",
+    "V04.02",
+    "V04.03",
+    "V04.04",
+    "V05.01",
+    "V07.02",
+    "V07.03",
+    "V07.04",
+    "V08.04",
+    "V09.01"
+  ],
+  "remaining_ids": [
+    "V09.02",
+    "V09.03",
+    "V09.04",
+    "V09.05",
+    "V10.01",
+    "V10.02",
+    "V10.06",
+    "V11.03"
+  ],
+  "failed_or_blocked": [
+    "V04.03",
+    "V04.04",
+    "V05.01",
+    "V07.02",
+    "V07.03",
+    "V07.04",
+    "V08.04",
+    "V09.01"
+  ],
+  "next_action": "V09.02"
+}

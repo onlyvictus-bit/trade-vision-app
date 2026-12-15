@@ -235,6 +235,24 @@ export const api = {
             payload,
             envelope(z.object({}).passthrough()),
           ),
+          orbGap: (payload:unknown) => post("/api/v1/behavior/context/gap",payload,envelope(z.object({}).passthrough())),
+          orbKronos: (payload:unknown) => post("/api/v1/kronos/forecast",payload,envelope(KronosForecastSchema)),
+          orbTwin: (symbol:string) => get("/api/v1/twin/current?symbol="+encodeURIComponent(symbol),envelope(TwinEngineComparisonSchema)),
+          orbCapabilityManifest: () => get("/api/v1/behavior/capability-manifest",envelope(z.object({capabilities:z.array(z.object({}).passthrough())}))),
+          orbDiscover: (payload: unknown) => post(
+            "/api/v1/orb/discover",
+            payload,
+            envelope(z.object({}).passthrough()),
+          ),
+          orbDiscoveryJob: (jobId: string) => get(
+            `/api/v1/orb/discover/${encodeURIComponent(jobId)}`,
+            envelope(z.object({}).passthrough()),
+          ),
+          orbProve: (payload: unknown) => post(
+            "/api/v1/orb/prove",
+            payload,
+            envelope(z.object({}).passthrough()),
+          ),
           orbPlaybooks: (symbol?: string, timeframe?: string) => {
             const params = new URLSearchParams();
             if (symbol) params.set("symbol", symbol);
@@ -257,6 +275,10 @@ export const api = {
           orbTimingRuns: (limit = 10) => get(
             `/api/v1/orb/timing-research/runs?limit=${limit}`,
             envelope(z.array(z.object({}).passthrough())),
+          ),
+          orbTimingRun: (runId: string) => get(
+            `/api/v1/orb/timing-research/runs/${encodeURIComponent(runId)}`,
+            envelope(z.object({}).passthrough()),
           ),
           orbTimingExportUrl: (runId: string) =>
             `${API_BASE}/api/v1/orb/timing-research/runs/${encodeURIComponent(runId)}/export.csv`,

@@ -21,6 +21,7 @@ const SOURCE_ROOTS = [
 ];
 
 const PANEL_BY_FUNCTION = {
+  DiscoveryProofLab:["R06"], DiscoveryFacts:["R06"], SeededReplaySpeed:["V02"], UnknownConnectionsB:["C03","R07","R09","R10","R11","R12","V04","V08"], ReferenceEvidence:["C03","R03","V03","V04","V07","V09","V10","V11"],
   DeskChart:["D03"], Runs:["R04"], Reliability:["V01"], ReplayControls:["V02","V04"], Evidence:["D06","D07","C05","C06","R07","R09","R10","R11","R12","V02","V04","V05","V06","V07","V08","V09","V10"], SourceIndex:["V09"],
   DeskStrip: ["D01"], Shortlist: ["D02"], ChartPanel: ["D03"], PriceChart: ["D03"], LevelsTable: ["D03"],
   D6Card: ["D04"], TraderBrief: ["D05"], RiskGuardPanel: ["D06", "D07", "D08"],

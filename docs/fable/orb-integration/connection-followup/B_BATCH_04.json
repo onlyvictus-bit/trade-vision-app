@@ -1,0 +1,367 @@
+{
+  "rows": [
+    {
+      "feature_id": "V09.02",
+      "name": "manifest identity",
+      "intended_purpose": "Inspect manifest identity in System verification & audit.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#AuditPanel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9"
+      },
+      "search_evidence": "Reviewed AuditPanel against ReferenceEvidence and local. SHA-256 of the inspected dependency map. It covers the scoped workspace only.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "checkpoint.manifest"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for manifest identity",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "SHA-256 of the inspected dependency map. It covers the scoped workspace only.",
+      "blocker": "SHA-256 of the inspected dependency map. It covers the scoped workspace only.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.356547+00:00"
+    },
+    {
+      "feature_id": "V09.03",
+      "name": "test evidence",
+      "intended_purpose": "Inspect test evidence in System verification & audit.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#AuditPanel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9"
+      },
+      "search_evidence": "Reviewed AuditPanel against ReferenceEvidence and local. Current scoped test receipt is shown. This is not repository-wide CI.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "checkpoint.tests"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for test evidence",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "Current scoped test receipt is shown. This is not repository-wide CI.",
+      "blocker": "Current scoped test receipt is shown. This is not repository-wide CI.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.356580+00:00"
+    },
+    {
+      "feature_id": "V09.04",
+      "name": "blockers",
+      "intended_purpose": "Inspect blockers in System verification & audit.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#AuditPanel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9"
+      },
+      "search_evidence": "Reviewed AuditPanel against ReferenceEvidence and local. Outstanding red functions link to their detailed blocker. Amber limitations remain on individual records.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "features[].blocker"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for blockers",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "Outstanding red functions link to their detailed blocker. Amber limitations remain on individual records.",
+      "blocker": "Outstanding red functions link to their detailed blocker. Amber limitations remain on individual records.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.356595+00:00"
+    },
+    {
+      "feature_id": "V09.05",
+      "name": "audit chain caveat",
+      "intended_purpose": "Inspect audit chain caveat in System verification & audit.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#AuditPanel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9"
+      },
+      "search_evidence": "Reviewed AuditPanel against ReferenceEvidence and local. The integrity notice explains the limits of the audit chain. Individual decisions still require proof.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "audit",
+          "caveat"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for audit chain caveat",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "The integrity notice explains the limits of the audit chain. Individual decisions still require proof.",
+      "blocker": "The integrity notice explains the limits of the audit chain. Individual decisions still require proof.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.356610+00:00"
+    },
+    {
+      "feature_id": "V10.01",
+      "name": "BUILD-0..14 strip",
+      "intended_purpose": "Inspect BUILD-0..14 strip in 15-stage capability explorer.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#BuildExplorer",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard",
+        "apps/web/src/components/orb-design/lib/research.ts#STAGES"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9",
+        "apps/web/src/components/orb-design/lib/research.ts": "f07c4718e6c43d6a00d343d7485813fd73290a0ee67c0a4e51deb60f877ca202"
+      },
+      "search_evidence": "Reviewed BuildExplorer against ReferenceEvidence and local. The 15 existing design stages are selectable in the inspector. They carry no runtime completion claims.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "STAGES.id",
+          "title"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for BUILD-0..14 strip",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "The 15 existing design stages are selectable in the inspector. They carry no runtime completion claims.",
+      "blocker": "The 15 existing design stages are selectable in the inspector. They carry no runtime completion claims.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.357129+00:00"
+    },
+    {
+      "feature_id": "V10.02",
+      "name": "stage inspector",
+      "intended_purpose": "Inspect stage inspector in 15-stage capability explorer.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#BuildExplorer",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard",
+        "apps/web/src/components/orb-design/lib/research.ts#STAGES"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9",
+        "apps/web/src/components/orb-design/lib/research.ts": "f07c4718e6c43d6a00d343d7485813fd73290a0ee67c0a4e51deb60f877ca202"
+      },
+      "search_evidence": "Reviewed BuildExplorer against ReferenceEvidence and local. The selected stage shows its design purpose and dependencies. No synthetic verification state is displayed.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "STAGES.plain",
+          "owner",
+          "upstream",
+          "consumers"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for stage inspector",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "The selected stage shows its design purpose and dependencies. No synthetic verification state is displayed.",
+      "blocker": "The selected stage shows its design purpose and dependencies. No synthetic verification state is displayed.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.357160+00:00"
+    },
+    {
+      "feature_id": "V10.06",
+      "name": "source freshness",
+      "intended_purpose": "Inspect source freshness in 15-stage capability explorer.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#BuildExplorer",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard",
+        "apps/web/src/components/orb-design/lib/research.ts#STAGES"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9",
+        "apps/web/src/components/orb-design/lib/research.ts": "f07c4718e6c43d6a00d343d7485813fd73290a0ee67c0a4e51deb60f877ca202"
+      },
+      "search_evidence": "Reviewed BuildExplorer against ReferenceEvidence and local. The registry generation timestamp is displayed. No provider freshness SLA can be inferred.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "generated_at"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for source freshness",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "The registry generation timestamp is displayed. No provider freshness SLA can be inferred.",
+      "blocker": "The registry generation timestamp is displayed. No provider freshness SLA can be inferred.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.357177+00:00"
+    },
+    {
+      "feature_id": "V11.03",
+      "name": "reference revision",
+      "intended_purpose": "Inspect reference revision in Repo workspace parity map.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#ParityMap",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9"
+      },
+      "search_evidence": "Reviewed ParityMap against ReferenceEvidence and local. The inspected base revision is shown in technical mode. Workspace parity is not certified.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "checkpoint.revision"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for reference revision",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "The inspected base revision is shown in technical mode. Workspace parity is not certified.",
+      "blocker": "The inspected base revision is shown in technical mode. Workspace parity is not certified.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:30.357192+00:00"
+    }
+  ],
+  "completed_ids": [
+    "R06.01",
+    "R06.02",
+    "R06.05",
+    "R07.01",
+    "R07.04",
+    "R09.01",
+    "R09.02",
+    "R09.03",
+    "R09.04",
+    "R10.01",
+    "R10.02",
+    "R11.02",
+    "R11.03",
+    "R11.04",
+    "R12.03",
+    "V03.01",
+    "V03.04",
+    "V04.02",
+    "V04.03",
+    "V04.04",
+    "V05.01",
+    "V07.02",
+    "V07.03",
+    "V07.04",
+    "V08.04",
+    "V09.01",
+    "V09.02",
+    "V09.03",
+    "V09.04",
+    "V09.05",
+    "V10.01",
+    "V10.02",
+    "V10.06",
+    "V11.03"
+  ],
+  "remaining_ids": [],
+  "failed_or_blocked": [
+    "V09.02",
+    "V09.03",
+    "V09.04",
+    "V09.05",
+    "V10.01",
+    "V10.02",
+    "V10.06",
+    "V11.03"
+  ],
+  "next_action": "Registry reconciliation"
+}

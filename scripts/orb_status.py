@@ -283,6 +283,8 @@ def apply(rows,revision):
   stale=[x for x,h in row['dependency_hashes'].items() if frozen.get(x)!=h or h=='MISSING']
   if row['last_verified_at'] and (stale or result['revision']!=revision):
    row.update(verification_status='STALE',overall_status='AMBER',test_results='STALE',blocker='Revision or dependencies changed: '+', '.join(stale),status_reason='Re-run affected tests before relying on this evidence.',next_action='Repeat the affected checks.')
+ from orb_followup import apply_followup
+ apply_followup(rows,catalog,revision)
  for parent in [r for r in rows if not r['parent_id']]:
   kids=[r for r in rows if r['parent_id']==parent['feature_id']]
   counts=Counter(r['overall_status'] for r in kids)
@@ -297,7 +299,7 @@ def apply(rows,revision):
  save('ORB_DEPENDENCY_MAP.json',{'revision':revision,'features':{r['feature_id']:r['dependency_hashes'] for r in rows}})
  fields='feature_id feature_name frontend_path frontend_symbol api_client_function http_method api_route request_model request_fields response_model response_fields backend_path backend_symbol backend_service service_sources connection_status verification_status overall_status runtime_observation blocker next_action'
  table('ORB_FRONTEND_BACKEND_MAPPING.csv',rows,fields)
- table('ORB_BACKEND_COMPLETION.csv',catalog,'api_route http_method backend_path handler_line backend_symbol backend_service service_sources api_client_function request_model response_model scope evidence')
+ table('ORB_BACKEND_COMPLETION.csv',catalog,'connection_status api_route http_method backend_path handler_line backend_symbol backend_service service_sources api_client_function request_model response_model scope evidence')
  table('ORB_UNFINISHED_WORK.csv',[r for r in rows if r['parent_id'] and r['overall_status']!='GREEN'],'queue feature_id feature_name overall_status blocker next_action estimated_scope risk_level dependency_paths')
  print('Leaf states',Counter(r['overall_status'] for r in rows if r['parent_id']))
 

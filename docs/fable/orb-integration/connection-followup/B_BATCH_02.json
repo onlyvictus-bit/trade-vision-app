@@ -1,0 +1,491 @@
+{
+  "rows": [
+    {
+      "feature_id": "R10.01",
+      "name": "forecast prior",
+      "intended_purpose": "Inspect forecast prior in Kronos forecast engine.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/research-zone.tsx#KronosPanel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx#UnknownConnectionsB",
+        "apps/web/src/api/client.ts#orbKronos",
+        "apps/api/app/main.py#kronos_forecast",
+        "apps/api/app/models.py",
+        "apps/api/app/behavior/kronos_proxy.py#build_kronos_forecast_with_optional_service",
+        "apps/api/app/state.py#audit",
+        "apps/api/app/behavior/kronos_proxy.py#validate_kronos_input",
+        "apps/web/src/orbShared.ts#buildOrbGuidancePayload"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/research-zone.tsx": "6dacb54420b85fcc70cc86ee03e0a23932e88873f6a46388b80eefb34a5e6a51",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx": "708a2c5944114cad9981ac7f67d49dd759d53224ca387ea4bfdc4920587a4615",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c",
+        "apps/api/app/behavior/kronos_proxy.py": "7a1435fe84e18b07f471e0e9368e5968c1ef4b2ac91971819874ee2f90e6f116",
+        "apps/api/app/state.py": "99e38c616241e384e71bab724fda25c8dbf0008801e02fd4f0ca5057fee11207",
+        "apps/web/src/orbShared.ts": "ffa0418ab09475fbf0db1e422bcaa73145026b2fd5c7807ad3f3725848713246"
+      },
+      "search_evidence": "Reviewed KronosPanel against UnknownConnectionsB and orbKronos. Mock forecast prior is shown only when the input and sanity checks pass. Real model inference was not tested.",
+      "existing_backend_capability": "build_kronos_forecast_with_optional_service, audit",
+      "api_contract": {
+        "client": "orbKronos",
+        "method": "POST",
+        "route": "/api/v1/kronos/forecast",
+        "request": [
+          "symbol",
+          "timeframe",
+          "seed",
+          "lookback_candles",
+          "forecast_horizon_bars",
+          "decision_time_ns",
+          "series",
+          "replay_snapshot_id",
+          "model_name"
+        ],
+        "response": [
+          "forecast_path",
+          "uncertainty",
+          "source_mode",
+          "model_version"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused UnknownConnectionsB for forecast prior",
+      "tests_executed": "Source and schema comparison and followup-evidence.cjs",
+      "actual_observed_result": "Refresh connected evidence\n\nHistorical forecast · mock · research evidence only\n\nSymbol\nRELIANCE\nTimeframe\n5m\nInput Snapshot Id\nuser-csv-reliance-1m-0ab93f0305bdf444:5m:closed-decision-160\nModel Name\nKronos-mock\nModel Version\nkronos.mock.v0.45\nInput Validation\nValidation Version\nkronos-research-adap",
+      "blocker": "Mock forecast prior is shown only when the input and sanity checks pass. Real model inference was not tested.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:29.673323+00:00"
+    },
+    {
+      "feature_id": "R10.02",
+      "name": "point-in-time candles",
+      "intended_purpose": "Inspect point-in-time candles in Kronos forecast engine.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/research-zone.tsx#KronosPanel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx#UnknownConnectionsB",
+        "apps/web/src/api/client.ts#orbKronos",
+        "apps/api/app/main.py#kronos_forecast",
+        "apps/api/app/models.py",
+        "apps/api/app/behavior/kronos_proxy.py#build_kronos_forecast_with_optional_service",
+        "apps/api/app/state.py#audit",
+        "apps/api/app/behavior/kronos_proxy.py#validate_kronos_input",
+        "apps/web/src/orbShared.ts#buildOrbGuidancePayload"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/research-zone.tsx": "6dacb54420b85fcc70cc86ee03e0a23932e88873f6a46388b80eefb34a5e6a51",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx": "708a2c5944114cad9981ac7f67d49dd759d53224ca387ea4bfdc4920587a4615",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c",
+        "apps/api/app/behavior/kronos_proxy.py": "7a1435fe84e18b07f471e0e9368e5968c1ef4b2ac91971819874ee2f90e6f116",
+        "apps/api/app/state.py": "99e38c616241e384e71bab724fda25c8dbf0008801e02fd4f0ca5057fee11207",
+        "apps/web/src/orbShared.ts": "ffa0418ab09475fbf0db1e422bcaa73145026b2fd5c7807ad3f3725848713246"
+      },
+      "search_evidence": "Reviewed KronosPanel against UnknownConnectionsB and orbKronos. Use the decision prefix from buildOrbGuidancePayload, keep the last 64 closed bars and check the echoed replay ID. No independent model accuracy check.",
+      "existing_backend_capability": "build_kronos_forecast_with_optional_service, audit",
+      "api_contract": {
+        "client": "orbKronos",
+        "method": "POST",
+        "route": "/api/v1/kronos/forecast",
+        "request": [
+          "symbol",
+          "timeframe",
+          "seed",
+          "lookback_candles",
+          "forecast_horizon_bars",
+          "decision_time_ns",
+          "series",
+          "replay_snapshot_id",
+          "model_name"
+        ],
+        "response": [
+          "input_snapshot_id",
+          "input_validation",
+          "no_future_leakage"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused UnknownConnectionsB for point-in-time candles",
+      "tests_executed": "Source and schema comparison and followup-evidence.cjs",
+      "actual_observed_result": "Refresh connected evidence\n\nHistorical forecast · mock · research evidence only\n\nSymbol\nRELIANCE\nTimeframe\n5m\nInput Snapshot Id\nuser-csv-reliance-1m-0ab93f0305bdf444:5m:closed-decision-160\nModel Name\nKronos-mock\nModel Version\nkronos.mock.v0.45\nInput Validation\nValidation Version\nkronos-research-adap",
+      "blocker": "Use the decision prefix from buildOrbGuidancePayload, keep the last 64 closed bars and check the echoed replay ID. No independent model accuracy check.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:29.673392+00:00"
+    },
+    {
+      "feature_id": "R11.02",
+      "name": "inputs",
+      "intended_purpose": "Inspect inputs in Twin machine arbiter.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/research-zone.tsx#TwinPanel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx#UnknownConnectionsB",
+        "apps/web/src/api/client.ts#orbTwin",
+        "apps/api/app/main.py#twin_current",
+        "apps/api/app/models.py",
+        "apps/api/app/main.py#twin_current"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/research-zone.tsx": "6dacb54420b85fcc70cc86ee03e0a23932e88873f6a46388b80eefb34a5e6a51",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx": "708a2c5944114cad9981ac7f67d49dd759d53224ca387ea4bfdc4920587a4615",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c"
+      },
+      "search_evidence": "Reviewed TwinPanel against UnknownConnectionsB and orbTwin. _build_current_twin uses separate application data for a requested symbol. It has no selected ORB candle identity.",
+      "existing_backend_capability": "_build_current_twin",
+      "api_contract": {
+        "client": "orbTwin",
+        "method": "GET",
+        "route": "/api/v1/twin/current",
+        "request": [
+          "symbol"
+        ],
+        "response": [
+          "behavior_decision",
+          "behavior_risk_blocked",
+          "kronos_direction",
+          "agreement_score"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused UnknownConnectionsB for inputs",
+      "tests_executed": "Source and schema comparison and followup-evidence.cjs",
+      "actual_observed_result": "Refresh connected evidence\n\nApplication comparison · independent snapshot · research evidence only\n\nSymbol\nRELIANCE\nRun Id\nef41b9b4-3b97-55a2-9fb1-9b74ff11a434\nAgreement State\nNO_TRADE\nAgreement Score\n0\nArbiter Action\nNO_TRADE\nConflict Reasons\nBehavior engine is not permitting a trade-like candidate",
+      "blocker": "_build_current_twin uses separate application data for a requested symbol. It has no selected ORB candle identity.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:29.673420+00:00"
+    },
+    {
+      "feature_id": "R11.03",
+      "name": "no-trade protection",
+      "intended_purpose": "Inspect no-trade protection in Twin machine arbiter.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/research-zone.tsx#TwinPanel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx#UnknownConnectionsB",
+        "apps/web/src/api/client.ts#orbTwin",
+        "apps/api/app/main.py#twin_current",
+        "apps/api/app/models.py",
+        "apps/api/app/main.py#twin_current"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/research-zone.tsx": "6dacb54420b85fcc70cc86ee03e0a23932e88873f6a46388b80eefb34a5e6a51",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx": "708a2c5944114cad9981ac7f67d49dd759d53224ca387ea4bfdc4920587a4615",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c"
+      },
+      "search_evidence": "Reviewed TwinPanel against UnknownConnectionsB and orbTwin. NO_TRADE was observed. Testing each possible veto is outside the current observed sample.",
+      "existing_backend_capability": "_build_current_twin",
+      "api_contract": {
+        "client": "orbTwin",
+        "method": "GET",
+        "route": "/api/v1/twin/current",
+        "request": [
+          "symbol"
+        ],
+        "response": [
+          "kronos_cannot_override_no_trade",
+          "arbiter_action"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused UnknownConnectionsB for no-trade protection",
+      "tests_executed": "Source and schema comparison and followup-evidence.cjs",
+      "actual_observed_result": "Refresh connected evidence\n\nApplication comparison · independent snapshot · research evidence only\n\nSymbol\nRELIANCE\nRun Id\nef41b9b4-3b97-55a2-9fb1-9b74ff11a434\nAgreement State\nNO_TRADE\nAgreement Score\n0\nArbiter Action\nNO_TRADE\nConflict Reasons\nBehavior engine is not permitting a trade-like candidate",
+      "blocker": "NO_TRADE was observed. Testing each possible veto is outside the current observed sample.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:29.673442+00:00"
+    },
+    {
+      "feature_id": "R11.04",
+      "name": "risk-override prohibition",
+      "intended_purpose": "Inspect risk-override prohibition in Twin machine arbiter.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/research-zone.tsx#TwinPanel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx#UnknownConnectionsB",
+        "apps/web/src/api/client.ts#orbTwin",
+        "apps/api/app/main.py#twin_current",
+        "apps/api/app/models.py",
+        "apps/api/app/main.py#twin_current"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/research-zone.tsx": "6dacb54420b85fcc70cc86ee03e0a23932e88873f6a46388b80eefb34a5e6a51",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx": "708a2c5944114cad9981ac7f67d49dd759d53224ca387ea4bfdc4920587a4615",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c"
+      },
+      "search_evidence": "Reviewed TwinPanel against UnknownConnectionsB and orbTwin. The permission flag is displayed only. Runtime enforcement of every risk combination remains untested.",
+      "existing_backend_capability": "_build_current_twin",
+      "api_contract": {
+        "client": "orbTwin",
+        "method": "GET",
+        "route": "/api/v1/twin/current",
+        "request": [
+          "symbol"
+        ],
+        "response": [
+          "kronos_cannot_override_risk",
+          "behavior_risk_blocked"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused UnknownConnectionsB for risk-override prohibition",
+      "tests_executed": "Source and schema comparison and followup-evidence.cjs",
+      "actual_observed_result": "Refresh connected evidence\n\nApplication comparison · independent snapshot · research evidence only\n\nSymbol\nRELIANCE\nRun Id\nef41b9b4-3b97-55a2-9fb1-9b74ff11a434\nAgreement State\nNO_TRADE\nAgreement Score\n0\nArbiter Action\nNO_TRADE\nConflict Reasons\nBehavior engine is not permitting a trade-like candidate",
+      "blocker": "The permission flag is displayed only. Runtime enforcement of every risk combination remains untested.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:29.673460+00:00"
+    },
+    {
+      "feature_id": "R12.03",
+      "name": "freshness",
+      "intended_purpose": "Inspect freshness in Indicator reliability & cache.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/research-zone.tsx#IndicatorReliabilityPanel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/DeskEvidence.tsx#Evidence",
+        "apps/web/src/api/client.ts#indicatorCacheStatus",
+        "apps/api/app/main.py#behavior_indicator_cache_status",
+        "apps/api/app/models.py",
+        "apps/api/app/behavior/indicator_result_cache.py#indicator_cache_status"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/research-zone.tsx": "6dacb54420b85fcc70cc86ee03e0a23932e88873f6a46388b80eefb34a5e6a51",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/DeskEvidence.tsx": "61a353cc8d7e3ba76e1c77e7270bd2e2b0554cb0cc4e44877c763515ef90e89d",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c",
+        "apps/api/app/behavior/indicator_result_cache.py": "fbfb2a65cc358343be98b357b775783170923db462164857db7837a119424f1c"
+      },
+      "search_evidence": "Reviewed IndicatorReliabilityPanel against DeskEvidence and indicatorCacheStatus. Snapshot ID and closed-candle constraints are present. No field certifies live freshness or maximum age.",
+      "existing_backend_capability": "indicator_cache_status",
+      "api_contract": {
+        "client": "indicatorCacheStatus",
+        "method": "GET",
+        "route": "/api/v1/behavior/indicator-cache/status/{symbol}",
+        "request": [
+          "symbol",
+          "timeframe"
+        ],
+        "response": [
+          "source_snapshot_hash",
+          "source_snapshot_id",
+          "closed_candle_only",
+          "future_bar_blocked"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused DeskEvidence for freshness",
+      "tests_executed": "Source and schema comparison and followup-evidence.cjs",
+      "actual_observed_result": "Refresh connected evidence\n\nIndicator cache results · research evidence only\n\nSymbol\nRELIANCE\nTimeframe\n5m\nResult Count\n0\nFailed Count\n0\nCache Version\nindicator-result-cache.v1.64\nClosed Candle Only\nYes\nFuture Bar Blocked\nYes\nNo Future Leakage\nYes\nUsed For Probability\nNo\nLive Trading Blocked\nYes\nOrd",
+      "blocker": "Snapshot ID and closed-candle constraints are present. No field certifies live freshness or maximum age.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:29.696469+00:00"
+    },
+    {
+      "feature_id": "V03.01",
+      "name": "provider list",
+      "intended_purpose": "Inspect provider list in Source health & lineage.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#SourceHealth",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#OrbDesk",
+        "apps/web/src/api/client.ts#behaviorImportLocalReliancePreview",
+        "apps/api/app/main.py#behavior_local_reliance_1m_preview",
+        "apps/api/app/models.py",
+        "apps/api/app/behavior/data_adapter.py#import_ohlcv_csv",
+        "apps/api/app/state.py#audit",
+        "apps/api/app/storage.py#save_point_in_time_snapshot",
+        "apps/api/app/behavior/data_adapter.py#build_import_snapshot"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c",
+        "apps/api/app/behavior/data_adapter.py": "279e8f29b69e44e1ac0a7654ffa33546856686d5d57fe6d2b1e3cfa26ba80264",
+        "apps/api/app/state.py": "99e38c616241e384e71bab724fda25c8dbf0008801e02fd4f0ca5057fee11207",
+        "apps/api/app/storage.py": "374de3580979b870d5fe9fed0431086787619486cc9deb755b1c9bfbb38ff803"
+      },
+      "search_evidence": "Reviewed SourceHealth against OrbDesk and behaviorImportLocalReliancePreview. The selected archive or user CSV is identified. No full live provider list or provider-health contract in these import routes.",
+      "existing_backend_capability": "import_ohlcv_csv, audit, save_point_in_time_snapshot, build_import_snapshot",
+      "api_contract": {
+        "client": "behaviorImportLocalReliancePreview",
+        "method": "GET",
+        "route": "/api/v1/behavior/data/local/reliance-1m/preview",
+        "request": [
+          "rows",
+          "position",
+          "persist_snapshot"
+        ],
+        "response": [
+          "symbol",
+          "payload_hash",
+          "point_in_time",
+          "quality"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused OrbDesk for provider list",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "The selected archive or user CSV is identified. No full live provider list or provider-health contract in these import routes.",
+      "blocker": "The selected archive or user CSV is identified. No full live provider list or provider-health contract in these import routes.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:29.697857+00:00"
+    },
+    {
+      "feature_id": "V03.04",
+      "name": "downstream descendants",
+      "intended_purpose": "Inspect downstream descendants in Source health & lineage.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#SourceHealth",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx#ReferenceEvidence",
+        "scripts/orb_registry.py#main",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx#Dashboard"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/ReferenceEvidence.tsx": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07",
+        "scripts/orb_registry.py": "5a3d8eb5fae56ffbe55b0c934882ee9d066e40f53184a9717ca730b79facae41",
+        "apps/web/src/components/orb-integration/DevelopmentAudit.tsx": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9"
+      },
+      "search_evidence": "Reviewed SourceHealth against ReferenceEvidence and local. Source inspector uses exact indexed file dependencies. Downstream provider outage propagation is unverified.",
+      "existing_backend_capability": "Local UI and saved registry",
+      "api_contract": {
+        "client": "local",
+        "method": null,
+        "route": null,
+        "request": [],
+        "response": [
+          "dependency_paths"
+        ]
+      },
+      "current_connection_status": "LOCAL_UI",
+      "action_taken": "Reused ReferenceEvidence for downstream descendants",
+      "tests_executed": "Source and schema comparison",
+      "actual_observed_result": "Source inspector uses exact indexed file dependencies. Downstream provider outage propagation is unverified.",
+      "blocker": "Source inspector uses exact indexed file dependencies. Downstream provider outage propagation is unverified.",
+      "final_status": "LOCAL_UI",
+      "verification_timestamp": "2026-12-15T14:09:29.731691+00:00"
+    },
+    {
+      "feature_id": "V04.02",
+      "name": "scenario registry",
+      "intended_purpose": "Inspect scenario registry in Seeded replay evidence & registries.",
+      "original_status": "GREY",
+      "files_inspected": [
+        "apps/web/src/components/orb-design/review-zone.tsx#ReplayEvidence",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx#panel",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx#UnknownConnectionsB",
+        "apps/web/src/api/client.ts#behaviorGoldenFixtures",
+        "apps/api/app/main.py#behavior_golden_replay_fixtures",
+        "apps/api/app/models.py",
+        "apps/api/app/storage.py#list_golden_replay_fixtures"
+      ],
+      "source_hashes": {
+        "apps/web/src/components/orb-design/review-zone.tsx": "ef5e390b8d6b4e142c5dd41546674822ee236d07fbdf10645b725c4dddea3ffd",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx": "b3833df17b9a002765cfe9917ce0f5f197fe3ab2c657cccba3a3e8ff19435cff",
+        "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx": "708a2c5944114cad9981ac7f67d49dd759d53224ca387ea4bfdc4920587a4615",
+        "apps/web/src/api/client.ts": "db76996ab8df41e9bb27dea28c912acd8c57cd0300fcf2f1624bff5d6be99d6d",
+        "apps/api/app/main.py": "6c2d80c8393cb16b40ac6881aef81b47c34bcce4af80e170aa39fde7d2349ec6",
+        "apps/api/app/models.py": "be4c0e959c79160ed46f9410e13fe78dd4312253bb9ec30e0969d245ccc91c3c",
+        "apps/api/app/storage.py": "374de3580979b870d5fe9fed0431086787619486cc9deb755b1c9bfbb38ff803"
+      },
+      "search_evidence": "Reviewed ReplayEvidence against UnknownConnectionsB and behaviorGoldenFixtures. All returned scenario identifiers are listed. The golden fixtures are separate from the active chart.",
+      "existing_backend_capability": "list_golden_replay_fixtures",
+      "api_contract": {
+        "client": "behaviorGoldenFixtures",
+        "method": "GET",
+        "route": "/api/v1/behavior/replay/golden-fixtures",
+        "request": [],
+        "response": [
+          "[].fixture_id",
+          "scenario_id",
+          "seed",
+          "expected_event_count"
+        ]
+      },
+      "current_connection_status": "CONNECTED",
+      "action_taken": "Reused UnknownConnectionsB for scenario registry",
+      "tests_executed": "Source and schema comparison and followup-evidence.cjs",
+      "actual_observed_result": "Refresh connected evidence\n\nGolden scenarios · first fixture checked · research evidence only\n\nFixtures\nFixture Id\ngolden-nifty-mock-golden-9c-choppy-204\nSymbol\nNIFTY-MOCK\nScenario Id\ngolden_9c_choppy\nSeed\n204\nExpected Event Count\n12\nFixture Id\ngolden-nifty-mock-golden-9c-clean-breakout-201\nSymbol\nN",
+      "blocker": "All returned scenario identifiers are listed. The golden fixtures are separate from the active chart.",
+      "final_status": "PARTIAL",
+      "verification_timestamp": "2026-12-15T14:09:29.731740+00:00"
+    }
+  ],
+  "completed_ids": [
+    "R06.01",
+    "R06.02",
+    "R06.05",
+    "R07.01",
+    "R07.04",
+    "R09.01",
+    "R09.02",
+    "R09.03",
+    "R09.04",
+    "R10.01",
+    "R10.02",
+    "R11.02",
+    "R11.03",
+    "R11.04",
+    "R12.03",
+    "V03.01",
+    "V03.04",
+    "V04.02"
+  ],
+  "remaining_ids": [
+    "V04.03",
+    "V04.04",
+    "V05.01",
+    "V07.02",
+    "V07.03",
+    "V07.04",
+    "V08.04",
+    "V09.01",
+    "V09.02",
+    "V09.03",
+    "V09.04",
+    "V09.05",
+    "V10.01",
+    "V10.02",
+    "V10.06",
+    "V11.03"
+  ],
+  "failed_or_blocked": [
+    "R10.01",
+    "R10.02",
+    "R11.02",
+    "R11.03",
+    "R11.04",
+    "R12.03",
+    "V03.01",
+    "V03.04",
+    "V04.02"
+  ],
+  "next_action": "V04.03"
+}

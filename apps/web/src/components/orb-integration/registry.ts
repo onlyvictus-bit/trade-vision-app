@@ -41,6 +41,7 @@ export interface RegistryFeature {
 }
 
 export interface RegistryDocument {
+  checkpoint?: Record<string,unknown>;
   schema_version: string;
   generated_at: string;
   scope: string;

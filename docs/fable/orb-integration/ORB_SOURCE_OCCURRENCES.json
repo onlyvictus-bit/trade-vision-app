@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "generated_by": "scripts/orb_occurrences.cjs",
-  "generated_at": "2026-12-14T18:28:27.417Z",
+  "generated_at": "2026-12-15T14:17:01.215Z",
   "source_roots": [
     "apps/web/src/components/orb-design",
     "apps/web/src/components/orb-integration"
@@ -91,19 +91,31 @@
     },
     {
       "relative_path": "apps/web/src/components/orb-integration/DeskEvidence.tsx",
-      "sha256": "44eba139ba7686e89c83784254e7925515a3a11af0bb70cc2351058b8e818184"
+      "sha256": "61a353cc8d7e3ba76e1c77e7270bd2e2b0554cb0cc4e44877c763515ef90e89d"
     },
     {
       "relative_path": "apps/web/src/components/orb-integration/DevelopmentAudit.tsx",
-      "sha256": "583e95e527c9cbd646863294a408063870ce045e7311d08b6a14f4e746c6040b"
+      "sha256": "fe46c6f4dbf7061b44ba2e067a586623ecb74eb37ce97a6cfcd14bd1d7b4e4f9"
     },
     {
       "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
-      "sha256": "cc9438ee249a3a43c10806c1ccac385a7042e8521e7b764ead30f08bf684ea9f"
+      "sha256": "0b01f9dbfd1c3e1e1d1d39960125f40c87507953a3d4ec05c756a311e704a802"
+    },
+    {
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "sha256": "5fde7277ce894d014a59afa68d6dbd9a8eb80ff1883d638dd55f983c6c253a07"
+    },
+    {
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "sha256": "cd10422d8b5b3b63cca07db715752279abcd7b2d2a4715ab4edb2258a353ecd7"
     },
     {
       "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
-      "sha256": "9e6a6b0a239b814dc9366c2f6c57cd77d053c87bae5998a1d09b10d3b1911e4c"
+      "sha256": "8bbac43fdf2fb8151858dcd91f3021a3486a517f183182fe6bec314d2d1eb2f0"
+    },
+    {
+      "relative_path": "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx",
+      "sha256": "708a2c5944114cad9981ac7f67d49dd759d53224ca387ea4bfdc4920587a4615"
     },
     {
       "relative_path": "apps/web/src/components/orb-integration/contracts.ts",
@@ -111,7 +123,7 @@
     },
     {
       "relative_path": "apps/web/src/components/orb-integration/registry.ts",
-      "sha256": "e9250d22aa4cea6ac700c40c7416d7de109b16e604b6f8ed196398b407dac0ed"
+      "sha256": "9498e8a3eed9065c3bc666e8b039dfcf7c575bfad603a85da7b51eea7a0a3c22"
     },
     {
       "relative_path": "apps/web/src/components/orb-integration/topics.ts",
@@ -123,11 +135,11 @@
     }
   ],
   "counts": {
-    "source_files": 27,
-    "occurrences": 2325,
-    "interactive_controls": 192,
-    "bound_attributes": 1487,
-    "rendered_outputs": 646
+    "source_files": 30,
+    "occurrences": 2426,
+    "interactive_controls": 219,
+    "bound_attributes": 1524,
+    "rendered_outputs": 683
   },
   "occurrences": [
     {
@@ -35291,7 +35303,7 @@
         "V10"
       ],
       "panel_mapping": "known_function",
-      "line": 58,
+      "line": 63,
       "element": "p",
       "field_or_event": "children",
       "expression": "label",
@@ -35324,7 +35336,7 @@
         "V10"
       ],
       "panel_mapping": "known_function",
-      "line": 58,
+      "line": 63,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -35365,7 +35377,7 @@
         "V10"
       ],
       "panel_mapping": "known_function",
-      "line": 58,
+      "line": 63,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "state===\"loading\"",
@@ -35398,7 +35410,7 @@
         "V10"
       ],
       "panel_mapping": "known_function",
-      "line": 59,
+      "line": 64,
       "element": "p",
       "field_or_event": "role",
       "expression": "alert",
@@ -35431,7 +35443,7 @@
         "V10"
       ],
       "panel_mapping": "known_function",
-      "line": 59,
+      "line": 64,
       "element": "p",
       "field_or_event": "children",
       "expression": "state",
@@ -35448,7 +35460,7 @@
         "V01"
       ],
       "panel_mapping": "known_function",
-      "line": 64,
+      "line": 69,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -35473,7 +35485,7 @@
         "V01"
       ],
       "panel_mapping": "known_function",
-      "line": 64,
+      "line": 69,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "loading===\"Loading…\"",
@@ -35490,7 +35502,7 @@
         "R04"
       ],
       "panel_mapping": "known_function",
-      "line": 77,
+      "line": 82,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -35510,7 +35522,7 @@
         "R04"
       ],
       "panel_mapping": "known_function",
-      "line": 78,
+      "line": 83,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -35528,7 +35540,7 @@
         "R04"
       ],
       "panel_mapping": "known_function",
-      "line": 80,
+      "line": 85,
       "element": "a",
       "field_or_event": "href",
       "expression": "api.orbTimingExportUrl(row.run_id)",
@@ -35545,7 +35557,7 @@
         "V10"
       ],
       "panel_mapping": "known_function",
-      "line": 90,
+      "line": 95,
       "element": "section",
       "field_or_event": "aria-label",
       "expression": "System dependency graph",
@@ -35562,7 +35574,7 @@
         "V10"
       ],
       "panel_mapping": "known_function",
-      "line": 92,
+      "line": 97,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-graph",
@@ -35579,7 +35591,7 @@
         "V10"
       ],
       "panel_mapping": "known_function",
-      "line": 92,
+      "line": 97,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -35604,7 +35616,7 @@
         "V10"
       ],
       "panel_mapping": "known_function",
-      "line": 92,
+      "line": 97,
       "element": "button",
       "field_or_event": "aria-pressed",
       "expression": "active===n",
@@ -35621,7 +35633,7 @@
         "V10"
       ],
       "panel_mapping": "known_function",
-      "line": 93,
+      "line": 98,
       "element": "p",
       "field_or_event": "children",
       "expression": "nodes[active][2]",
@@ -35638,7 +35650,7 @@
         "V10"
       ],
       "panel_mapping": "known_function",
-      "line": 93,
+      "line": 98,
       "element": "a",
       "field_or_event": "href",
       "expression": "\"#orb/\"+nodes[active][1]",
@@ -36045,7 +36057,7 @@
       "occurrence_ordinal": 1
     },
     {
-      "kind": "rendered_output",
+      "kind": "interactive_control",
       "relative_path": "apps/web/src/components/orb-integration/DevelopmentAudit.tsx",
       "function_name": "Dashboard",
       "panel_ids": [
@@ -36053,10 +36065,28 @@
       ],
       "panel_mapping": "known_function",
       "line": 97,
+      "element": "summary",
+      "field_or_event": "summary",
+      "events": [],
+      "bound_attributes": [],
+      "purpose": "Connection review · original unknowns investigated",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-5A51572D9CDA",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/DevelopmentAudit.tsx",
+      "function_name": "Dashboard",
+      "panel_ids": [
+        "V09"
+      ],
+      "panel_mapping": "known_function",
+      "line": 98,
       "element": "p",
       "field_or_event": "children",
-      "expression": "required",
-      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "expression": "String(registry.checkpoint.routes)",
+      "purpose": "·",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-7F3BD95862B1",
       "occurrence_ordinal": 1
@@ -36069,11 +36099,11 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 97,
+      "line": 98,
       "element": "p",
       "field_or_event": "children",
-      "expression": "leafCounts.green",
-      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "expression": "String(registry.checkpoint.tests)",
+      "purpose": "·",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-70D9899D1D1F",
       "occurrence_ordinal": 2
@@ -36086,11 +36116,11 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 97,
+      "line": 99,
       "element": "p",
       "field_or_event": "children",
-      "expression": "leafCounts.amber",
-      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "expression": "String(registry.checkpoint.branch)",
+      "purpose": "Recorded on · . Counts cover this ORB inventory.",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-2791D815D7DD",
       "occurrence_ordinal": 3
@@ -36103,11 +36133,11 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 97,
+      "line": 99,
       "element": "p",
       "field_or_event": "children",
-      "expression": "leafCounts.red",
-      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "expression": "String(registry.checkpoint.revision)",
+      "purpose": "Recorded on · . Counts cover this ORB inventory.",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-2759F272013E",
       "occurrence_ordinal": 4
@@ -36120,11 +36150,11 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 97,
+      "line": 100,
       "element": "p",
       "field_or_event": "children",
-      "expression": "leafCounts.grey",
-      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "expression": "leavesOnly.filter(x=>x.connection_status===\"LOCAL_UI\").length",
+      "purpose": "local interface functions · missing backend capabilities",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-C17BC1F30B60",
       "occurrence_ordinal": 5
@@ -36137,11 +36167,11 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 97,
+      "line": 100,
       "element": "p",
       "field_or_event": "children",
-      "expression": "leafCounts.blue",
-      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "expression": "leavesOnly.filter(x=>x.backend_status===\"MISSING\").length",
+      "purpose": "local interface functions · missing backend capabilities",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-498E8F0EED62",
       "occurrence_ordinal": 6
@@ -36154,14 +36184,116 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 97,
+      "line": 102,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "required",
+      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-3C4B8B9F2547",
+      "occurrence_ordinal": 7
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/DevelopmentAudit.tsx",
+      "function_name": "Dashboard",
+      "panel_ids": [
+        "V09"
+      ],
+      "panel_mapping": "known_function",
+      "line": 102,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "leafCounts.green",
+      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-CB0A18111586",
+      "occurrence_ordinal": 8
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/DevelopmentAudit.tsx",
+      "function_name": "Dashboard",
+      "panel_ids": [
+        "V09"
+      ],
+      "panel_mapping": "known_function",
+      "line": 102,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "leafCounts.amber",
+      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-41D72FB5F102",
+      "occurrence_ordinal": 9
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/DevelopmentAudit.tsx",
+      "function_name": "Dashboard",
+      "panel_ids": [
+        "V09"
+      ],
+      "panel_mapping": "known_function",
+      "line": 102,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "leafCounts.red",
+      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-8C4837EC3AE2",
+      "occurrence_ordinal": 10
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/DevelopmentAudit.tsx",
+      "function_name": "Dashboard",
+      "panel_ids": [
+        "V09"
+      ],
+      "panel_mapping": "known_function",
+      "line": 102,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "leafCounts.grey",
+      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-FBAB0DDD44FB",
+      "occurrence_ordinal": 11
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/DevelopmentAudit.tsx",
+      "function_name": "Dashboard",
+      "panel_ids": [
+        "V09"
+      ],
+      "panel_mapping": "known_function",
+      "line": 102,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "leafCounts.blue",
+      "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-EE27DC4E7F6C",
+      "occurrence_ordinal": 12
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/DevelopmentAudit.tsx",
+      "function_name": "Dashboard",
+      "panel_ids": [
+        "V09"
+      ],
+      "panel_mapping": "known_function",
+      "line": 102,
       "element": "p",
       "field_or_event": "children",
       "expression": "leavesOnly.filter(r=>r.last_verified_at).length",
       "purpose": "in-scope functions · verified · partial · disconnected or failed · unknown · restricted separately. functions have retained observations. Panel counts below are separate.",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-3C4B8B9F2547",
-      "occurrence_ordinal": 7
+      "occurrence_id": "OCC-B3ED3B440163",
+      "occurrence_ordinal": 13
     },
     {
       "kind": "interactive_control",
@@ -36171,7 +36303,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 98,
+      "line": 103,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -36191,7 +36323,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 98,
+      "line": 103,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -36211,7 +36343,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 98,
+      "line": 103,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -36231,7 +36363,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 98,
+      "line": 103,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -36251,7 +36383,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 98,
+      "line": 103,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -36271,7 +36403,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 100,
+      "line": 105,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-tool",
@@ -36288,7 +36420,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 100,
+      "line": 105,
       "element": "select",
       "field_or_event": "Filter dimension",
       "events": [
@@ -36317,7 +36449,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 100,
+      "line": 105,
       "element": "select",
       "field_or_event": "aria-label",
       "expression": "Filter dimension",
@@ -36334,7 +36466,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 100,
+      "line": 105,
       "element": "select",
       "field_or_event": "value",
       "expression": "dimension",
@@ -36351,7 +36483,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 101,
+      "line": 106,
       "element": "option",
       "field_or_event": "value",
       "expression": "d",
@@ -36368,7 +36500,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 102,
+      "line": 107,
       "element": "select",
       "field_or_event": "Filter value",
       "events": [
@@ -36397,7 +36529,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 102,
+      "line": 107,
       "element": "select",
       "field_or_event": "aria-label",
       "expression": "Filter value",
@@ -36414,7 +36546,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 102,
+      "line": 107,
       "element": "select",
       "field_or_event": "value",
       "expression": "criterion",
@@ -36431,7 +36563,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 103,
+      "line": 108,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -36451,7 +36583,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 105,
+      "line": 110,
       "element": "input",
       "field_or_event": "Search ORB audit",
       "events": [
@@ -36480,7 +36612,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 105,
+      "line": 110,
       "element": "input",
       "field_or_event": "aria-label",
       "expression": "Search ORB audit",
@@ -36497,7 +36629,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 105,
+      "line": 110,
       "element": "input",
       "field_or_event": "value",
       "expression": "query",
@@ -36514,14 +36646,14 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 106,
+      "line": 111,
       "element": "b",
       "field_or_event": "children",
       "expression": "row.feature_id",
       "purpose": "·",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-CB0A18111586",
-      "occurrence_ordinal": 8
+      "occurrence_id": "OCC-9EBEB305F861",
+      "occurrence_ordinal": 14
     },
     {
       "kind": "rendered_output",
@@ -36531,14 +36663,14 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 106,
+      "line": 111,
       "element": "b",
       "field_or_event": "children",
       "expression": "row.feature_name",
       "purpose": "·",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-41D72FB5F102",
-      "occurrence_ordinal": 9
+      "occurrence_id": "OCC-0F7156EDDE1E",
+      "occurrence_ordinal": 15
     },
     {
       "kind": "interactive_control",
@@ -36548,7 +36680,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 106,
+      "line": 111,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -36568,14 +36700,14 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 106,
+      "line": 111,
       "element": "p",
       "field_or_event": "children",
       "expression": "row.purpose",
       "purpose": "Source-rendered JSX expression",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-8C4837EC3AE2",
-      "occurrence_ordinal": 10
+      "occurrence_id": "OCC-F9996EE08CF7",
+      "occurrence_ordinal": 16
     },
     {
       "kind": "rendered_output",
@@ -36585,14 +36717,14 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 106,
+      "line": 111,
       "element": "small",
       "field_or_event": "children",
       "expression": "String(row.completed_work)",
       "purpose": "Source-rendered JSX expression",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-FBAB0DDD44FB",
-      "occurrence_ordinal": 11
+      "occurrence_id": "OCC-22178DBEE0DF",
+      "occurrence_ordinal": 17
     },
     {
       "kind": "rendered_output",
@@ -36602,14 +36734,14 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 106,
+      "line": 111,
       "element": "small",
       "field_or_event": "children",
       "expression": "row.connection_status",
       "purpose": "Source-rendered JSX expression",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-EE27DC4E7F6C",
-      "occurrence_ordinal": 12
+      "occurrence_id": "OCC-FD3EA079B4A4",
+      "occurrence_ordinal": 18
     },
     {
       "kind": "rendered_output",
@@ -36619,14 +36751,14 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 106,
+      "line": 111,
       "element": "small",
       "field_or_event": "children",
       "expression": "row.blocker",
       "purpose": "Source-rendered JSX expression",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-B3ED3B440163",
-      "occurrence_ordinal": 13
+      "occurrence_id": "OCC-5D5D7B0319A4",
+      "occurrence_ordinal": 19
     },
     {
       "kind": "interactive_control",
@@ -36636,15 +36768,15 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 106,
+      "line": 111,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
       "bound_attributes": [],
       "purpose": "Nested controls ( ) ·",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-5A51572D9CDA",
-      "occurrence_ordinal": 1
+      "occurrence_id": "OCC-CA463AE3D508",
+      "occurrence_ordinal": 2
     },
     {
       "kind": "rendered_output",
@@ -36654,14 +36786,14 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 106,
+      "line": 111,
       "element": "li",
       "field_or_event": "children",
       "expression": "leaf.feature_name",
       "purpose": "Source-rendered JSX expression",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-9EBEB305F861",
-      "occurrence_ordinal": 14
+      "occurrence_id": "OCC-1BE0A33A91F7",
+      "occurrence_ordinal": 20
     },
     {
       "kind": "interactive_control",
@@ -36671,7 +36803,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 106,
+      "line": 111,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -36691,7 +36823,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 117,
+      "line": 122,
       "element": "p",
       "field_or_event": "children",
       "expression": "panelId ?? \"No panel ID\"",
@@ -36708,7 +36840,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 117,
+      "line": 122,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -36728,7 +36860,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 131,
+      "line": 136,
       "element": "section",
       "field_or_event": "aria-label",
       "expression": "`${root.feature_id} feature audit`",
@@ -36745,7 +36877,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 132,
+      "line": 137,
       "element": "b",
       "field_or_event": "children",
       "expression": "feature.feature_id",
@@ -36762,7 +36894,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 132,
+      "line": 137,
       "element": "b",
       "field_or_event": "children",
       "expression": "feature.feature_name",
@@ -36779,7 +36911,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 132,
+      "line": 137,
       "element": "p",
       "field_or_event": "children",
       "expression": "feature.purpose",
@@ -36796,7 +36928,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 132,
+      "line": 137,
       "element": "small",
       "field_or_event": "children",
       "expression": "root.feature_id",
@@ -36813,7 +36945,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 132,
+      "line": 137,
       "element": "small",
       "field_or_event": "children",
       "expression": "root.feature_name",
@@ -36830,7 +36962,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 132,
+      "line": 137,
       "element": "p",
       "field_or_event": "children",
       "expression": "selectedStatus.reason",
@@ -36847,7 +36979,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 132,
+      "line": 137,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -36867,7 +36999,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 132,
+      "line": 137,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -36887,7 +37019,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 133,
+      "line": 138,
       "element": "textarea",
       "field_or_event": "Copy manually",
       "events": [
@@ -36916,7 +37048,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 133,
+      "line": 138,
       "element": "textarea",
       "field_or_event": "aria-label",
       "expression": "Copy manually",
@@ -36933,7 +37065,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 133,
+      "line": 138,
       "element": "textarea",
       "field_or_event": "value",
       "expression": "manual",
@@ -36950,7 +37082,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 134,
+      "line": 139,
       "element": "p",
       "field_or_event": "children",
       "expression": "value || \"Unknown\"",
@@ -36967,7 +37099,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 134,
+      "line": 139,
       "element": "small",
       "field_or_event": "children",
       "expression": "name",
@@ -36984,7 +37116,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 134,
+      "line": 139,
       "element": "p",
       "field_or_event": "children",
       "expression": "feature.test_results",
@@ -37001,7 +37133,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 135,
+      "line": 140,
       "element": "b",
       "field_or_event": "children",
       "expression": "leaves.length",
@@ -37018,7 +37150,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 135,
+      "line": 140,
       "element": "li",
       "field_or_event": "children",
       "expression": "leaf.feature_name",
@@ -37035,7 +37167,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 135,
+      "line": 140,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -37055,7 +37187,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 135,
+      "line": 140,
       "element": "small",
       "field_or_event": "children",
       "expression": "leaf.inventory_kind ?? \"unknown\"",
@@ -37072,7 +37204,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 136,
+      "line": 141,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -37092,7 +37224,7 @@
         "V09"
       ],
       "panel_mapping": "known_function",
-      "line": 136,
+      "line": 141,
       "element": "pre",
       "field_or_event": "children",
       "expression": "JSON.stringify(feature, null, 2)",
@@ -37107,7 +37239,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 151,
+      "line": 169,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-tool",
@@ -37122,7 +37254,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 152,
+      "line": 170,
       "element": "select",
       "field_or_event": "Instrument",
       "events": [
@@ -37153,7 +37285,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 152,
+      "line": 170,
       "element": "select",
       "field_or_event": "aria-label",
       "expression": "Instrument",
@@ -37168,7 +37300,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 152,
+      "line": 170,
       "element": "select",
       "field_or_event": "disabled",
       "expression": "busy",
@@ -37183,7 +37315,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 152,
+      "line": 170,
       "element": "select",
       "field_or_event": "value",
       "expression": "symbol",
@@ -37198,7 +37330,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 153,
+      "line": 171,
       "element": "select",
       "field_or_event": "Timeframe",
       "events": [
@@ -37229,7 +37361,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 153,
+      "line": 171,
       "element": "select",
       "field_or_event": "aria-label",
       "expression": "Timeframe",
@@ -37244,7 +37376,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 153,
+      "line": 171,
       "element": "select",
       "field_or_event": "disabled",
       "expression": "c.phase===\"recording\"||c.phase===\"observing\"",
@@ -37259,7 +37391,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 153,
+      "line": 171,
       "element": "select",
       "field_or_event": "value",
       "expression": "tf",
@@ -37274,7 +37406,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 154,
+      "line": 172,
       "element": "select",
       "field_or_event": "Direction",
       "events": [
@@ -37305,7 +37437,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 154,
+      "line": 172,
       "element": "select",
       "field_or_event": "aria-label",
       "expression": "Direction",
@@ -37320,7 +37452,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 154,
+      "line": 172,
       "element": "select",
       "field_or_event": "disabled",
       "expression": "c.phase===\"recording\"||c.phase===\"observing\"",
@@ -37335,7 +37467,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 154,
+      "line": 172,
       "element": "select",
       "field_or_event": "value",
       "expression": "direction",
@@ -37350,7 +37482,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 154,
+      "line": 172,
       "element": "option",
       "field_or_event": "value",
       "expression": "long",
@@ -37365,7 +37497,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 154,
+      "line": 172,
       "element": "option",
       "field_or_event": "value",
       "expression": "short",
@@ -37380,7 +37512,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 155,
+      "line": 173,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -37407,7 +37539,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 155,
+      "line": 173,
       "element": "button",
       "field_or_event": "className",
       "expression": "od-go",
@@ -37422,7 +37554,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 155,
+      "line": 173,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy||!!replay?.playing||replayBars<0",
@@ -37437,7 +37569,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 158,
+      "line": 176,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-line",
@@ -37452,7 +37584,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 158,
+      "line": 176,
       "element": "strong",
       "field_or_event": "children",
       "expression": "symbol",
@@ -37467,7 +37599,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 158,
+      "line": 176,
       "element": "strong",
       "field_or_event": "children",
       "expression": "tf",
@@ -37482,7 +37614,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 158,
+      "line": 176,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -37505,7 +37637,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 158,
+      "line": 176,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy",
@@ -37520,7 +37652,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 161,
+      "line": 179,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -37543,7 +37675,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 161,
+      "line": 179,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "!canRecord",
@@ -37558,7 +37690,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 162,
+      "line": 180,
       "element": "p",
       "field_or_event": "children",
       "expression": "recorded?\"This proposal is already saved.\":primary",
@@ -37573,7 +37705,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 163,
+      "line": 181,
       "element": "p",
       "field_or_event": "role",
       "expression": "status",
@@ -37588,7 +37720,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 163,
+      "line": 181,
       "element": "p",
       "field_or_event": "children",
       "expression": "value(c.recordRecovery.message)",
@@ -37603,7 +37735,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 164,
+      "line": 182,
       "element": "dialog",
       "field_or_event": "aria-label",
       "expression": "Confirm simulated paper record",
@@ -37618,7 +37750,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 167,
+      "line": 185,
       "element": "form",
       "field_or_event": "form",
       "events": [
@@ -37636,7 +37768,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 169,
+      "line": 187,
       "element": "input",
       "field_or_event": "number",
       "events": [
@@ -37659,7 +37791,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 169,
+      "line": 187,
       "element": "input",
       "field_or_event": "value",
       "expression": "qty",
@@ -37674,7 +37806,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 170,
+      "line": 188,
       "element": "input",
       "field_or_event": "input",
       "events": [
@@ -37697,7 +37829,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 170,
+      "line": 188,
       "element": "input",
       "field_or_event": "value",
       "expression": "operator",
@@ -37712,7 +37844,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 171,
+      "line": 189,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -37730,7 +37862,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 172,
+      "line": 190,
       "element": "button",
       "field_or_event": "button",
       "events": [],
@@ -37751,7 +37883,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 172,
+      "line": 190,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "!canRecord||!operator.trim()||review!==ticket?.guidance_id",
@@ -37766,7 +37898,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 175,
+      "line": 193,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -37782,7 +37914,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 175,
+      "line": 193,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -37798,7 +37930,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 177,
+      "line": 195,
       "element": "select",
       "field_or_event": "Record side",
       "events": [
@@ -37825,7 +37957,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 177,
+      "line": 195,
       "element": "select",
       "field_or_event": "aria-label",
       "expression": "Record side",
@@ -37840,7 +37972,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 177,
+      "line": 195,
       "element": "select",
       "field_or_event": "value",
       "expression": "ledgerSide",
@@ -37855,7 +37987,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 177,
+      "line": 195,
       "element": "option",
       "field_or_event": "value",
       "expression": "ALL",
@@ -37870,7 +38002,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 177,
+      "line": 195,
       "element": "option",
       "field_or_event": "value",
       "expression": "LONG",
@@ -37885,7 +38017,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 177,
+      "line": 195,
       "element": "option",
       "field_or_event": "value",
       "expression": "SHORT",
@@ -37900,7 +38032,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 178,
+      "line": 196,
       "element": "p",
       "field_or_event": "role",
       "expression": "alert",
@@ -37915,7 +38047,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 178,
+      "line": 196,
       "element": "p",
       "field_or_event": "children",
       "expression": "busy?\"Checking records…\":\"No records returned for this selection.\"",
@@ -37930,7 +38062,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 181,
+      "line": 199,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -37946,7 +38078,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 185,
+      "line": 203,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -37969,7 +38101,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 185,
+      "line": 203,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy||!safe||!source||!match||!guidance||guidance.snapshot_hash!==r.source_snapshot_hash||ticket?.decision_time_ns!==match.decision_time_ns||c.monitor?.integrity_passed!==true||!!c.errors.outcomes||outcomes.some(o=>o.completed)||Number(source?.bars.at(-1)?.tim",
@@ -37984,7 +38116,83 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 193,
+      "line": 211,
+      "element": "select",
+      "field_or_event": "Loaded session date",
+      "events": [
+        "onChange"
+      ],
+      "bound_attributes": [
+        {
+          "name": "aria-label",
+          "expression": "Loaded session date"
+        },
+        {
+          "name": "value",
+          "expression": "dates.find(x=>x.later===reserve)?.date??\"\""
+        },
+        {
+          "name": "disabled",
+          "expression": "busy||!!replay||!dates.length"
+        }
+      ],
+      "purpose": "Loaded session date",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-21E65B8FA0B6",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+      "function_name": "OrbDesk",
+      "panel_ids": [],
+      "panel_mapping": "unknown",
+      "line": 211,
+      "element": "select",
+      "field_or_event": "aria-label",
+      "expression": "Loaded session date",
+      "purpose": "Loaded session date",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-64ACD17B8CEF",
+      "occurrence_ordinal": 6
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+      "function_name": "OrbDesk",
+      "panel_ids": [],
+      "panel_mapping": "unknown",
+      "line": 211,
+      "element": "select",
+      "field_or_event": "value",
+      "expression": "dates.find(x=>x.later===reserve)?.date??\"\"",
+      "purpose": "Loaded session date",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-ABAA11F53D71",
+      "occurrence_ordinal": 12
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+      "function_name": "OrbDesk",
+      "panel_ids": [],
+      "panel_mapping": "unknown",
+      "line": 211,
+      "element": "select",
+      "field_or_event": "disabled",
+      "expression": "busy||!!replay||!dates.length",
+      "purpose": "Loaded session date",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-493C2D58ACC7",
+      "occurrence_ordinal": 9
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+      "function_name": "OrbDesk",
+      "panel_ids": [],
+      "panel_mapping": "unknown",
+      "line": 217,
       "element": "select",
       "field_or_event": "Reserved bars",
       "events": [
@@ -38015,14 +38223,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 193,
+      "line": 217,
       "element": "select",
       "field_or_event": "aria-label",
       "expression": "Reserved bars",
       "purpose": "Reserved bars",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-64ACD17B8CEF",
-      "occurrence_ordinal": 6
+      "occurrence_id": "OCC-48757DF14DF0",
+      "occurrence_ordinal": 7
     },
     {
       "kind": "bound_attribute",
@@ -38030,14 +38238,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 193,
+      "line": 217,
       "element": "select",
       "field_or_event": "disabled",
       "expression": "c.phase===\"recording\"||c.phase===\"observing\"",
       "purpose": "Reserved bars",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-493C2D58ACC7",
-      "occurrence_ordinal": 9
+      "occurrence_id": "OCC-3B0ED63460B7",
+      "occurrence_ordinal": 10
     },
     {
       "kind": "bound_attribute",
@@ -38045,14 +38253,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 193,
+      "line": 217,
       "element": "select",
       "field_or_event": "value",
       "expression": "reserve",
       "purpose": "Reserved bars",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-ABAA11F53D71",
-      "occurrence_ordinal": 12
+      "occurrence_id": "OCC-D72E50B6D33E",
+      "occurrence_ordinal": 13
     },
     {
       "kind": "bound_attribute",
@@ -38060,14 +38268,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 193,
+      "line": 217,
       "element": "option",
       "field_or_event": "value",
       "expression": "n",
       "purpose": "bars ·",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-D72E50B6D33E",
-      "occurrence_ordinal": 13
+      "occurrence_id": "OCC-AAC62A22D0DC",
+      "occurrence_ordinal": 14
     },
     {
       "kind": "rendered_output",
@@ -38075,7 +38283,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 195,
+      "line": 219,
       "element": "strong",
       "field_or_event": "children",
       "expression": "symbol",
@@ -38090,7 +38298,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 195,
+      "line": 219,
       "element": "p",
       "field_or_event": "children",
       "expression": "csv?\"User-supplied CSV · identity declared by user\":\"Saved 1-minute data · latest \"+localRows+\" rows\"",
@@ -38105,7 +38313,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 196,
+      "line": 220,
       "element": "select",
       "field_or_event": "Saved history",
       "events": [
@@ -38136,14 +38344,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 196,
+      "line": 220,
       "element": "select",
       "field_or_event": "aria-label",
       "expression": "Saved history",
       "purpose": "Saved history",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-48757DF14DF0",
-      "occurrence_ordinal": 7
+      "occurrence_id": "OCC-98579BD42938",
+      "occurrence_ordinal": 8
     },
     {
       "kind": "bound_attribute",
@@ -38151,14 +38359,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 196,
+      "line": 220,
       "element": "select",
       "field_or_event": "disabled",
       "expression": "busy",
       "purpose": "Saved history",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-3B0ED63460B7",
-      "occurrence_ordinal": 10
+      "occurrence_id": "OCC-4DA04617544B",
+      "occurrence_ordinal": 11
     },
     {
       "kind": "bound_attribute",
@@ -38166,26 +38374,11 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 196,
+      "line": 220,
       "element": "select",
       "field_or_event": "value",
       "expression": "localRows",
       "purpose": "Saved history",
-      "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-AAC62A22D0DC",
-      "occurrence_ordinal": 14
-    },
-    {
-      "kind": "bound_attribute",
-      "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
-      "function_name": "OrbDesk",
-      "panel_ids": [],
-      "panel_mapping": "unknown",
-      "line": 196,
-      "element": "option",
-      "field_or_event": "value",
-      "expression": "390",
-      "purpose": "390 rows · latest session",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-101AD5989FF9",
       "occurrence_ordinal": 15
@@ -38196,14 +38389,29 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 196,
+      "line": 220,
+      "element": "option",
+      "field_or_event": "value",
+      "expression": "390",
+      "purpose": "390 rows · latest session",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-57A049ABADF3",
+      "occurrence_ordinal": 16
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+      "function_name": "OrbDesk",
+      "panel_ids": [],
+      "panel_mapping": "unknown",
+      "line": 220,
       "element": "option",
       "field_or_event": "value",
       "expression": "800",
       "purpose": "800 rows · include prior session",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-57A049ABADF3",
-      "occurrence_ordinal": 16
+      "occurrence_id": "OCC-AFD3762D2908",
+      "occurrence_ordinal": 17
     },
     {
       "kind": "interactive_control",
@@ -38211,7 +38419,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 197,
+      "line": 221,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -38227,7 +38435,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 198,
+      "line": 222,
       "element": "form",
       "field_or_event": "form",
       "events": [
@@ -38245,7 +38453,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 199,
+      "line": 223,
       "element": "input",
       "field_or_event": "input",
       "events": [
@@ -38268,14 +38476,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 199,
+      "line": 223,
       "element": "input",
       "field_or_event": "value",
       "expression": "draft",
       "purpose": "Source-bound JSX attribute",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-AFD3762D2908",
-      "occurrence_ordinal": 17
+      "occurrence_id": "OCC-04648A7E07C6",
+      "occurrence_ordinal": 18
     },
     {
       "kind": "interactive_control",
@@ -38283,7 +38491,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 200,
+      "line": 224,
       "element": "textarea",
       "field_or_event": "textarea",
       "events": [
@@ -38306,14 +38514,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 200,
+      "line": 224,
       "element": "textarea",
       "field_or_event": "value",
       "expression": "csvText",
       "purpose": "Source-bound JSX attribute",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-04648A7E07C6",
-      "occurrence_ordinal": 18
+      "occurrence_id": "OCC-EA71D57B21D7",
+      "occurrence_ordinal": 19
     },
     {
       "kind": "interactive_control",
@@ -38321,7 +38529,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 200,
+      "line": 224,
       "element": "button",
       "field_or_event": "button",
       "events": [],
@@ -38342,14 +38550,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 200,
+      "line": 224,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy",
       "purpose": "Select CSV",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-4DA04617544B",
-      "occurrence_ordinal": 11
+      "occurrence_id": "OCC-C2B4898A856D",
+      "occurrence_ordinal": 12
     },
     {
       "kind": "interactive_control",
@@ -38357,7 +38565,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 201,
+      "line": 225,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -38380,14 +38588,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 201,
+      "line": 225,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy",
       "purpose": "Use saved RELIANCE",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-C2B4898A856D",
-      "occurrence_ordinal": 12
+      "occurrence_id": "OCC-5492989EA69C",
+      "occurrence_ordinal": 13
     },
     {
       "kind": "interactive_control",
@@ -38395,7 +38603,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 202,
+      "line": 226,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -38411,7 +38619,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 203,
+      "line": 227,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -38434,14 +38642,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 203,
+      "line": 227,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "shortStatus===\"Checking saved research…\"",
       "purpose": "Find saved candidates",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-5492989EA69C",
-      "occurrence_ordinal": 13
+      "occurrence_id": "OCC-89669A04BD6E",
+      "occurrence_ordinal": 14
     },
     {
       "kind": "bound_attribute",
@@ -38449,7 +38657,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 203,
+      "line": 227,
       "element": "p",
       "field_or_event": "role",
       "expression": "status",
@@ -38464,7 +38672,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 203,
+      "line": 227,
       "element": "p",
       "field_or_event": "children",
       "expression": "shortStatus",
@@ -38479,7 +38687,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 204,
+      "line": 228,
       "element": "input",
       "field_or_event": "Filter saved candidates",
       "events": [
@@ -38506,14 +38714,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 204,
+      "line": 228,
       "element": "input",
       "field_or_event": "aria-label",
       "expression": "Filter saved candidates",
       "purpose": "Filter saved candidates",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-98579BD42938",
-      "occurrence_ordinal": 8
+      "occurrence_id": "OCC-B1CC1378D851",
+      "occurrence_ordinal": 9
     },
     {
       "kind": "bound_attribute",
@@ -38521,14 +38729,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 204,
+      "line": 228,
       "element": "input",
       "field_or_event": "value",
       "expression": "query",
       "purpose": "Filter saved candidates",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-EA71D57B21D7",
-      "occurrence_ordinal": 19
+      "occurrence_id": "OCC-BBF5DA3211AA",
+      "occurrence_ordinal": 20
     },
     {
       "kind": "interactive_control",
@@ -38536,7 +38744,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 205,
+      "line": 229,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -38559,14 +38767,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 205,
+      "line": 229,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy",
       "purpose": "·",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-89669A04BD6E",
-      "occurrence_ordinal": 14
+      "occurrence_id": "OCC-634A68B88657",
+      "occurrence_ordinal": 15
     },
     {
       "kind": "bound_attribute",
@@ -38574,7 +38782,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 207,
+      "line": 231,
       "element": "p",
       "field_or_event": "className",
       "expression": "od-warn",
@@ -38589,7 +38797,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 207,
+      "line": 231,
       "element": "p",
       "field_or_event": "role",
       "expression": "status",
@@ -38604,7 +38812,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 207,
+      "line": 231,
       "element": "p",
       "field_or_event": "children",
       "expression": "replay.playing?\"Pause replay to run guidance.\":replayBars<0?\"No complete guidance candle yet.\":\"Run paper guidance for the last complete \"+tf+\" candle at this cursor. Chart settings reset on a new analysis.\"",
@@ -38619,7 +38827,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 208,
+      "line": 232,
       "element": "DeskChart",
       "field_or_event": "DeskChart",
       "events": [
@@ -38638,7 +38846,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 209,
+      "line": 233,
       "element": "p",
       "field_or_event": "children",
       "expression": "busy?\"Loading closed bars…\":\"Run paper guidance to view the selected session. No sample candles are shown.\"",
@@ -38653,7 +38861,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 210,
+      "line": 234,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -38674,7 +38882,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 210,
+      "line": 234,
       "element": "summary",
       "field_or_event": "className",
       "expression": "od-warn",
@@ -38689,7 +38897,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 210,
+      "line": 234,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -38705,7 +38913,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 216,
+      "line": 240,
       "element": "p",
       "field_or_event": "children",
       "expression": "value(prev?.reason??\"No matching complete prior session.\")",
@@ -38720,7 +38928,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 216,
+      "line": 240,
       "element": "p",
       "field_or_event": "children",
       "expression": "csv?\"Supply more closed history.\":\"Select 800 rows in Decision and rerun guidance.\"",
@@ -38730,12 +38938,27 @@
       "occurrence_ordinal": 12
     },
     {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+      "function_name": "OrbDesk",
+      "panel_ids": [],
+      "panel_mapping": "unknown",
+      "line": 244,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "guard?.mode??\"Unavailable\"",
+      "purpose": "Application mode · . Separate model inputs can be missing. No calibrated ORB probability.",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-B0566D6ECFC8",
+      "occurrence_ordinal": 13
+    },
+    {
       "kind": "bound_attribute",
       "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 221,
+      "line": 245,
       "element": "a",
       "field_or_event": "href",
       "expression": "#research",
@@ -38750,14 +38973,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 224,
+      "line": 248,
       "element": "p",
       "field_or_event": "children",
       "expression": "busy?\"Checking playbooks…\":\"No matching playbook returned for \"+symbol+\" · \"+tf+\".\"",
       "purpose": "Source-rendered JSX expression",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-B0566D6ECFC8",
-      "occurrence_ordinal": 13
+      "occurrence_id": "OCC-97A4C2982114",
+      "occurrence_ordinal": 14
     },
     {
       "kind": "bound_attribute",
@@ -38765,7 +38988,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 226,
+      "line": 250,
       "element": "p",
       "field_or_event": "className",
       "expression": "od-indicator-error",
@@ -38780,14 +39003,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 226,
+      "line": 250,
       "element": "p",
       "field_or_event": "children",
       "expression": "canonical.status_counts.ERROR",
       "purpose": "Indicator errors · of . Excluded from this display.",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-97A4C2982114",
-      "occurrence_ordinal": 14
+      "occurrence_id": "OCC-93A27D951856",
+      "occurrence_ordinal": 15
     },
     {
       "kind": "rendered_output",
@@ -38795,14 +39018,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 226,
+      "line": 250,
       "element": "p",
       "field_or_event": "children",
       "expression": "canonical.requested_count",
       "purpose": "Indicator errors · of . Excluded from this display.",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-93A27D951856",
-      "occurrence_ordinal": 15
+      "occurrence_id": "OCC-77B5AB239E0E",
+      "occurrence_ordinal": 16
     },
     {
       "kind": "interactive_control",
@@ -38810,7 +39033,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 226,
+      "line": 250,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -38826,7 +39049,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 227,
+      "line": 251,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -38842,7 +39065,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 231,
+      "line": 255,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-tool",
@@ -38857,7 +39080,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 231,
+      "line": 255,
       "element": "a",
       "field_or_event": "href",
       "expression": "\"#\"+w",
@@ -38872,7 +39095,7 @@
       "function_name": "panel",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 237,
+      "line": 261,
       "element": "Panel",
       "field_or_event": "title",
       "expression": "title+(id===\"D03\"?\" · \"+symbol:\"\")",
@@ -38887,7 +39110,7 @@
       "function_name": "panel",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 237,
+      "line": 261,
       "element": "span",
       "field_or_event": "className",
       "expression": "od-tag",
@@ -38902,7 +39125,7 @@
       "function_name": "panel",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 237,
+      "line": 261,
       "element": "span",
       "field_or_event": "data-status",
       "expression": "status?.overall_status",
@@ -38917,7 +39140,7 @@
       "function_name": "panel",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 237,
+      "line": 261,
       "element": "span",
       "field_or_event": "children",
       "expression": "id",
@@ -38932,7 +39155,7 @@
       "function_name": "panel",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 237,
+      "line": 261,
       "element": "span",
       "field_or_event": "children",
       "expression": "status?.overall_status",
@@ -38947,7 +39170,7 @@
       "function_name": "panel",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 238,
+      "line": 262,
       "element": "p",
       "field_or_event": "children",
       "expression": "pending[id]",
@@ -38962,7 +39185,7 @@
       "function_name": "panel",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 239,
+      "line": 265,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-ref",
@@ -38977,7 +39200,7 @@
       "function_name": "panel",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 239,
+      "line": 265,
       "element": "a",
       "field_or_event": "href",
       "expression": "\"/orb-sample.html#\"+anchor",
@@ -38992,7 +39215,7 @@
       "function_name": "panel",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 240,
+      "line": 266,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -39010,7 +39233,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 243,
+      "line": 269,
       "element": "div",
       "field_or_event": "className",
       "expression": "od",
@@ -39025,7 +39248,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 244,
+      "line": 270,
       "element": "header",
       "field_or_event": "className",
       "expression": "od-head",
@@ -39040,7 +39263,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 244,
+      "line": 270,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-tool",
@@ -39055,7 +39278,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 244,
+      "line": 270,
       "element": "a",
       "field_or_event": "className",
       "expression": "od-home",
@@ -39070,7 +39293,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 244,
+      "line": 270,
       "element": "a",
       "field_or_event": "href",
       "expression": "#cockpit",
@@ -39085,7 +39308,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 244,
+      "line": 270,
       "element": "span",
       "field_or_event": "className",
       "expression": "od-logo",
@@ -39100,7 +39323,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 245,
+      "line": 271,
       "element": "a",
       "field_or_event": "a",
       "events": [
@@ -39123,7 +39346,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 245,
+      "line": 271,
       "element": "a",
       "field_or_event": "href",
       "expression": "\"#orb/\"+name",
@@ -39138,7 +39361,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 246,
+      "line": 272,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-tool",
@@ -39153,7 +39376,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 246,
+      "line": 272,
       "element": "strong",
       "field_or_event": "className",
       "expression": "od-safe",
@@ -39168,7 +39391,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 247,
+      "line": 273,
       "element": "select",
       "field_or_event": "Desk view",
       "events": [
@@ -39195,14 +39418,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 247,
+      "line": 273,
       "element": "select",
       "field_or_event": "aria-label",
       "expression": "Desk view",
       "purpose": "Desk view",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-B1CC1378D851",
-      "occurrence_ordinal": 9
+      "occurrence_id": "OCC-645A8B981C20",
+      "occurrence_ordinal": 10
     },
     {
       "kind": "bound_attribute",
@@ -39210,26 +39433,11 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 247,
+      "line": 273,
       "element": "select",
       "field_or_event": "value",
       "expression": "mode",
       "purpose": "Desk view",
-      "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-BBF5DA3211AA",
-      "occurrence_ordinal": 20
-    },
-    {
-      "kind": "bound_attribute",
-      "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
-      "function_name": "OrbDesk",
-      "panel_ids": [],
-      "panel_mapping": "unknown",
-      "line": 247,
-      "element": "option",
-      "field_or_event": "value",
-      "expression": "trading",
-      "purpose": "Trading",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-5460D3B8FAC1",
       "occurrence_ordinal": 21
@@ -39240,11 +39448,11 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 247,
+      "line": 273,
       "element": "option",
       "field_or_event": "value",
-      "expression": "development",
-      "purpose": "Development",
+      "expression": "trading",
+      "purpose": "Trading",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-E5777EA5976F",
       "occurrence_ordinal": 22
@@ -39255,11 +39463,11 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 247,
+      "line": 273,
       "element": "option",
       "field_or_event": "value",
-      "expression": "audit",
-      "purpose": "Audit",
+      "expression": "development",
+      "purpose": "Development",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-558AFFA59FBA",
       "occurrence_ordinal": 23
@@ -39270,7 +39478,22 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 247,
+      "line": 273,
+      "element": "option",
+      "field_or_event": "value",
+      "expression": "audit",
+      "purpose": "Audit",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-D9EBD2B4CC8D",
+      "occurrence_ordinal": 24
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+      "function_name": "OrbDesk",
+      "panel_ids": [],
+      "panel_mapping": "unknown",
+      "line": 273,
       "element": "a",
       "field_or_event": "href",
       "expression": "/orb-sample.html",
@@ -39285,7 +39508,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 249,
+      "line": 275,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-line",
@@ -39300,7 +39523,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 249,
+      "line": 275,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-tool",
@@ -39315,7 +39538,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 250,
+      "line": 276,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-tool",
@@ -39330,7 +39553,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 250,
+      "line": 276,
       "element": "a",
       "field_or_event": "a",
       "events": [
@@ -39353,7 +39576,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 250,
+      "line": 276,
       "element": "a",
       "field_or_event": "href",
       "expression": "#orb/system-graph",
@@ -39368,7 +39591,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 251,
+      "line": 277,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -39386,7 +39609,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 251,
+      "line": 277,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -39404,7 +39627,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 252,
+      "line": 278,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-line",
@@ -39419,7 +39642,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 252,
+      "line": 278,
       "element": "span",
       "field_or_event": "className",
       "expression": "od-warn",
@@ -39434,14 +39657,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 252,
+      "line": 278,
       "element": "span",
       "field_or_event": "children",
       "expression": "cutoff?timeIST(replay?.time??cutoff):\"Data not loaded\"",
       "purpose": "Historical only · · Live freshness unavailable",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-77B5AB239E0E",
-      "occurrence_ordinal": 16
+      "occurrence_id": "OCC-8A82F8AEF1DF",
+      "occurrence_ordinal": 17
     },
     {
       "kind": "rendered_output",
@@ -39449,14 +39672,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 253,
+      "line": 279,
       "element": "span",
       "field_or_event": "children",
       "expression": "guard?.kill??(safety.failed?\"Unavailable\":\"Checking\")",
       "purpose": "Guard · · Explicit approval required",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-8A82F8AEF1DF",
-      "occurrence_ordinal": 17
+      "occurrence_id": "OCC-ACFE8181B4AF",
+      "occurrence_ordinal": 18
     },
     {
       "kind": "bound_attribute",
@@ -39464,7 +39687,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 254,
+      "line": 280,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-signals",
@@ -39479,7 +39702,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 254,
+      "line": 280,
       "element": "div",
       "field_or_event": "aria-live",
       "expression": "polite",
@@ -39494,14 +39717,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 255,
+      "line": 281,
       "element": "strong",
       "field_or_event": "children",
       "expression": "safe&&!issue.length&&!busy?guidance?.final_band??\"WAIT\":\"WAIT\"",
       "purpose": "Source-rendered JSX expression",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-ACFE8181B4AF",
-      "occurrence_ordinal": 18
+      "occurrence_id": "OCC-B88D3CE9D859",
+      "occurrence_ordinal": 19
     },
     {
       "kind": "interactive_control",
@@ -39509,7 +39732,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 256,
+      "line": 282,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -39525,7 +39748,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 257,
+      "line": 283,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -39541,7 +39764,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 257,
+      "line": 283,
       "element": "a",
       "field_or_event": "href",
       "expression": "\"#orb/\"+(!safe?\"D08\":recorded||canRecord?\"V01\":!guidance?\"D02\":\"R05\")",
@@ -39556,7 +39779,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 258,
+      "line": 284,
       "element": "summary",
       "field_or_event": "summary",
       "events": [],
@@ -39572,7 +39795,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 260,
+      "line": 286,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-alert od-strip",
@@ -39587,7 +39810,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 260,
+      "line": 286,
       "element": "div",
       "field_or_event": "role",
       "expression": "alert",
@@ -39602,14 +39825,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 260,
+      "line": 286,
       "element": "div",
       "field_or_event": "children",
       "expression": "e!.source",
       "purpose": "· · Refresh or rerun to recover.",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-B88D3CE9D859",
-      "occurrence_ordinal": 19
+      "occurrence_id": "OCC-C09EA9305B38",
+      "occurrence_ordinal": 20
     },
     {
       "kind": "rendered_output",
@@ -39617,14 +39840,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 260,
+      "line": 286,
       "element": "div",
       "field_or_event": "children",
       "expression": "value(e!.message)",
       "purpose": "· · Refresh or rerun to recover.",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-C09EA9305B38",
-      "occurrence_ordinal": 20
+      "occurrence_id": "OCC-1BF0D0419BE7",
+      "occurrence_ordinal": 21
     },
     {
       "kind": "bound_attribute",
@@ -39632,7 +39855,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 261,
+      "line": 287,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-line od-strip",
@@ -39647,7 +39870,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 261,
+      "line": 287,
       "element": "a",
       "field_or_event": "a",
       "events": [
@@ -39670,7 +39893,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 261,
+      "line": 287,
       "element": "a",
       "field_or_event": "href",
       "expression": "#orb/V01",
@@ -39685,25 +39908,10 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 262,
+      "line": 288,
       "element": "span",
       "field_or_event": "children",
       "expression": "chartInterval",
-      "purpose": "Chart · Guidance ·",
-      "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-1BF0D0419BE7",
-      "occurrence_ordinal": 21
-    },
-    {
-      "kind": "rendered_output",
-      "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
-      "function_name": "OrbDesk",
-      "panel_ids": [],
-      "panel_mapping": "unknown",
-      "line": 262,
-      "element": "span",
-      "field_or_event": "children",
-      "expression": "tf",
       "purpose": "Chart · Guidance ·",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-FE7C6B8F2037",
@@ -39715,14 +39923,29 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 262,
+      "line": 288,
+      "element": "span",
+      "field_or_event": "children",
+      "expression": "tf",
+      "purpose": "Chart · Guidance ·",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-0B75D881E627",
+      "occurrence_ordinal": 23
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+      "function_name": "OrbDesk",
+      "panel_ids": [],
+      "panel_mapping": "unknown",
+      "line": 288,
       "element": "span",
       "field_or_event": "children",
       "expression": "ticket?.candidate_state??\"No ticket\"",
       "purpose": "Chart · Guidance ·",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-0B75D881E627",
-      "occurrence_ordinal": 23
+      "occurrence_id": "OCC-9AE631CD2CC2",
+      "occurrence_ordinal": 24
     },
     {
       "kind": "interactive_control",
@@ -39730,7 +39953,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 263,
+      "line": 289,
       "element": "select",
       "field_or_event": "Find topic",
       "events": [
@@ -39757,14 +39980,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 263,
+      "line": 289,
       "element": "select",
       "field_or_event": "aria-label",
       "expression": "Find topic",
       "purpose": "Find topic",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-645A8B981C20",
-      "occurrence_ordinal": 10
+      "occurrence_id": "OCC-7E75FAF67885",
+      "occurrence_ordinal": 11
     },
     {
       "kind": "bound_attribute",
@@ -39772,14 +39995,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 263,
+      "line": 289,
       "element": "option",
       "field_or_event": "value",
       "expression": "id",
       "purpose": "·",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-D9EBD2B4CC8D",
-      "occurrence_ordinal": 24
+      "occurrence_id": "OCC-9526A33FD5E2",
+      "occurrence_ordinal": 25
     },
     {
       "kind": "bound_attribute",
@@ -39787,7 +40010,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 264,
+      "line": 290,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-audit",
@@ -39802,7 +40025,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 265,
+      "line": 291,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-tool",
@@ -39817,7 +40040,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 265,
+      "line": 291,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -39835,7 +40058,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 265,
+      "line": 291,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -39853,7 +40076,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 266,
+      "line": 292,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -39871,7 +40094,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 266,
+      "line": 292,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -39889,7 +40112,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 267,
+      "line": 293,
       "element": "Board",
       "field_or_event": "Board",
       "events": [
@@ -39907,7 +40130,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 267,
+      "line": 293,
       "element": "Audit",
       "field_or_event": "Audit",
       "events": [
@@ -39925,14 +40148,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 267,
+      "line": 293,
       "element": "p",
       "field_or_event": "children",
       "expression": "loadError?\"Registry unavailable. Trading warnings remain visible.\":\"Checking evidence…\"",
       "purpose": "Source-rendered JSX expression",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-9AE631CD2CC2",
-      "occurrence_ordinal": 24
+      "occurrence_id": "OCC-4BC99C2F0C10",
+      "occurrence_ordinal": 25
     },
     {
       "kind": "bound_attribute",
@@ -39940,7 +40163,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 270,
+      "line": 296,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-three",
@@ -39955,7 +40178,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 270,
+      "line": 296,
       "element": "div",
       "field_or_event": "className",
       "expression": "od-stack",
@@ -39970,14 +40193,14 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 271,
+      "line": 297,
       "element": "span",
       "field_or_event": "children",
       "expression": "i+2",
       "purpose": "0",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-4BC99C2F0C10",
-      "occurrence_ordinal": 25
+      "occurrence_id": "OCC-B80232FDAF5C",
+      "occurrence_ordinal": 26
     },
     {
       "kind": "bound_attribute",
@@ -39985,7 +40208,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 271,
+      "line": 297,
       "element": "div",
       "field_or_event": "className",
       "expression": "name===\"Paper\"?\"od-stack\":\"od-grid\"",
@@ -40000,7 +40223,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 272,
+      "line": 298,
       "element": "a",
       "field_or_event": "href",
       "expression": "#jarvis",
@@ -40015,7 +40238,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 272,
+      "line": 298,
       "element": "a",
       "field_or_event": "href",
       "expression": "#research",
@@ -40030,7 +40253,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 272,
+      "line": 298,
       "element": "a",
       "field_or_event": "href",
       "expression": "#replay",
@@ -40045,7 +40268,7 @@
       "function_name": "OrbDesk",
       "panel_ids": [],
       "panel_mapping": "unknown",
-      "line": 272,
+      "line": 298,
       "element": "a",
       "field_or_event": "href",
       "expression": "#system",
@@ -40055,6 +40278,1190 @@
       "occurrence_ordinal": 12
     },
     {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 10,
+      "element": "summary",
+      "field_or_event": "summary",
+      "events": [],
+      "bound_attributes": [],
+      "purpose": "Archived design examples · rules",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-A90C0CA65B02",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 12,
+      "element": "input",
+      "field_or_event": "input",
+      "events": [
+        "onChange"
+      ],
+      "bound_attributes": [
+        {
+          "name": "value",
+          "expression": "search"
+        }
+      ],
+      "purpose": "No source-local purpose text",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-E7F28C7D6F40",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 12,
+      "element": "input",
+      "field_or_event": "value",
+      "expression": "search",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-28D466427106",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 13,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "rows.length",
+      "purpose": "matching rules",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-B2D5344F7992",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 14,
+      "element": "summary",
+      "field_or_event": "summary",
+      "events": [],
+      "bound_attributes": [],
+      "purpose": "·",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-7EE63B156B71",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 19,
+      "element": "summary",
+      "field_or_event": "summary",
+      "events": [],
+      "bound_attributes": [],
+      "purpose": "Design reference · stages",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-5C28C1BC48E4",
+      "occurrence_ordinal": 3
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 20,
+      "element": "select",
+      "field_or_event": "select",
+      "events": [
+        "onChange"
+      ],
+      "bound_attributes": [
+        {
+          "name": "value",
+          "expression": "stage"
+        }
+      ],
+      "purpose": "No source-local purpose text",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-23DCD529BBAB",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 20,
+      "element": "select",
+      "field_or_event": "value",
+      "expression": "stage",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-A517D510A411",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 20,
+      "element": "option",
+      "field_or_event": "value",
+      "expression": "i",
+      "purpose": "·",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-EFF774AB2DAE",
+      "occurrence_ordinal": 3
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 22,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "technical&&registry&&\"Audit generated \"+registry.generated_at",
+      "purpose": "Historical design notes. Check the audit for current evidence.",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-7DCD23EDF18F",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 26,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "new Set(registry.source_index?.map(x=>x.relative_path)).size",
+      "purpose": "indexed ORB interface files. See the source index for coverage.",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-FC3CB7AF399F",
+      "occurrence_ordinal": 3
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 30,
+      "element": "summary",
+      "field_or_event": "summary",
+      "events": [],
+      "bound_attributes": [],
+      "purpose": "Indicator catalog · saved chart audit",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-684BD861581E",
+      "occurrence_ordinal": 4
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/ReferenceEvidence.tsx",
+      "function_name": "ReferenceEvidence",
+      "panel_ids": [
+        "C03",
+        "R03",
+        "V03",
+        "V04",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "panel_mapping": "known_function",
+      "line": 34,
+      "element": "summary",
+      "field_or_event": "summary",
+      "events": [],
+      "bound_attributes": [],
+      "purpose": "Downstream functions · source dependencies",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-02CD58B685F3",
+      "occurrence_ordinal": 5
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "function_name": "SeededReplaySpeed",
+      "panel_ids": [
+        "V02"
+      ],
+      "panel_mapping": "known_function",
+      "line": 37,
+      "element": "select",
+      "field_or_event": "Seeded replay speed",
+      "events": [
+        "onChange"
+      ],
+      "bound_attributes": [
+        {
+          "name": "aria-label",
+          "expression": "Seeded replay speed"
+        },
+        {
+          "name": "value",
+          "expression": "speed"
+        },
+        {
+          "name": "disabled",
+          "expression": "running"
+        }
+      ],
+      "purpose": "Seeded replay speed",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-AE66A282BA87",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "function_name": "SeededReplaySpeed",
+      "panel_ids": [
+        "V02"
+      ],
+      "panel_mapping": "known_function",
+      "line": 37,
+      "element": "select",
+      "field_or_event": "aria-label",
+      "expression": "Seeded replay speed",
+      "purpose": "Seeded replay speed",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-10AE578C431F",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "function_name": "SeededReplaySpeed",
+      "panel_ids": [
+        "V02"
+      ],
+      "panel_mapping": "known_function",
+      "line": 37,
+      "element": "select",
+      "field_or_event": "value",
+      "expression": "speed",
+      "purpose": "Seeded replay speed",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-978A333CCAD5",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "function_name": "SeededReplaySpeed",
+      "panel_ids": [
+        "V02"
+      ],
+      "panel_mapping": "known_function",
+      "line": 37,
+      "element": "select",
+      "field_or_event": "disabled",
+      "expression": "running",
+      "purpose": "Seeded replay speed",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-337B3D87AF1A",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "function_name": "SeededReplaySpeed",
+      "panel_ids": [
+        "V02"
+      ],
+      "panel_mapping": "known_function",
+      "line": 38,
+      "element": "option",
+      "field_or_event": "value",
+      "expression": "0.5",
+      "purpose": "0.5 events / second",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-79848B2806BE",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "function_name": "SeededReplaySpeed",
+      "panel_ids": [
+        "V02"
+      ],
+      "panel_mapping": "known_function",
+      "line": 38,
+      "element": "option",
+      "field_or_event": "value",
+      "expression": "1",
+      "purpose": "1 event / second",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-4DF20AF4DDE0",
+      "occurrence_ordinal": 3
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "function_name": "SeededReplaySpeed",
+      "panel_ids": [
+        "V02"
+      ],
+      "panel_mapping": "known_function",
+      "line": 38,
+      "element": "option",
+      "field_or_event": "value",
+      "expression": "2",
+      "purpose": "2 events / second",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-E3F8FC562A1F",
+      "occurrence_ordinal": 4
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "function_name": "SeededReplaySpeed",
+      "panel_ids": [
+        "V02"
+      ],
+      "panel_mapping": "known_function",
+      "line": 39,
+      "element": "button",
+      "field_or_event": "button",
+      "events": [
+        "onClick"
+      ],
+      "bound_attributes": [
+        {
+          "name": "disabled",
+          "expression": "!id"
+        }
+      ],
+      "purpose": "No source-local purpose text",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-E840C572834C",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "function_name": "SeededReplaySpeed",
+      "panel_ids": [
+        "V02"
+      ],
+      "panel_mapping": "known_function",
+      "line": 39,
+      "element": "button",
+      "field_or_event": "disabled",
+      "expression": "!id",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-E49FC97F5C1C",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "function_name": "SeededReplaySpeed",
+      "panel_ids": [
+        "V02"
+      ],
+      "panel_mapping": "known_function",
+      "line": 40,
+      "element": "p",
+      "field_or_event": "role",
+      "expression": "alert",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-F6CD368CD576",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SeededReplaySpeed.tsx",
+      "function_name": "SeededReplaySpeed",
+      "panel_ids": [
+        "V02"
+      ],
+      "panel_mapping": "known_function",
+      "line": 40,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "error",
+      "purpose": "Source-rendered JSX expression",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-02E2A39862E8",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 17,
+      "element": "div",
+      "field_or_event": "className",
+      "expression": "capability-table compact",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-80855569AAE3",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 18,
+      "element": "b",
+      "field_or_event": "children",
+      "expression": "result.symbol",
+      "purpose": "·",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-D2ACD0BEC511",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 18,
+      "element": "b",
+      "field_or_event": "children",
+      "expression": "result.timeframe",
+      "purpose": "·",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-8E7BE964394D",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 18,
+      "element": "span",
+      "field_or_event": "children",
+      "expression": "result.combination_count",
+      "purpose": "combinations",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-9E010EC47CA4",
+      "occurrence_ordinal": 3
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 18,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "result.combination_cap_applied?\"Combination cap applied\":\"Full requested set\"",
+      "purpose": "· costs applied",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-28E73AB5435D",
+      "occurrence_ordinal": 4
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 18,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "String(result.costs_applied)",
+      "purpose": "· costs applied",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-4D2FAD22923F",
+      "occurrence_ordinal": 5
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 19,
+      "element": "span",
+      "field_or_event": "children",
+      "expression": "best.strategy_family",
+      "purpose": "·",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-B014975CC08E",
+      "occurrence_ordinal": 6
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 19,
+      "element": "span",
+      "field_or_event": "children",
+      "expression": "best.combo_id",
+      "purpose": "·",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-1E4CC3288480",
+      "occurrence_ordinal": 7
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 19,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "Number(best.composite_score).toFixed(2)",
+      "purpose": "score · net R · trades",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-FACED9D2F034",
+      "occurrence_ordinal": 8
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 19,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "Number(best.net_r).toFixed(2)",
+      "purpose": "score · net R · trades",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-400ED1EC5E7C",
+      "occurrence_ordinal": 9
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 19,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "best.trade_count",
+      "purpose": "score · net R · trades",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-ADB4F068AD57",
+      "occurrence_ordinal": 10
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 20,
+      "element": "span",
+      "field_or_event": "children",
+      "expression": "result.ranked_combinations?.filter((row:ResearchRow)=>row.minimum_trades_pass).length??0",
+      "purpose": "Source-rendered JSX expression",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-BBC28282DCFE",
+      "occurrence_ordinal": 11
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 21,
+      "element": "summary",
+      "field_or_event": "summary",
+      "events": [],
+      "bound_attributes": [],
+      "purpose": "Ranked combinations and trades",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-D7039FD3D711",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryFacts",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 21,
+      "element": "summary",
+      "field_or_event": "summary",
+      "events": [],
+      "bound_attributes": [],
+      "purpose": "· trades",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-C4F336E4BA5A",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 100,
+      "element": "Panel",
+      "field_or_event": "title",
+      "expression": "ORB Discovery and Proof",
+      "purpose": "ORB Discovery and Proof",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-475F2F852AF5",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 101,
+      "element": "div",
+      "field_or_event": "className",
+      "expression": "toolbar",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-D783E9CB4EFF",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 101,
+      "element": "button",
+      "field_or_event": "button",
+      "events": [
+        "onClick"
+      ],
+      "bound_attributes": [
+        {
+          "name": "disabled",
+          "expression": "busy||!discoveryRequest||job?.status===\"queued\"||job?.status===\"running\""
+        }
+      ],
+      "purpose": "No source-local purpose text",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-983D0AD7CC54",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 101,
+      "element": "button",
+      "field_or_event": "disabled",
+      "expression": "busy||!discoveryRequest||job?.status===\"queued\"||job?.status===\"running\"",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-A654F030D1CC",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 101,
+      "element": "button",
+      "field_or_event": "button",
+      "events": [
+        "onClick"
+      ],
+      "bound_attributes": [
+        {
+          "name": "disabled",
+          "expression": "busy||!discoveryRequest"
+        }
+      ],
+      "purpose": "Verify proof",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-78C316F8F7B5",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 101,
+      "element": "button",
+      "field_or_event": "disabled",
+      "expression": "busy||!discoveryRequest",
+      "purpose": "Verify proof",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-D7EF628FE273",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 101,
+      "element": "button",
+      "field_or_event": "button",
+      "events": [
+        "onClick"
+      ],
+      "bound_attributes": [
+        {
+          "name": "disabled",
+          "expression": "busy||!job?.job_id"
+        }
+      ],
+      "purpose": "Refresh discovery status",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-3AC182217ACF",
+      "occurrence_ordinal": 3
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 101,
+      "element": "button",
+      "field_or_event": "disabled",
+      "expression": "busy||!job?.job_id",
+      "purpose": "Refresh discovery status",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-77BE57ECC535",
+      "occurrence_ordinal": 3
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 101,
+      "element": "span",
+      "field_or_event": "children",
+      "expression": "source?`${source.series.symbol} · ${source.series.bars.length} source bars`:\"Source candles required\"",
+      "purpose": "Source-rendered JSX expression",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-FC13B5FA1DD5",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 102,
+      "element": "p",
+      "field_or_event": "role",
+      "expression": "status",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-E81EAC1E884D",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 102,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "message",
+      "purpose": "Source-rendered JSX expression",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-A583B6D8156C",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 103,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "String(job.job_id)",
+      "purpose": "Job · · %",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-4056F7C4CF8D",
+      "occurrence_ordinal": 3
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 103,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "String(job.status)",
+      "purpose": "Job · · %",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-ED4A16FA8E5A",
+      "occurrence_ordinal": 4
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 103,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "String(job.progress_pct)",
+      "purpose": "Job · · %",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-90D5EA3C2686",
+      "occurrence_ordinal": 5
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 104,
+      "element": "div",
+      "field_or_event": "className",
+      "expression": "capability-table compact",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-80871DDA3115",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 104,
+      "element": "b",
+      "field_or_event": "children",
+      "expression": "String(proof.proof_id)",
+      "purpose": "Proof",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-9342BD94E2BA",
+      "occurrence_ordinal": 6
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 104,
+      "element": "span",
+      "field_or_event": "children",
+      "expression": "proof.eligible_combo_ids?.length??0",
+      "purpose": "promotion-eligible combinations",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-258BBA469EA6",
+      "occurrence_ordinal": 7
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 104,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "proof.train_dates?.length??0",
+      "purpose": "Train dates · holdout dates · deterministic",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-2694D3295F7C",
+      "occurrence_ordinal": 8
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 104,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "proof.holdout_dates?.length??0",
+      "purpose": "Train dates · holdout dates · deterministic",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-C938F1B44E34",
+      "occurrence_ordinal": 9
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 104,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "String(proof.deterministic)",
+      "purpose": "Train dates · holdout dates · deterministic",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-D3AB042EB8D3",
+      "occurrence_ordinal": 10
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 105,
+      "element": "summary",
+      "field_or_event": "summary",
+      "events": [],
+      "bound_attributes": [],
+      "purpose": "Proof gates and walk-forward folds",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-ECB493C01E90",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "DiscoveryProofLab",
+      "panel_ids": [
+        "R06"
+      ],
+      "panel_mapping": "known_function",
+      "line": 105,
+      "element": "summary",
+      "field_or_event": "summary",
+      "events": [],
+      "bound_attributes": [],
+      "purpose": "·",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-85AB611B8F2F",
+      "occurrence_ordinal": 2
+    },
+    {
       "kind": "bound_attribute",
       "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
       "function_name": "TimingLab",
@@ -40062,7 +41469,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 49,
+      "line": 192,
       "element": "Panel",
       "field_or_event": "title",
       "expression": "ORB Timing Lab (v1.97)",
@@ -40079,7 +41486,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 50,
+      "line": 193,
       "element": "div",
       "field_or_event": "className",
       "expression": "toolbar",
@@ -40096,7 +41503,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 51,
+      "line": 194,
       "element": "input",
       "field_or_event": "Timing symbols",
       "events": [
@@ -40129,7 +41536,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 51,
+      "line": 194,
       "element": "input",
       "field_or_event": "value",
       "expression": "timingSymbols",
@@ -40146,7 +41553,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 51,
+      "line": 194,
       "element": "input",
       "field_or_event": "disabled",
       "expression": "timingRunning",
@@ -40163,7 +41570,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 51,
+      "line": 194,
       "element": "input",
       "field_or_event": "aria-label",
       "expression": "Timing symbols",
@@ -40180,7 +41587,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 57,
+      "line": 200,
       "element": "input",
       "field_or_event": "date",
       "events": [
@@ -40209,7 +41616,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 57,
+      "line": 200,
       "element": "input",
       "field_or_event": "disabled",
       "expression": "timingRunning",
@@ -40226,7 +41633,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 57,
+      "line": 200,
       "element": "input",
       "field_or_event": "value",
       "expression": "from",
@@ -40243,7 +41650,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 58,
+      "line": 201,
       "element": "input",
       "field_or_event": "date",
       "events": [
@@ -40272,7 +41679,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 58,
+      "line": 201,
       "element": "input",
       "field_or_event": "disabled",
       "expression": "timingRunning",
@@ -40289,7 +41696,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 58,
+      "line": 201,
       "element": "input",
       "field_or_event": "value",
       "expression": "to",
@@ -40306,7 +41713,146 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 59,
+      "line": 202,
+      "element": "select",
+      "field_or_event": "select",
+      "events": [
+        "onChange"
+      ],
+      "bound_attributes": [
+        {
+          "name": "disabled",
+          "expression": "timingRunning"
+        },
+        {
+          "name": "value",
+          "expression": "interval"
+        }
+      ],
+      "purpose": "No source-local purpose text",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-BF148C53EBFD",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 202,
+      "element": "select",
+      "field_or_event": "disabled",
+      "expression": "timingRunning",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-851D9C7B8E19",
+      "occurrence_ordinal": 4
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 202,
+      "element": "select",
+      "field_or_event": "value",
+      "expression": "interval",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-2AEE18691C11",
+      "occurrence_ordinal": 4
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 203,
+      "element": "fieldset",
+      "field_or_event": "disabled",
+      "expression": "timingRunning",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-40A41751C3C7",
+      "occurrence_ordinal": 5
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 203,
+      "element": "label",
+      "field_or_event": "children",
+      "expression": "m",
+      "purpose": "min",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-355F301E28F0",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 203,
+      "element": "input",
+      "field_or_event": "checkbox",
+      "events": [
+        "onChange"
+      ],
+      "bound_attributes": [
+        {
+          "name": "checked",
+          "expression": "windows.includes(m)"
+        }
+      ],
+      "purpose": "No source-local purpose text",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-43BE494099A0",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 203,
+      "element": "input",
+      "field_or_event": "checked",
+      "expression": "windows.includes(m)",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-15B8E9E86FA6",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 204,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -40315,7 +41861,7 @@
       "bound_attributes": [
         {
           "name": "disabled",
-          "expression": "timingRunning||!!(from&&to&&from>to)"
+          "expression": "timingRunning||windows.length<2||!!(from&&to&&from>to)"
         }
       ],
       "purpose": "No source-local purpose text",
@@ -40331,13 +41877,242 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 59,
+      "line": 204,
       "element": "button",
       "field_or_event": "disabled",
-      "expression": "timingRunning||!!(from&&to&&from>to)",
+      "expression": "timingRunning||windows.length<2||!!(from&&to&&from>to)",
       "purpose": "Source-bound JSX attribute",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-851D9C7B8E19",
+      "occurrence_id": "OCC-E9A02F352D95",
+      "occurrence_ordinal": 6
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 207,
+      "element": "button",
+      "field_or_event": "button",
+      "events": [],
+      "bound_attributes": [
+        {
+          "name": "disabled",
+          "expression": ""
+        },
+        {
+          "name": "title",
+          "expression": "Select a saved result or finish research"
+        }
+      ],
+      "purpose": "Select a saved result or finish research",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-1DB5F6F0119D",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 207,
+      "element": "button",
+      "field_or_event": "title",
+      "expression": "Select a saved result or finish research",
+      "purpose": "Select a saved result or finish research",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-3C1556918FA0",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 209,
+      "element": "a",
+      "field_or_event": "href",
+      "expression": "api.orbTimingExportUrl(timingResult.run_id)",
+      "purpose": "Download CSV",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-608C1BB90EF4",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 211,
+      "element": "select",
+      "field_or_event": "Saved Timing Lab run",
+      "events": [
+        "onChange"
+      ],
+      "bound_attributes": [
+        {
+          "name": "aria-label",
+          "expression": "Saved Timing Lab run"
+        },
+        {
+          "name": "disabled",
+          "expression": "timingRunning"
+        },
+        {
+          "name": "value",
+          "expression": "selectedRun"
+        }
+      ],
+      "purpose": "Saved Timing Lab run",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-CD532F1247FA",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 211,
+      "element": "select",
+      "field_or_event": "aria-label",
+      "expression": "Saved Timing Lab run",
+      "purpose": "Saved Timing Lab run",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-DBA7205BCFCB",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 211,
+      "element": "select",
+      "field_or_event": "disabled",
+      "expression": "timingRunning",
+      "purpose": "Saved Timing Lab run",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-FA0CC7ECF0A3",
+      "occurrence_ordinal": 7
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 211,
+      "element": "select",
+      "field_or_event": "value",
+      "expression": "selectedRun",
+      "purpose": "Saved Timing Lab run",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-E784B1125A7F",
+      "occurrence_ordinal": 5
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 211,
+      "element": "option",
+      "field_or_event": "value",
+      "expression": "run.run_id",
+      "purpose": "· · symbols",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-5118BE9A892C",
+      "occurrence_ordinal": 6
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 212,
+      "element": "button",
+      "field_or_event": "button",
+      "events": [
+        "onClick"
+      ],
+      "bound_attributes": [
+        {
+          "name": "disabled",
+          "expression": "timingRunning"
+        }
+      ],
+      "purpose": "Refresh saved runs",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-FE05D4666A77",
+      "occurrence_ordinal": 3
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 212,
+      "element": "button",
+      "field_or_event": "disabled",
+      "expression": "timingRunning",
+      "purpose": "Refresh saved runs",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-BFF53A080788",
+      "occurrence_ordinal": 8
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 212,
+      "element": "button",
+      "field_or_event": "button",
+      "events": [
+        "onClick"
+      ],
+      "bound_attributes": [
+        {
+          "name": "disabled",
+          "expression": "timingRunning"
+        }
+      ],
+      "purpose": "Retry saved run",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-7A01C911F137",
       "occurrence_ordinal": 4
     },
     {
@@ -40348,13 +42123,31 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 63,
-      "element": "a",
-      "field_or_event": "href",
-      "expression": "api.orbTimingExportUrl(timingResult.run_id)",
-      "purpose": "Download CSV",
+      "line": 212,
+      "element": "button",
+      "field_or_event": "disabled",
+      "expression": "timingRunning",
+      "purpose": "Retry saved run",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-608C1BB90EF4",
+      "occurrence_id": "OCC-D7A6A497CF80",
+      "occurrence_ordinal": 9
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 214,
+      "element": "summary",
+      "field_or_event": "summary",
+      "events": [],
+      "bound_attributes": [],
+      "purpose": "Saved result · rows",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-9537A7CE53C9",
       "occurrence_ordinal": 1
     },
     {
@@ -40365,14 +42158,14 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 66,
+      "line": 215,
       "element": "small",
       "field_or_event": "children",
       "expression": "timingError",
       "purpose": "Source-rendered JSX expression",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-355F301E28F0",
-      "occurrence_ordinal": 1
+      "occurrence_id": "OCC-B0A7BC5702A4",
+      "occurrence_ordinal": 2
     },
     {
       "kind": "bound_attribute",
@@ -40382,7 +42175,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 68,
+      "line": 217,
       "element": "div",
       "field_or_event": "className",
       "expression": "capability-table compact",
@@ -40399,27 +42192,10 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 71,
+      "line": 220,
       "element": "b",
       "field_or_event": "children",
       "expression": "entry.symbol",
-      "purpose": "Source-rendered JSX expression",
-      "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-B0A7BC5702A4",
-      "occurrence_ordinal": 2
-    },
-    {
-      "kind": "rendered_output",
-      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
-      "function_name": "TimingLab",
-      "panel_ids": [
-        "R01"
-      ],
-      "panel_mapping": "known_function",
-      "line": 73,
-      "element": "span",
-      "field_or_event": "children",
-      "expression": "entry.verdict === \"OK\" ? `BEST ${entry.best_window_composite?.[0]}-${entry.best_window_composite?.[1]}` : entry.verdict",
       "purpose": "Source-rendered JSX expression",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-61080628ADAC",
@@ -40433,11 +42209,11 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 78,
-      "element": "small",
+      "line": 222,
+      "element": "span",
       "field_or_event": "children",
-      "expression": "(entry.top_composite_score ?? 0).toFixed(2)",
-      "purpose": "score · spread · days",
+      "expression": "entry.verdict === \"OK\" ? `BEST ${entry.best_window_composite?.[0]}-${entry.best_window_composite?.[1]}` : entry.verdict",
+      "purpose": "Source-rendered JSX expression",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-E6CF576E688E",
       "occurrence_ordinal": 4
@@ -40450,10 +42226,10 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 78,
+      "line": 227,
       "element": "small",
       "field_or_event": "children",
-      "expression": "(entry.composite_spread ?? 0).toFixed(2)",
+      "expression": "(entry.top_composite_score ?? 0).toFixed(2)",
       "purpose": "score · spread · days",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-E135F6141932",
@@ -40467,10 +42243,10 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 78,
+      "line": 227,
       "element": "small",
       "field_or_event": "children",
-      "expression": "entry.session_days ?? 0",
+      "expression": "(entry.composite_spread ?? 0).toFixed(2)",
       "purpose": "score · spread · days",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-B6484E6CED9B",
@@ -40484,14 +42260,31 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 86,
+      "line": 227,
+      "element": "small",
+      "field_or_event": "children",
+      "expression": "entry.session_days ?? 0",
+      "purpose": "score · spread · days",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-7BD2B290D3D7",
+      "occurrence_ordinal": 7
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "TimingLab",
+      "panel_ids": [
+        "R01"
+      ],
+      "panel_mapping": "known_function",
+      "line": 235,
       "element": "small",
       "field_or_event": "children",
       "expression": "JSON.stringify(timingResult.universe_window_win_counts ?? {})",
       "purpose": "Window wins · · Research only. No trade authority. Default windows: 09:20 / 09:30 / 09:35 / 09:40.",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-7BD2B290D3D7",
-      "occurrence_ordinal": 7
+      "occurrence_id": "OCC-EEE6A67C65A4",
+      "occurrence_ordinal": 8
     },
     {
       "kind": "bound_attribute",
@@ -40501,7 +42294,7 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 92,
+      "line": 241,
       "element": "p",
       "field_or_event": "role",
       "expression": "alert",
@@ -40518,14 +42311,14 @@
         "R01"
       ],
       "panel_mapping": "known_function",
-      "line": 92,
+      "line": 241,
       "element": "p",
       "field_or_event": "children",
       "expression": "Object.keys(timingResult.symbols_failed).join(\", \")",
       "purpose": "No result for . Check local history.",
       "evidence_class": "source_occurrence_not_verified_business_function",
-      "occurrence_id": "OCC-EEE6A67C65A4",
-      "occurrence_ordinal": 8
+      "occurrence_id": "OCC-CD712929C256",
+      "occurrence_ordinal": 9
     },
     {
       "kind": "bound_attribute",
@@ -40536,7 +42329,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 133,
+      "line": 282,
       "element": "Panel",
       "field_or_event": "title",
       "expression": "Deterministic Replay",
@@ -40554,7 +42347,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 134,
+      "line": 283,
       "element": "div",
       "field_or_event": "className",
       "expression": "toolbar",
@@ -40572,7 +42365,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 135,
+      "line": 284,
       "element": "p",
       "field_or_event": "role",
       "expression": "alert",
@@ -40590,7 +42383,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 136,
+      "line": 285,
       "element": "input",
       "field_or_event": "Replay seed",
       "events": [
@@ -40620,7 +42413,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 136,
+      "line": 285,
       "element": "input",
       "field_or_event": "aria-label",
       "expression": "Replay seed",
@@ -40638,7 +42431,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 136,
+      "line": 285,
       "element": "input",
       "field_or_event": "value",
       "expression": "seed",
@@ -40656,7 +42449,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 137,
+      "line": 286,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -40682,7 +42475,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 137,
+      "line": 286,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy",
@@ -40700,7 +42493,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 138,
+      "line": 287,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -40726,7 +42519,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 138,
+      "line": 287,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy || !replay?.session_id",
@@ -40744,7 +42537,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 139,
+      "line": 288,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -40770,7 +42563,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 139,
+      "line": 288,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy || !replay?.session_id",
@@ -40788,7 +42581,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 140,
+      "line": 289,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -40814,7 +42607,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 140,
+      "line": 289,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy || !replay?.session_id",
@@ -40832,7 +42625,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 141,
+      "line": 290,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -40858,7 +42651,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 141,
+      "line": 290,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy || !replay?.session_id",
@@ -40876,7 +42669,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 142,
+      "line": 291,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -40902,7 +42695,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 142,
+      "line": 291,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy || !replay?.session_id",
@@ -40920,7 +42713,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 143,
+      "line": 292,
       "element": "button",
       "field_or_event": "button",
       "events": [
@@ -40946,7 +42739,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 143,
+      "line": 292,
       "element": "button",
       "field_or_event": "disabled",
       "expression": "busy || !replay?.session_id",
@@ -40964,13 +42757,34 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 144,
+      "line": 293,
       "element": "span",
       "field_or_event": "children",
       "expression": "replay?.session_id",
       "purpose": "Session:",
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-D1A8D48AF966",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/SharedLabs.tsx",
+      "function_name": "ReplayControls",
+      "panel_ids": [
+        "V02",
+        "V04"
+      ],
+      "panel_mapping": "known_function",
+      "line": 295,
+      "element": "SeededReplaySpeed",
+      "field_or_event": "SeededReplaySpeed",
+      "events": [
+        "onChange"
+      ],
+      "bound_attributes": [],
+      "purpose": "No source-local purpose text",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-EEDED69DD724",
       "occurrence_ordinal": 1
     },
     {
@@ -40982,7 +42796,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 146,
+      "line": 296,
       "element": "div",
       "field_or_event": "className",
       "expression": "replay-strip",
@@ -41000,7 +42814,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 147,
+      "line": 297,
       "element": "Metric",
       "field_or_event": "value",
       "expression": "String(replay?.seed ?? seed)",
@@ -41018,7 +42832,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 148,
+      "line": 298,
       "element": "Metric",
       "field_or_event": "value",
       "expression": "replay?.state ?? \"pending\"",
@@ -41036,7 +42850,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 149,
+      "line": 299,
       "element": "Metric",
       "field_or_event": "value",
       "expression": "String(replay?.current_timestamp_ns ?? \"—\")",
@@ -41054,7 +42868,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 150,
+      "line": 300,
       "element": "Metric",
       "field_or_event": "value",
       "expression": "String(replay?.events?.length ?? 0)",
@@ -41072,7 +42886,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 152,
+      "line": 302,
       "element": "div",
       "field_or_event": "className",
       "expression": "event-list",
@@ -41090,7 +42904,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 153,
+      "line": 303,
       "element": "div",
       "field_or_event": "className",
       "expression": "event",
@@ -41108,7 +42922,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 153,
+      "line": 303,
       "element": "b",
       "field_or_event": "children",
       "expression": "event.sequence_number",
@@ -41126,7 +42940,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 153,
+      "line": 303,
       "element": "span",
       "field_or_event": "children",
       "expression": "event.symbol",
@@ -41144,7 +42958,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 153,
+      "line": 303,
       "element": "span",
       "field_or_event": "children",
       "expression": "String(event.payload.price)",
@@ -41162,7 +42976,7 @@
         "V04"
       ],
       "panel_mapping": "known_function",
-      "line": 153,
+      "line": 303,
       "element": "small",
       "field_or_event": "children",
       "expression": "event.watermark?.slice(0, 12)",
@@ -41170,6 +42984,230 @@
       "evidence_class": "source_occurrence_not_verified_business_function",
       "occurrence_id": "OCC-2CA7E303D89D",
       "occurrence_ordinal": 5
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx",
+      "function_name": "UnknownConnectionsB",
+      "panel_ids": [
+        "C03",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "V04",
+        "V08"
+      ],
+      "panel_mapping": "known_function",
+      "line": 93,
+      "element": "div",
+      "field_or_event": "className",
+      "expression": "od-extra-evidence",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-6DE2499498D8",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx",
+      "function_name": "UnknownConnectionsB",
+      "panel_ids": [
+        "C03",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "V04",
+        "V08"
+      ],
+      "panel_mapping": "known_function",
+      "line": 95,
+      "element": "div",
+      "field_or_event": "children",
+      "expression": "result&&<><p>{result.label} · research evidence only</p><Facts items={result.fields}/></>",
+      "purpose": "Source-rendered JSX expression",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-50761ADC13A5",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx",
+      "function_name": "UnknownConnectionsB",
+      "panel_ids": [
+        "C03",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "V04",
+        "V08"
+      ],
+      "panel_mapping": "known_function",
+      "line": 96,
+      "element": "div",
+      "field_or_event": "children",
+      "expression": "state===\"empty\"&&<p role=\"status\">No matching result returned for this selection.</p>",
+      "purpose": "Source-rendered JSX expression",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-4536E23C8D57",
+      "occurrence_ordinal": 2
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx",
+      "function_name": "UnknownConnectionsB",
+      "panel_ids": [
+        "C03",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "V04",
+        "V08"
+      ],
+      "panel_mapping": "known_function",
+      "line": 97,
+      "element": "div",
+      "field_or_event": "children",
+      "expression": "state===\"failed\"&&<p role=\"alert\">Connected evidence unavailable. Retry. Paper eligibility did not change.</p>",
+      "purpose": "Source-rendered JSX expression",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-9DB57AC6DBC0",
+      "occurrence_ordinal": 3
+    },
+    {
+      "kind": "interactive_control",
+      "relative_path": "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx",
+      "function_name": "UnknownConnectionsB",
+      "panel_ids": [
+        "C03",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "V04",
+        "V08"
+      ],
+      "panel_mapping": "known_function",
+      "line": 94,
+      "element": "button",
+      "field_or_event": "button",
+      "events": [
+        "onClick"
+      ],
+      "bound_attributes": [
+        {
+          "name": "disabled",
+          "expression": "state===\"loading\""
+        }
+      ],
+      "purpose": "No source-local purpose text",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-33EFF68A8C9B",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx",
+      "function_name": "UnknownConnectionsB",
+      "panel_ids": [
+        "C03",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "V04",
+        "V08"
+      ],
+      "panel_mapping": "known_function",
+      "line": 94,
+      "element": "button",
+      "field_or_event": "disabled",
+      "expression": "state===\"loading\"",
+      "purpose": "Source-bound JSX attribute",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-4311E9D909D0",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "rendered_output",
+      "relative_path": "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx",
+      "function_name": "UnknownConnectionsB",
+      "panel_ids": [
+        "C03",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "V04",
+        "V08"
+      ],
+      "panel_mapping": "known_function",
+      "line": 95,
+      "element": "p",
+      "field_or_event": "children",
+      "expression": "result.label",
+      "purpose": "· research evidence only",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-09EA608E2807",
+      "occurrence_ordinal": 4
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx",
+      "function_name": "UnknownConnectionsB",
+      "panel_ids": [
+        "C03",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "V04",
+        "V08"
+      ],
+      "panel_mapping": "known_function",
+      "line": 96,
+      "element": "p",
+      "field_or_event": "role",
+      "expression": "status",
+      "purpose": "No matching result returned for this selection.",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-ADBB0903B692",
+      "occurrence_ordinal": 1
+    },
+    {
+      "kind": "bound_attribute",
+      "relative_path": "apps/web/src/components/orb-integration/UnknownConnectionsB.tsx",
+      "function_name": "UnknownConnectionsB",
+      "panel_ids": [
+        "C03",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "V04",
+        "V08"
+      ],
+      "panel_mapping": "known_function",
+      "line": 97,
+      "element": "p",
+      "field_or_event": "role",
+      "expression": "alert",
+      "purpose": "Connected evidence unavailable. Retry. Paper eligibility did not change.",
+      "evidence_class": "source_occurrence_not_verified_business_function",
+      "occurrence_id": "OCC-50A712DB5B49",
+      "occurrence_ordinal": 2
     }
   ]
 }

@@ -27,7 +27,7 @@ const readers = (symbol:string,tf:string):Record<string,[string,()=>Promise<{dat
  R09:["Calibration · research only",()=>api.nineCandleCalibration(symbol,tf),"calibration_rows"],
  R10:["Runtime availability only · forecasts excluded",api.kronosStatus,"service_status mode selected_model research_only notes"],
  R11:["Application comparison · independent of the selected chart",api.twinCurrent,"symbol agreement_state arbiter_action conflict_reasons kronos_available trade_allowed"],
- R12:["Indicator cache · separate snapshot",()=>api.indicatorCacheStatus(symbol,tf),"symbol timeframe cache_status stored_count verified_count failed_count cache_size_bytes closed_candle_only"],
+ R12:["Indicator cache · separate snapshot",()=>api.indicatorCacheStatus(symbol,tf),"symbol timeframe cache_status stored_count verified_count failed_count cache_size_bytes closed_candle_only source_snapshot_id source_snapshot_hash future_bar_blocked"],
  V02:["Practice replay · independent session",api.replay,"session_id scenario_id state seed current_timestamp_ns"],
  V04:["Practice replay archive",api.replayArchive,"sessions"],
  V05:["Local vault status only · no secret displayed",api.aiCredentialStatus,"vault_locked vault_file_exists secret_key_configured live_trading_blocked"],
@@ -50,7 +50,12 @@ export function Evidence({id,symbol,tf}:{id:string,symbol:string,tf:string}) {
    const fields=id==="R09"?{calibration_bins:Array.isArray(d)?d:d.bins}:Array.isArray(d)?{[keys]:d.length}:pick(d,keys);
    if(id==="V04"&&Array.isArray(d))fields.archive=d.map(r=>pick(r,"session_id scenario_id seed state created_at event_count"));
    if(id==="V05"&&!Array.isArray(d)){fields.gemini_slots=d.gemini?.configured_slots;fields.grok_configured=d.grok?.configured}
-   if(id==="V07"&&!Array.isArray(d)){fields.nodes=d.nodes?.map((r:Row)=>pick(r,"id label type"));fields.edges=d.edges?.map((r:Row)=>pick(r,"from to label"));fields.node_count=d.nodes?.length??fields.node_count;fields.edge_count=d.edges?.length??fields.edge_count}
+   if(id==="V07"&&!Array.isArray(d)){fields.summary=d.summary;fields.nodes=d.nodes?.map((r:Row)=>pick(r,"id label type"));fields.edges=d.edges?.map((r:Row)=>pick(r,"from to label"));fields.node_count=d.nodes?.length??fields.node_count;fields.edge_count=d.edges?.length??fields.edge_count}
+   if(id==="V05"){fields.providers=["Gemini","Grok"]}
+   if(id==="C05"&&!Array.isArray(d)&&Array.isArray(d.hypotheses)){
+     fields.long_theses=d.hypotheses.filter((h:Row)=>h.direction==="LONG").map((h:Row)=>h.thesis_text);
+     fields.short_theses=d.hypotheses.filter((h:Row)=>h.direction==="SHORT").map((h:Row)=>h.thesis_text);
+   }
    set(fields);status(Object.values(fields).some(v=>v!=null)?"ready":"empty");
   }).catch(()=>{if(active)status("failed")}).finally(()=>clearTimeout(timeout));
   return ()=>{active=false;clearTimeout(timeout)};
