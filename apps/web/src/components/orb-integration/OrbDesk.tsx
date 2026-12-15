@@ -197,6 +197,7 @@ export default function OrbDesk(){
      setSubmitting(false);
    }
  }
+ const [chartView,setChartView]=useState("Split");
  const paper=<>
   <div className="od-line"><strong>{symbol} · {tf} · simulation only</strong><button disabled={busy} onClick={()=>void c.refresh()}>Refresh ledger</button></div>
   {ticket&&<Facts items={pick(ticket,"candidate_state final_band decision_time_ns guidance_id source_snapshot_hash proof_id proof_hash playbook_id entry_plan")}/>}
@@ -263,9 +264,18 @@ export default function OrbDesk(){
  <input placeholder="Filter symbols" aria-label="Filter saved candidates" value={query} onChange={e=>search(e.target.value)}/>
  {choices.filter(r=>r.symbol.toUpperCase().includes(query.trim().toUpperCase())).map((r,i)=><button key={i} disabled={busy} onClick={()=>{setDraft(r.symbol.toUpperCase());setText("");if(csvForm.current)csvForm.current.open=true}}>{r.symbol} · {r.state}</button>)}
  <p>Saved research only. No active feed or commodity support.</p></details></>,
- D03:source&&cutoff?<>{replay&&<p className="od-warn" role="status">{replay.playing?"Pause replay to run guidance.":replayBars<0?"No complete guidance candle yet.":"Run paper guidance for the last complete "+tf+" candle at this cursor. Chart settings reset on a new analysis."}</p>}
+ D03:<>
+ <div className="od-line" role="group" aria-label="Chart view">
+ {["Candles","Split","Order Flow"].map(view=><button type="button" key={view} aria-pressed={chartView===view} onClick={()=>setChartView(view)}>{view}</button>)}
+ {chartView!=="Candles"&&<small>ES demo only · independent data and replay</small>}
+ </div>
+ <div className={chartView==="Split"?"od-chart-pair":""}>
+ <div hidden={chartView==="Order Flow"} style={{minWidth:0}}>{source&&cutoff?<>{replay&&<p className="od-warn" role="status">{replay.playing?"Pause replay to run guidance.":replayBars<0?"No complete guidance candle yet.":"Run paper guidance for the last complete "+tf+" candle at this cursor. Chart settings reset on a new analysis."}</p>}
  <DeskChart key={symbol+cutoff} identity={c.sourcePayloadHash??String(cutoff)} locked={c.phase==="recording"||c.phase==="observing"}
- onInterval={chartTF} replay={replay} onCursor={point=>{moveReplay(point);dialog.current?.close()}} source={source} cutoff={cutoff} build={build} ticket={ticket} prior={prior} cpr={cpr} vwap={vwap?.value} tf={tf}/></>:<p>{busy?"Loading closed bars…":"Run paper guidance to view the selected session. No sample candles are shown."}</p>,
+ onInterval={chartTF} replay={replay} onCursor={point=>{moveReplay(point);dialog.current?.close()}} source={source} cutoff={cutoff} build={build} ticket={ticket} prior={prior} cpr={cpr} vwap={vwap?.value} tf={tf}/></>:<p>{busy?"Loading closed bars…":"Run paper guidance to view the selected session. No sample candles are shown."}</p>}</div>
+ <div hidden={chartView==="Candles"} style={{minWidth:0}}>
+ <iframe title="Quantum Order Flow demo" sandbox="allow-scripts" allowFullScreen loading="lazy" src="/quantum-order-flow.html" style={{display:"block",width:"100%",height:"clamp(620px,78vh,950px)",border:0}}/>
+ </div></div></>,
  D04:guidance?<><Facts items={{...pick(guidance,"final_band next_action"),"Decision time":cutoff?timeIST(cutoff):null}}/><strong>Blockers</strong><Lines list={blockers}/><details><summary className="od-warn">Warnings · {guidance.warnings?.length??0}</summary><Lines list={guidance.warnings}/></details><details><summary>Decision checks and engine receipts</summary><Facts items={pick(guidance,"evidence_votes engine_receipts engines_run engines_skipped safety_gate")}/></details><p>MOCK paper guidance. AFRE is separate.</p></>:<p>No current paper guidance. Recording is disabled.</p>,
  D05:guidance?<><strong>Support</strong><Lines list={guidance.reason_for}/><strong>Opposition</strong><Lines list={guidance.reason_against}/><Facts items={pick(guidance,"entry_plan risk_summary memory_summary")}/></>:<p>Run guidance for the decision brief.</p>,
  D06:<><Facts items={{...pick(risk,"system_mode kill_switch_state data_quality_score point_in_time_passed liquidity_grade paper_entry_authority orb_playbook_active orb_snapshot_identity_match"),"Current ticket already recorded":ticket?recorded:null}}/><Evidence id="D06" symbol={symbol} tf={tf}/></>,

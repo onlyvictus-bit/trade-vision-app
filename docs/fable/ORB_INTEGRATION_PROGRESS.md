@@ -51,3 +51,7 @@ Historical date picker, Bollinger, structure overlays, ATR series, retest labels
 ## Next task
 
 Trace the non-finite si_fmfm300 output in the existing vendor adapter for the 800-row RELIANCE replay. Verify whether the invalid element is an expected warm-up gap or a calculation defect before changing any formula. Repeat the cold and warm indicator checks.
+
+## D03 second screen · 16 December 2026
+
+Approved frontend-only copy of quantum-order-flow-source-0.3.1.zip, quantum-order-flow-v3/standalone.html into apps/web/public/quantum-order-flow.html. SHA256 5fc72827cd43350821885b7784684cc87b280a26d8f76f1e4557ec8c492079b0. Split by default, stacked on narrow layouts. Independent simulated ES data, no sync or backend integration.

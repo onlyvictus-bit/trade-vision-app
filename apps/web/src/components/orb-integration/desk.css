@@ -77,3 +77,12 @@
 .od .desk-panel:has([data-status=AMBER]){border-left:3px solid #edb75d}.od .desk-panel:has([data-status=RED]){border-left:3px solid #ef7777}
 
 .od .toolbar,.od .replay-strip{display:flex;flex-wrap:wrap;gap:6px}.od .event-list,.od .capability-table,.od .replay-strip{overflow:auto;max-height:320px}.od .panel{max-width:100%;overflow:auto}
+
+#D03 .od-chart-pair{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,550px),1fr))}
+#D03 button[aria-pressed="true"]{border-color:#26c8db;color:#79ecff;background:#103440}
+
+.od-three:has(.od-chart-pair){grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))!important}
+.od-three>#D03:has(.od-chart-pair){grid-column:1/-1;grid-row:1}
+.od-three:has(.od-chart-pair)>.od-stack{grid-column:2/-1}
+@media(max-width:1050px){.od-three:has(.od-chart-pair){grid-template-columns:minmax(0,1fr)!important}.od-three:has(.od-chart-pair)>.od-stack{grid-column:1}}
+
