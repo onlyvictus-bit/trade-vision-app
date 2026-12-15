@@ -242,7 +242,10 @@ def compute_real_indicator_outputs_with_telemetry(
             continue
 
         cached = _get_cached_indicator(cache_key)
-        if cached is not None:
+        # Same candles can belong to a different decision or timeframe.
+        if (cached is not None
+                and cached["evidence"].get("source_snapshot_hash") == source_snapshot_hash
+                and cached["evidence"].get("source_timeframe") == source_timeframe):
             payload = deepcopy(cached["payload"])
             status = str(cached["status"])
             error = cached.get("error")
@@ -318,8 +321,19 @@ def compute_real_indicator_outputs_with_telemetry(
                 f"{PER_INDICATOR_LATENCY_WARN_MS:.0f} ms warning threshold."
             )
 
+        # Keep strict JSON evidence. A non-finite vendor result must not
+        # prevent the rest of this snapshot from being accounted for.
+        output_hash = None
         if status in {"computed", "slow_warn"}:
-            outputs[indicator_id] = payload
+            try:
+                output_hash = _stable_hash(payload)
+            except (TypeError, ValueError, OverflowError) as exc:
+                payload = None
+                status, canonical_status = "error", "ERROR"
+                reason_code = "CALCULATION_ERROR"
+                error = reason = f"Invalid indicator output: {type(exc).__name__}: {exc}"
+            else:
+                outputs[indicator_id] = payload
 
         evidence = _make_evidence(
             indicator_id=indicator_id,
@@ -329,6 +343,7 @@ def compute_real_indicator_outputs_with_telemetry(
             reason_code=reason_code,
             reason=reason,
             warmup_complete=warmup_complete,
+            output_hash=output_hash,
             source_window_hash=candle_hash,
             source_snapshot_hash=source_snapshot_hash,
             source_timeframe=source_timeframe,
@@ -573,11 +588,13 @@ def _make_evidence(
     source_timeframe: str | None,
     sample_size: int,
     parameter_hash: str,
+    output_hash: str | None = None,
 ) -> dict[str, object]:
     normalized = _normalize_payload(payload)
     output_present = canonical_status == "COMPUTED" and payload not in ({}, [], None)
     quality = _quality_for_status(canonical_status, reason_code)
-    output_hash = _stable_hash(payload) if output_present else None
+    if output_present and output_hash is None:
+        output_hash = _stable_hash(payload)
     deterministic = {
         "indicator_id": indicator_id,
         "family": metadata.family,

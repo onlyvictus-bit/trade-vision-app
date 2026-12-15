@@ -1,0 +1,11 @@
+# ORB Trading Desk publication - 15 December 2026
+
+The owner requested publication of all ORB changes to main. This checkpoint supersedes the local-only status in the earlier recovery notes. The base is a447c1b93181723daae2e9054dd5c69e9d31cb62. The 97 files from the verified overlay 4140a9c25abc9ad0 cover the preserved design, all 37 topics, paper integration, source audit, Stock App chart adapter, replay, indicator repairs, tests and evidence. The launchers now resolve this checkout directly. Selected line endings are pinned so Git for Windows with core.autocrlf=true can reproduce the recorded byte hashes.
+
+## Use the existing Windows installation
+
+From the repository root run `.\scripts\orb-local\Start-Chart.ps1` in PowerShell. This checks both chart assets and invokes Start-ORB.ps1 for the API and web app. The launcher was checked against the running local services in MOCK mode. Open http://127.0.0.1:5197/#orb and select Saved history, 800 rows, Run paper guidance. A clean checkout alone does not supply the following local prerequisites.
+
+- Existing web dependencies and compiled contracts, the API environment under D:/TrendForge/.venv and the Stock App under D:/Projects/trading-platforms/stock-app including its Python environment, server.py, static files and indicator modules. Some calculation helpers also resolve libraries under D:/Projects/test1. See scripts/stock_chart_engine.py, stock_chart_patterns.py and stock_chart_empty.py.
+- A sibling integration-runtime directory with the original lwc420.js and tw3417.js assets matching the SHA-256 values in Start-Chart.ps1 and authorized historical data in desk-paper. Keep local databases, private history, environment files, logs and credentials outside Git. Local outputs paths in prior documents refer to the original workspace.
+- The saved [chart tests](orb-integration/ORB_CHART_TESTS.json) cover 124 selectable entries and 119 nonempty results on the RELIANCE sample. Five had no event on that sample. The other two entries require TA-Lib or remain policy blocked. See the [indicator inventory](orb-integration/ORB_CHART_INDICATORS.csv) and [guidance results](orb-integration/ORB_INDICATORS.csv). These are historical paper checks. This change does not deploy a service or authorize live orders.

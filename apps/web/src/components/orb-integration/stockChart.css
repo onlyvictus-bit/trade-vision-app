@@ -1,0 +1,10 @@
+.od .stock-frame{background:#0f1117;border:1px solid #283246;border-radius:6px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.od .stock-frame.is-max{position:fixed;inset:0;height:100dvh;z-index:10000;border:0;border-radius:0}
+.od .stock-body{position:relative;height:clamp(480px,62vh,710px)}
+.od .stock-frame.is-max .stock-body{flex:1;min-height:0}
+.od .stock-body iframe{display:block;width:100%;height:100%;border:0}
+.od .stock-body p{position:absolute;inset:38% 15% auto;text-align:center;color:#ffca79}
+.od .stock-actions{padding:6px;gap:4px}
+.od .stock-actions button{font-size:11px;padding:5px 7px}
+.od .stock-frame>small{padding:6px 9px;background:#151922;color:#bbc8e2}
+@media(max-width:600px){.od .stock-body{height:550px}.od .stock-frame.is-max .stock-actions{max-height:21vh;overflow:auto}}

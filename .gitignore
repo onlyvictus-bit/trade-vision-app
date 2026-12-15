@@ -32,3 +32,5 @@ tmp_*.out
 tmp_*.err
 api-*.log
 web-*.log
+
+/apps/web/.vite-orb/

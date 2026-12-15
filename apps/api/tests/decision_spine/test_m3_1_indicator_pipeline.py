@@ -255,3 +255,53 @@ def test_m31d_012_canonical_evidence_is_bounded(monkeypatch):
     assert len(encoded.encode("utf-8")) < 4096
     assert "values" not in evidence
     assert "signals" not in evidence
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), -float("inf")])
+def test_invalid_nested_result_only_withholds_affected_indicator(monkeypatch, bad):
+    _patch_compute(monkeypatch, {"si_fmfm300": {"signals": [{"price": bad}]},
+                                 "si_rsi_div": {"value": 52.4}})
+    for _ in range(2):
+        outputs, rows = compute_real_indicator_outputs_with_telemetry(
+            _candles(), ["si_fmfm300", "si_rsi_div"], source_snapshot_hash="a"*64, source_timeframe="5m"
+        )
+        assert outputs == {"si_rsi_div": {"value": 52.4}}
+        assert rows[0]["canonical_status"] == "ERROR"
+        assert rows[0]["evidence"]["value"] is None
+        assert rows[0]["evidence"]["may_execute"] is False
+        assert rows[1]["canonical_status"] == "COMPUTED"
+        assert build_indicator_evidence_summary(rows)["accounted_count"] == 2
+        json.dumps([outputs, rows], allow_nan=False)
+
+
+def test_fmfm300_early_pivot_without_atr_is_omitted_not_serialized_as_nan():
+    """A confirmed pivot can predate the 14-bar ATR used for its zone width."""
+    from app.vendor.stock_app.shared.indicators.self_indc import fmfm300_indicator
+
+    candles = []
+    for index in range(42):
+        # The valley at index 10 is confirmed by the 9-bar pivot window while
+        # ATR is still warming up.  Later bars give FMFM300 a normal payload.
+        low = 90.0 + abs(index - 10)
+        candles.append({
+            "Open": low + 1.0,
+            "High": low + 2.0,
+            "Low": low,
+            "Close": low + 1.5,
+            "Volume": 100_000.0,
+        })
+    import pandas as pd
+
+    payload = fmfm300_indicator(pd.DataFrame(candles))
+    json.dumps(payload, allow_nan=False)
+    assert all(zone["start_index"] != 10 for zone in payload["zones"])
+
+
+def test_same_window_cannot_reuse_wrong_evidence_identity(monkeypatch):
+    _patch_compute(monkeypatch, {"si_rsi_div": {"value": 52.4}})
+    for ident, tf in [("a", "5m"), ("b", "5m"), ("b", "15m")]:
+        _, rows = compute_real_indicator_outputs_with_telemetry(
+            _candles(), ["si_rsi_div"], source_snapshot_hash=ident*64, source_timeframe=tf
+        )
+        assert rows[0]["evidence"]["source_snapshot_hash"] == ident*64
+        assert rows[0]["evidence"]["source_timeframe"] == tf

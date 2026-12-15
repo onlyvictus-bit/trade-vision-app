@@ -1,0 +1,533 @@
+{
+  "historical_scope": "Pre-wiring source review, superseded by ORB_FEATURE_REGISTRY.json and ORB_VERIFICATION_RESULTS.json for current connections and runtime results.",
+  "schema_version": "1.0.0",
+  "review_scope": "Focused reconciliation of R01-R12 against the current integrated desk, approved sample source, API client, and backend source. This does not rerun research jobs or inspect every repository module.",
+  "source_revision": "a447c1b93181723daae2e9054dd5c69e9d31cb62 plus the current local integration worktree",
+  "status_policy": "No item is green in this review. A route or source function is not runtime proof. All API capabilities below are MOCK/simulated or research-only where source declares that state.",
+  "records": [
+    {
+      "review_id": "RR-R01",
+      "panel_id": "R01",
+      "title": "Timing and confirmation research lab",
+      "registry_status_at_review": "AMBER",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "TimingLab",
+        "shows": "fixture timing matrix, cell inspector, verdict and research-only presentation."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+        "symbol": "content.R01",
+        "reused_component": "apps/web/src/components/orb-integration/SharedLabs.tsx::TimingLab",
+        "shows": "symbol/date inputs, submit, polling progress, result leaderboard, failure state and CSV link."
+      },
+      "backend": {
+        "state": "traced_not_runtime_verified",
+        "routes": [
+          {
+            "method": "POST",
+            "route": "/api/v1/orb/timing-research",
+            "handler": "apps/api/app/main.py::orb_timing_research_submit",
+            "service": "apps/api/app/orb/timing_research.py::submit_timing_research, run_timing_research_job"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/orb/timing-research/jobs/{job_id}",
+            "handler": "apps/api/app/main.py::orb_timing_research_status",
+            "service": "apps/api/app/orb/timing_research.py::get_timing_research_job"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/orb/timing-research/runs/{run_id}/export.csv",
+            "handler": "apps/api/app/main.py::orb_timing_research_export",
+            "service": "apps/api/app/orb/timing_research.py::export_csv_bytes"
+          }
+        ],
+        "client_symbols": [
+          "apps/web/src/api/client.ts::orbTimingSubmit",
+          "orbTimingJob",
+          "orbTimingExportUrl"
+        ]
+      },
+      "gaps": [
+        "Research is independent of the selected desk CSV and active playbook.",
+        "No fresh completed-job, empty-history, failed-job, or cancellation/resume observation is recorded by this review."
+      ],
+      "reuse_limitations": "SharedLabs polling is bounded but only exposes completed/failed; it must not be treated as an execution authority.",
+      "next_test": "Submit a known saved-history job, observe completion and CSV fields, then separately observe unavailable-history and failed-job recovery.",
+      "evidence": [
+        "SharedLabs.tsx::runTimingResearch",
+        "main.py::orb_timing_research_submit",
+        "orb/timing_research.py::run_timing_research_job"
+      ],
+      "review_status": "AMBER"
+    },
+    {
+      "review_id": "RR-R02",
+      "panel_id": "R02",
+      "title": "Adaptive ORB — 18 named assessments",
+      "registry_status_at_review": "BLUE",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "VariantLibrary",
+        "shows": "named assessment catalogue, missing inputs and paper eligibility labels; it explicitly says the catalogue is not 18 approved strategies."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+        "symbol": "pending.R02",
+        "shows": "an explicit restriction message: adaptive assessments remain separate from Classic ORB and no adaptive permission or promotion is enabled."
+      },
+      "backend": {
+        "state": "implementation_source_exists_route_unknown_for_desk",
+        "files": [
+          "apps/api/app/orb/adaptive/integration.py::load_controller",
+          "apps/api/app/orb/adaptive/integration.py::mount",
+          "apps/api/app/orb/core.py::build_adaptive_orb_decision",
+          "apps/api/app/orb/discovery.py::run_adaptive_orb_discovery",
+          "apps/api/app/orb/proof.py::run_adaptive_orb_proof"
+        ],
+        "route": "Unknown: no focused current desk client route was found in this reconciliation."
+      },
+      "gaps": [
+        "The current desk deliberately excludes adaptive authority.",
+        "No individual assessment contract or Classic-versus-adaptive policy hand-off is mapped."
+      ],
+      "reuse_limitations": "Do not reuse an adaptive CONFIRMED state as Classic paper-trade permission; adaptive integration is policy-separated and defaults must remain fail-closed.",
+      "next_test": "Before any display connection, trace one assessment input/output contract and prove that a confirmed adaptive assessment cannot enable the Classic record control.",
+      "evidence": [
+        "research-zone.tsx::VariantLibrary",
+        "OrbDesk.tsx::pending.R02",
+        "orb/adaptive/integration.py::ExclusivePaperBoundary"
+      ],
+      "review_status": "BLUE"
+    },
+    {
+      "review_id": "RR-R03",
+      "panel_id": "R03",
+      "title": "Archived decision-rule registry",
+      "registry_status_at_review": "GREY",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "VariantLibrary",
+        "data": "apps/web/src/components/orb-design/lib/research.ts::RULES",
+        "shows": "search/filterable archived-rule rows and an active-state warning."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+        "symbol": "pending.R03",
+        "shows": "design-reference notice; no version-matched rule registry is attached to the decision."
+      },
+      "backend": {
+        "state": "unknown",
+        "route": "Unknown",
+        "service": "Unknown: no current API client symbol or route was identified for this archived sample registry."
+      },
+      "gaps": [
+        "The sample's 50 archived rows are not mapped to a persisted version/hash.",
+        "There is no direct desk display or proof that an archived threshold is inactive."
+      ],
+      "reuse_limitations": "Archived values are research/document references only. They must not silently become entry, stop, quantity, or approval rules.",
+      "next_test": "Choose one archive row, identify its source document/version, and assert that changing or displaying it cannot alter a current guidance ticket.",
+      "evidence": [
+        "research-zone.tsx::VariantLibrary",
+        "lib/research.ts::RULES",
+        "OrbDesk.tsx::pending.R03"
+      ],
+      "review_status": "GREY"
+    },
+    {
+      "review_id": "RR-R04",
+      "panel_id": "R04",
+      "title": "Saved runs, export and failed ideas",
+      "registry_status_at_review": "AMBER",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "VariantLibrary",
+        "data": "apps/web/src/components/orb-design/lib/research.ts::SAVED_RUNS",
+        "shows": "fixture run list, retained negative findings and an explicitly disabled export control."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/DeskEvidence.tsx",
+        "symbol": "Runs",
+        "shows": "latest 25 server runs, refresh, empty/error text, selected run fields and export URL."
+      },
+      "backend": {
+        "state": "traced_not_runtime_verified",
+        "routes": [
+          {
+            "method": "GET",
+            "route": "/api/v1/orb/timing-research/runs",
+            "handler": "apps/api/app/main.py::orb_timing_research_runs",
+            "service": "apps/api/app/storage.py::list_orb_timing_runs"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/orb/timing-research/runs/{run_id}/export.csv",
+            "handler": "apps/api/app/main.py::orb_timing_research_export",
+            "service": "apps/api/app/orb/timing_research.py::export_csv_bytes"
+          }
+        ],
+        "client_symbols": [
+          "apps/web/src/api/client.ts::orbTimingRuns",
+          "orbTimingExportUrl"
+        ]
+      },
+      "gaps": [
+        "The integrated display does not currently show failed-idea fields beyond whatever the returned run contains.",
+        "No export content/disposition or empty/error run-list observation is saved here."
+      ],
+      "reuse_limitations": "A CSV link is only a download path; it does not prove the run is reproducible or eligible for a playbook.",
+      "next_test": "Verify an empty list, a populated run, a failed-symbol run, and exported CSV columns against the selected run ID.",
+      "evidence": [
+        "DeskEvidence.tsx::Runs",
+        "main.py::orb_timing_research_runs",
+        "main.py::orb_timing_research_export"
+      ],
+      "review_status": "AMBER"
+    },
+    {
+      "review_id": "RR-R05",
+      "panel_id": "R05",
+      "title": "Frozen playbook and parameters",
+      "registry_status_at_review": "AMBER",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "PlaybookPanel",
+        "shows": "fixture playbook identity, parameters, invalidation and proof framing."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+        "symbol": "content.R05",
+        "shows": "current matching server playbooks or a no-match/failure state."
+      },
+      "backend": {
+        "state": "traced_not_runtime_verified",
+        "routes": [
+          {
+            "method": "GET",
+            "route": "/api/v1/orb/playbooks",
+            "handler": "apps/api/app/main.py::orb_playbooks",
+            "service": "apps/api/app/orb/proof.py::list_orb_playbooks"
+          }
+        ],
+        "client_symbols": [
+          "apps/web/src/api/client.ts::orbPlaybooks",
+          "apps/web/src/components/orb-integration/useOrbConnection.ts::refresh playbooks read"
+        ]
+      },
+      "gaps": [
+        "No fresh response proves the returned config/proof hash belongs to the selected guidance snapshot.",
+        "Promotion remains a separate POST route and is not exposed by this desk."
+      ],
+      "reuse_limitations": "A listed research-only playbook is not sufficient for a paper record; the current ticket/server eligibility controls the decision.",
+      "next_test": "Load both matching and no-playbook symbols/timeframes, then compare a selected playbook config/proof hash to a returned guidance ticket.",
+      "evidence": [
+        "OrbDesk.tsx::content.R05",
+        "main.py::orb_playbooks",
+        "orb/proof.py::list_orb_playbooks"
+      ],
+      "review_status": "AMBER"
+    },
+    {
+      "review_id": "RR-R06",
+      "panel_id": "R06",
+      "title": "Discovery and proof",
+      "registry_status_at_review": "AMBER",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "ProofPanel",
+        "shows": "fixture chronological folds, retained ablations, proof labels and research-only caveats."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+        "symbol": "content.R06",
+        "shows": "proof fields from the current guidance ticket or a missing-proof blocker."
+      },
+      "backend": {
+        "state": "partially_traced",
+        "display_route": {
+          "method": "GET",
+          "route": "/api/v1/paper-guidance/orb-tickets",
+          "handler": "apps/api/app/main.py::paper_guidance_orb_tickets",
+          "service": "apps/api/app/behavior/orb_guidance.py::list_guidance_tickets"
+        },
+        "research_routes_not_wired_to_desk": [
+          {
+            "method": "POST",
+            "route": "/api/v1/orb/discover",
+            "handler": "apps/api/app/main.py::orb_discover",
+            "service": "apps/api/app/orb/discovery.py::submit_orb_discovery, run_orb_discovery_job"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/orb/prove",
+            "handler": "apps/api/app/main.py::orb_prove",
+            "service": "apps/api/app/orb/proof.py::run_orb_proof"
+          }
+        ]
+      },
+      "gaps": [
+        "The desk displays ticket proof references, not fold-level proof results.",
+        "No current desk client control for discovery/proof was found."
+      ],
+      "reuse_limitations": "Proof IDs/hashes are evidence references; they do not substitute for inspecting the proof report or permit adaptive policy promotion.",
+      "next_test": "For a ticket with proof fields, fetch/retain the corresponding proof artifact and confirm missing proof prevents recording; separately exercise discover/prove only in a research-safe test scope.",
+      "evidence": [
+        "OrbDesk.tsx::content.R06",
+        "main.py::paper_guidance_orb_tickets",
+        "main.py::orb_discover",
+        "main.py::orb_prove"
+      ],
+      "review_status": "AMBER"
+    },
+    {
+      "review_id": "RR-R07",
+      "panel_id": "R07",
+      "title": "Historical analogs and memory",
+      "registry_status_at_review": "AMBER",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "AnalogsPanel",
+        "data": "apps/web/src/components/orb-design/lib/research.ts::ANALOGS",
+        "shows": "fixture comparable cases, mismatches, similarity labels and a context-only warning."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/DeskEvidence.tsx",
+        "symbol": "Evidence readers.R07",
+        "shows": "on-demand path-analogs summary, explicitly labelled as a separate research query."
+      },
+      "backend": {
+        "state": "traced_not_runtime_verified",
+        "routes": [
+          {
+            "method": "GET",
+            "route": "/api/v1/behavior/9c-dna/path-analogs/{symbol}",
+            "handler": "apps/api/app/main.py::behavior_nine_candle_path_analogs",
+            "service": "apps/api/app/behavior/nine_candle_history.py::build_path_analog_report"
+          }
+        ],
+        "client_symbols": [
+          "apps/web/src/api/client.ts::nineCandlePathAnalogs"
+        ]
+      },
+      "gaps": [
+        "The evidence query is independent of the selected chart snapshot.",
+        "No returned analog identity, cutoff, or failure-case rendering has been observed by this review."
+      ],
+      "reuse_limitations": "Similarity is context, not a probability or permission to trade; sample analogs cannot be shown as current server results.",
+      "next_test": "Load evidence for a known symbol/timeframe, assert returned history source/cutoff is visible, then test empty/no-match and failed requests.",
+      "evidence": [
+        "DeskEvidence.tsx::readers.R07",
+        "main.py::behavior_nine_candle_path_analogs",
+        "behavior/nine_candle_history.py::build_path_analog_report"
+      ],
+      "review_status": "AMBER"
+    },
+    {
+      "review_id": "RR-R08",
+      "panel_id": "R08",
+      "title": "Advisors (review evidence)",
+      "registry_status_at_review": "BLUE",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "AdvisorsMlPanel",
+        "data": "apps/web/src/components/orb-design/lib/research.ts::ADVISORS",
+        "shows": "source-identified fixture advisor states and the statement that no provider request or credentials exist in the prototype."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/OrbDesk.tsx",
+        "symbol": "pending.R08",
+        "shows": "advisor evidence unavailable; no external AI call is made."
+      },
+      "backend": {
+        "state": "intentionally_not_connected",
+        "route": "Unknown for this panel: no advisor route is reused by the current desk.",
+        "service": "Unknown for a permitted desk integration."
+      },
+      "gaps": [
+        "No provider/model/input identity/timestamp response is attached to this snapshot.",
+        "External-AI consultation is outside the current approved local integration scope."
+      ],
+      "reuse_limitations": "Mock or cached advisor text must never appear as an independent vote or authorization.",
+      "next_test": "Do not call a provider. First verify the UI stays explicit about unavailable evidence and cannot change a paper-record eligibility decision.",
+      "evidence": [
+        "research-zone.tsx::AdvisorsMlPanel",
+        "OrbDesk.tsx::pending.R08"
+      ],
+      "review_status": "BLUE"
+    },
+    {
+      "review_id": "RR-R09",
+      "panel_id": "R09",
+      "title": "Optional calibrated ML",
+      "registry_status_at_review": "AMBER",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "AdvisorsMlPanel",
+        "data": "apps/web/src/components/orb-design/lib/research.ts::ML_PANEL",
+        "shows": "fixture model/version, promotion, calibration, drift and OOD fields with a non-promoted state."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/DeskEvidence.tsx",
+        "symbol": "Evidence readers.R09",
+        "shows": "on-demand calibration bins labelled research only."
+      },
+      "backend": {
+        "state": "traced_not_runtime_verified",
+        "routes": [
+          {
+            "method": "GET",
+            "route": "/api/v1/behavior/9c-dna/calibration",
+            "handler": "apps/api/app/main.py::behavior_nine_candle_calibration",
+            "service": "apps/api/app/behavior/nine_candle_hybrid.py::build_calibration_bins_for"
+          }
+        ],
+        "client_symbols": [
+          "apps/web/src/api/client.ts::nineCandleCalibration"
+        ]
+      },
+      "gaps": [
+        "The calibration response is not bound to the selected ORB guidance ticket.",
+        "No current panel shows a promotion guard or validates the bins at runtime."
+      ],
+      "reuse_limitations": "Calibration bins are research evidence; they cannot override D6, a no-trade gate, risk, or paper eligibility.",
+      "next_test": "Load calibration for a supported symbol/timeframe and verify array/object response handling, empty bins, and that no value changes the paper action.",
+      "evidence": [
+        "DeskEvidence.tsx::readers.R09",
+        "main.py::behavior_nine_candle_calibration",
+        "behavior/nine_candle_hybrid.py::build_calibration_bins_for"
+      ],
+      "review_status": "AMBER"
+    },
+    {
+      "review_id": "RR-R10",
+      "panel_id": "R10",
+      "title": "Kronos forecast engine",
+      "registry_status_at_review": "AMBER",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "KronosPanel",
+        "data": "apps/web/src/components/orb-design/lib/parity.ts::KRONOS",
+        "shows": "fixture availability/input guard/uncertainty and the research-only, cannot-execute constraint."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/DeskEvidence.tsx",
+        "symbol": "Evidence readers.R10",
+        "shows": "on-demand runtime availability only; forecast fields are intentionally excluded."
+      },
+      "backend": {
+        "state": "traced_not_runtime_verified",
+        "routes": [
+          {
+            "method": "GET",
+            "route": "/api/v1/kronos/status",
+            "handler": "apps/api/app/main.py::kronos_status",
+            "service": "apps/api/app/behavior/kronos_proxy.py::build_kronos_status"
+          }
+        ],
+        "client_symbols": [
+          "apps/web/src/api/client.ts::kronosStatus"
+        ]
+      },
+      "gaps": [
+        "Status is independent of the selected candle snapshot.",
+        "No current desk field consumes a forecast path, and no runtime observation is saved here."
+      ],
+      "reuse_limitations": "Kronos is a research prior. It cannot execute orders, override no-trade, or override risk; a status response does not make it decision authority.",
+      "next_test": "Load availability, then simulate/observe unavailable status and verify that D04 and paper-record controls remain unchanged.",
+      "evidence": [
+        "DeskEvidence.tsx::readers.R10",
+        "main.py::kronos_status",
+        "behavior/kronos_proxy.py::build_kronos_status"
+      ],
+      "review_status": "AMBER"
+    },
+    {
+      "review_id": "RR-R11",
+      "panel_id": "R11",
+      "title": "Twin machine arbiter",
+      "registry_status_at_review": "AMBER",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "TwinPanel",
+        "data": "apps/web/src/components/orb-design/lib/parity.ts::TWIN",
+        "shows": "fixture behavior/Kronos comparison, conflict evidence and the statement that agreement is not permission."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/DeskEvidence.tsx",
+        "symbol": "Evidence readers.R11",
+        "shows": "on-demand application comparison, explicitly independent of the selected chart."
+      },
+      "backend": {
+        "state": "traced_not_runtime_verified",
+        "routes": [
+          {
+            "method": "GET",
+            "route": "/api/v1/twin/current",
+            "handler": "apps/api/app/main.py::twin_current",
+            "service": "apps/api/app/main.py::_build_current_twin; apps/api/app/behavior/twin_arbiter.py::build_twin_engine_comparison"
+          }
+        ],
+        "client_symbols": [
+          "apps/web/src/api/client.ts::twinCurrent"
+        ]
+      },
+      "gaps": [
+        "The current route defaults to an application comparison, not the desk snapshot.",
+        "No disagreement/expiry/failure observation is retained in this review."
+      ],
+      "reuse_limitations": "Twin agreement cannot upgrade an unsafe setup or override final D6 band, no-trade, risk, or order-path guard.",
+      "next_test": "Load the route, verify the displayed symbol/context limitation, and exercise an unavailable/disagreement response while confirming no paper action becomes enabled.",
+      "evidence": [
+        "DeskEvidence.tsx::readers.R11",
+        "main.py::twin_current",
+        "main.py::_build_current_twin",
+        "behavior/twin_arbiter.py::build_twin_engine_comparison"
+      ],
+      "review_status": "AMBER"
+    },
+    {
+      "review_id": "RR-R12",
+      "panel_id": "R12",
+      "title": "Indicator reliability and cache",
+      "registry_status_at_review": "AMBER",
+      "sample": {
+        "path": "apps/web/src/components/orb-design/research-zone.tsx",
+        "symbol": "IndicatorReliabilityPanel",
+        "data": "apps/web/src/components/orb-design/lib/parity.ts::INDICATOR_RELIABILITY, INDICATOR_CACHE",
+        "shows": "fixture reliability/cache rows, result status and explicit absence of working backend-write controls."
+      },
+      "integrated_frontend": {
+        "path": "apps/web/src/components/orb-integration/DeskEvidence.tsx",
+        "symbol": "Evidence readers.R12",
+        "shows": "on-demand indicator-cache summary for a separate snapshot."
+      },
+      "backend": {
+        "state": "traced_not_runtime_verified",
+        "routes": [
+          {
+            "method": "GET",
+            "route": "/api/v1/behavior/indicator-cache/status/{symbol}",
+            "handler": "apps/api/app/main.py::behavior_indicator_cache_status",
+            "service": "apps/api/app/behavior/indicator_result_cache.py::indicator_cache_status"
+          }
+        ],
+        "client_symbols": [
+          "apps/web/src/api/client.ts::indicatorCacheStatus"
+        ]
+      },
+      "gaps": [
+        "The status response is separate from the selected guidance snapshot.",
+        "Cache save/recompute/delete routes exist but are deliberately not exposed by this desk and have not been reviewed here."
+      ],
+      "reuse_limitations": "Indicator reliability/cache is display/research information. It must not approve trades, bypass manifest/hash checks, or enable probability without independent validation.",
+      "next_test": "Load a status for a known symbol/timeframe, assert closed-candle-only fields, then test unavailable/stale/empty status without adding write controls.",
+      "evidence": [
+        "DeskEvidence.tsx::readers.R12",
+        "main.py::behavior_indicator_cache_status",
+        "behavior/indicator_result_cache.py::indicator_cache_status"
+      ],
+      "review_status": "AMBER"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "historical_scope": "Pre-wiring source review, superseded by ORB_FEATURE_REGISTRY.json and ORB_VERIFICATION_RESULTS.json for current connections and runtime results.",
+  "review_id": "orb-desk-context-chart-reconciliation.v1",
+  "scope": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "D03"
+  ],
+  "review_basis": "Focused source review only. This file does not assert a runtime response or change any desk contract.",
+  "features": {
+    "ORB-DESK-C01-INSTRUMENT-SESSION-IDENTITY": {
+      "topic": "C01 Instrument, contract, and session identity",
+      "status": "partial_connected",
+      "reason": "The selected import exposes symbol, source timeframe, bars, data quality and point-in-time data. The desk labels NSE/IST and historical input, but does not verify an instrument master, exchange contract, holiday calendar, or session calendar.",
+      "source_paths": [
+        "apps/web/src/components/orb-integration/useOrbConnection.ts",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx",
+        "apps/api/app/models.py"
+      ],
+      "symbols": [
+        "RELIANCE",
+        "user-declared CSV symbol"
+      ],
+      "route": "GET /api/v1/behavior/data/local/reliance-1m/preview (RELIANCE only); POST /api/v1/behavior/data/import/ohlcv (user CSV)",
+      "recommended_reuse": "Keep the current imported-series identity, `dataQuality`, source hash and point-in-time fields as the desk source of truth. Keep contract/calendar text visibly pending.",
+      "limits": [
+        "The CSV symbol is declared by the user and is not independently verified.",
+        "No instrument-master or holiday-calendar API was found for the desk contract.",
+        "The local loader is verified only for RELIANCE 1m."
+      ]
+    },
+    "ORB-DESK-C02-PREVIOUS-COMPLETED-SESSION": {
+      "topic": "C02 Previous completed session",
+      "status": "backend_capability_not_desk_connected",
+      "reason": "Canonical level intelligence computes a PIT-safe previous session, and the level-context request can accept a multi-session candle series. The desk has no adapter or UI mapping for prior high, low, close, source session ID or source hash.",
+      "source_paths": [
+        "apps/api/app/behavior/decision_spine/canonical_level_intelligence.py",
+        "apps/api/app/behavior/context_engines.py",
+        "apps/api/app/main.py",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx"
+      ],
+      "symbols": [
+        "request series symbol"
+      ],
+      "route": "POST /api/v1/behavior/context/levels",
+      "recommended_reuse": "When a design-approved context adapter exists, call the existing level route with the same frozen desk candle series and decision time, then show the returned prior-session values with their availability/reason/source lineage.",
+      "limits": [
+        "Current local RELIANCE tail import may not contain a complete prior session.",
+        "No direct frontend API-client method or desk field mapping exists today.",
+        "Do not derive prior levels client-side or display them as current evidence."
+      ]
+    },
+    "ORB-DESK-C03-CANONICAL-CONTEXT-MATRIX": {
+      "topic": "C03 Canonical context matrix",
+      "status": "partial_via_paper_guidance",
+      "reason": "Paper guidance runs the canonical level/MTF spine and returns `mtf_evidence`, engine receipts and safety information. The full canonical context matrix is internal/receipt-backed and has no standalone desk response contract located in this review.",
+      "source_paths": [
+        "apps/api/app/behavior/paper_guidance_spine.py",
+        "apps/api/app/behavior/paper_guidance_spine_m2_impl.py",
+        "apps/api/app/behavior/decision_spine/canonical_context_intelligence.py",
+        "apps/api/app/main.py",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx"
+      ],
+      "symbols": [
+        "selected paper-guidance symbol"
+      ],
+      "route": "POST /api/v1/paper-guidance/run",
+      "recommended_reuse": "Use the existing guidance `mtf_evidence`, `engine_receipts`, `safety_gate`, reasons and blockers. Keep the panel wording that the full matrix is pending rather than flattening internal canonical artifacts into decision facts.",
+      "limits": [
+        "There is no confirmed standalone canonical-context route for the desk.",
+        "Adaptive/AFRE assessments remain a separate policy/proof path.",
+        "A receipt is not a permission to trade."
+      ]
+    },
+    "ORB-DESK-C04-EVENTS-DERIVATIVES-INTELLIGENCE": {
+      "topic": "C04 Events and derivatives intelligence",
+      "status": "separate_mock_capabilities_not_desk_connected",
+      "reason": "The backend has event-sequence, calendar-event-regime and execution/event/OI research handlers, but the desk does not call them and no selected-contract, publication-time-aligned event or derivatives source contract was found.",
+      "source_paths": [
+        "apps/api/app/main.py",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx",
+        "apps/web/src/components/orb-integration/DeskEvidence.tsx"
+      ],
+      "symbols": [
+        "RELIANCE current-route default",
+        "research request symbol"
+      ],
+      "route": "GET /api/v1/behavior/execution-event-oi/risk/current; GET /api/v1/behavior/event-sequences/current; GET /api/v1/behavior/calendar/event-regime/current",
+      "recommended_reuse": "Keep C04 grey/pending until a source-aligned contract is selected. If added later, reuse the existing research routes only behind explicit MOCK/research labels and source-time receipts.",
+      "limits": [
+        "These routes are not wired into the desk.",
+        "The current-route handlers can use RELIANCE local data or fallback/default behavior; they are not proof of live event or derivatives coverage.",
+        "Do not infer option-chain, expiry, event timestamp or contract identity."
+      ]
+    },
+    "ORB-DESK-C05-HYPOTHESIS-OBSERVATION-BOARD": {
+      "topic": "C05 Hypothesis and observation board",
+      "status": "separate_mock_capability_connected_on_demand",
+      "reason": "The existing evidence component can call the 9C hypothesis route for the selected symbol/timeframe on user action. It is explicitly labelled as separate from the selected desk snapshot.",
+      "source_paths": [
+        "apps/api/app/main.py",
+        "apps/web/src/api/client.ts",
+        "apps/web/src/components/orb-integration/DeskEvidence.tsx",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx"
+      ],
+      "symbols": [
+        "selected desk symbol"
+      ],
+      "route": "GET /api/v1/behavior/9c-dna/hypotheses/{symbol}?timeframe={timeframe}",
+      "recommended_reuse": "Retain the current on-demand evidence panel and separate-snapshot label. Display only returned hypothesis fields and warnings.",
+      "limits": [
+        "The route is MOCK/research capability, not the paper-guidance snapshot.",
+        "No hypothesis result may approve, promote or record a paper trade."
+      ]
+    },
+    "ORB-DESK-C06-MARKETDNA-MICROSTRUCTURE": {
+      "topic": "C06 MarketDNA fusion, calibrated probability, and microstructure",
+      "status": "separate_mock_capability_connected_on_demand",
+      "reason": "The desk evidence component calls existing application-wide MarketDNA and microstructure endpoints on user action. Both are deliberately shown as separate snapshots.",
+      "source_paths": [
+        "apps/api/app/main.py",
+        "apps/web/src/api/client.ts",
+        "apps/web/src/components/orb-integration/DeskEvidence.tsx",
+        "apps/web/src/components/orb-integration/OrbDesk.tsx"
+      ],
+      "symbols": [
+        "application-wide mock state"
+      ],
+      "route": "GET /api/market/dna; GET /api/microstructure/state",
+      "recommended_reuse": "Keep the current on-demand evidence presentation and its separate-snapshot labelling. Use the returned status and fields only as research context.",
+      "limits": [
+        "The endpoints are not bound to the imported desk source snapshot.",
+        "Mock microstructure is not a verified order book or execution signal.",
+        "No calibrated probability or live-trade permission follows from either response."
+      ]
+    },
+    "ORB-DESK-D03-PRICE-ORB-LIFECYCLE-CHART": {
+      "topic": "D03 Price and ORB lifecycle chart",
+      "status": "partial_connected",
+      "reason": "The desk chart renders closed imported 1m candles for the selected session, classic ORB range and signal from the existing ORB build/guidance contract. It intentionally does not render prior-session, CPR, VWAP series, ATR, Bollinger or structure overlays.",
+      "source_paths": [
+        "apps/web/src/components/orb-integration/DeskChart.tsx",
+        "apps/web/src/components/orb-integration/useOrbConnection.ts",
+        "apps/web/src/orbShared.ts",
+        "apps/api/app/main.py"
+      ],
+      "symbols": [
+        "RELIANCE local loader",
+        "selected user CSV symbol when imported"
+      ],
+      "route": "GET /api/v1/behavior/data/local/reliance-1m/preview; POST /api/v1/behavior/data/import/ohlcv; POST /api/v1/paper-guidance/run; POST /api/v1/orb/build",
+      "recommended_reuse": "Reuse the already connected source-series, ORB range, signal and closed-candle boundary. The existing chart correctly keeps unavailable overlays null and calls out their pending status.",
+      "limits": [
+        "The current source is 1m; desk-selected 5m/15m analysis is resampled for backend decisions while the chart remains 1m session rows.",
+        "No backend chart-overlay response is bound to the selected imported snapshot.",
+        "The separate `behavior/chart/replay` route is seeded replay, not a replacement for the selected desk chart."
+      ]
+    }
+  }
+}

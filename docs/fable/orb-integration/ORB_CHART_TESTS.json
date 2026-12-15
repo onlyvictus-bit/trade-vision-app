@@ -1,0 +1,3287 @@
+{
+  "chart": {
+    "observed_at": "2026-12-14T18:30:10.743721+00:00",
+    "source": {
+      "chart": "D:/Projects/trading-platforms/stock-app/static/index.html",
+      "chart_sha256": "2fd47bfb9848dd2e0fdc7fef6731911e65d86bf1d4dd5400889e42fc464592d0",
+      "server": "D:/Projects/trading-platforms/stock-app/server.py",
+      "server_sha256": "9f10605771460531ff26fee5b3ec2834cd0a8754ffbcf75de5d3b261d45fa0d8",
+      "runtime_readiness": "apps/api/app/behavior/runtime_readiness.py",
+      "runtime_readiness_sha256": "1a152cdcd3f7e0aa8d8bd194b9b5631caf237c74e6c11a1c204d409e4cc2af85"
+    },
+    "counts": {
+      "original_menu": 110,
+      "original_menu_canonical": 110,
+      "registered_groups": 94,
+      "self_groups": 71,
+      "pta_groups": 23,
+      "combined_discoverable": 126,
+      "menu_and_registered": 78,
+      "registered_only": 16,
+      "menu_only": 32,
+      "promoted": 49
+    },
+    "display_test": {
+      "selected": 124,
+      "payload_returned": 119,
+      "empty": 5,
+      "disabled": 2,
+      "individually_certified_formulas": 0
+    },
+    "controls": [
+      "GET /orb renders verified Stock App static/index.html. DeskChart.tsx passes historical bars from saved preview or CSV and listens for cursor, size and interval.",
+      "GET /orb/menu includes 110 original items plus 16 unique registered-only IDs after server RSI alias reconciliation.",
+      "POST /orb/calculate uses only the visible candle prefix and verified earlier context for selected indicators. No future bars. Display only.",
+      "stock_chart_bridge.js draw paints OR levels and events. selectTF switches between matching 1m, 5m and 15m closes. Expand, Restore, Reload and chart service outage tested.",
+      "seek and startPlaying clear guidance. Run paper guidance reuses the validated import and checks complete 5m and higher bars at the replay cursor.",
+      "The separate saved paper outcome flow and seeded replay remain unchanged."
+    ],
+    "checks": {
+      "standalone": "INFY 5m via original base loader, 3226 bars. Same-input comparison separately injected saved RELIANCE into reference chart.",
+      "source": "375 matching timestamps, OHLCV, CSV symbol and OHLCV. Opening range 1413.80 / 1396.10 and BREAKOUT_LONG marker.",
+      "replay": "150 bars, MA5 1427.38, decision 1773987300000000000. No later primary or higher candle. Play, pause, step, 2x, seek, prior guidance cleared.",
+      "ui": "BB, ATR, pivot selection, volume, markers, VWAP, restore, load failures, 320/390 widths and 37 desk panels. No external data reads from ORB chart.",
+      "paper": "Isolated expiry, explicit approval, changed identity, lost response, reopen once and outcome. Saved RELIANCE naturally returned WATCH and NO_PLAYBOOK.",
+      "tests": "27 focused tests and app build passed. Old unrelated suite results remain historical.",
+      "limits": "Output and selected rendering checks. No full formula certification. Pattern geometry only. No independent ML probability or trade tables. Initial standalone chart cold load timed out under concurrent calculations. Warm rerun passed."
+    },
+    "audit": {
+      "leaves": 251,
+      "parentRows": 37,
+      "counts": {
+        "AMBER": 154,
+        "RED": 5,
+        "BLUE": 14,
+        "GREY": 68,
+        "GREEN": 10
+      },
+      "sourceIndex": 2325,
+      "manualCopy": true,
+      "export": true,
+      "mobileOverflow": 0,
+      "sample": {
+        "alphamot": 37,
+        "betastl": 37,
+        "gammapharm": 37,
+        "deltacem": 37,
+        "epsilonfmg": 37,
+        "crudeoil": 37,
+        "synvolt": 37
+      },
+      "errors": []
+    }
+  },
+  "calculation": {
+    "last": "2026-03-20 15:29",
+    "statuses": {
+      "adx": "AVAILABLE",
+      "aroon": "AVAILABLE",
+      "atr": "AVAILABLE",
+      "bb": "AVAILABLE",
+      "cci": "AVAILABLE",
+      "cdl": "AVAILABLE",
+      "curves": "AVAILABLE",
+      "donchian": "AVAILABLE",
+      "elliottwave": "AVAILABLE",
+      "ema": "AVAILABLE",
+      "fib": "AVAILABLE",
+      "fisher": "AVAILABLE",
+      "hma": "AVAILABLE",
+      "horizontalsr": "AVAILABLE",
+      "hp": "AVAILABLE",
+      "keltner": "AVAILABLE",
+      "macd": "AVAILABLE",
+      "mfi": "AVAILABLE",
+      "obv": "AVAILABLE",
+      "pivot": "AVAILABLE",
+      "psar": "AVAILABLE",
+      "pta_amat": "AVAILABLE",
+      "pta_aroon_sig": "AVAILABLE",
+      "pta_chop": "AVAILABLE",
+      "pta_cmf": "AVAILABLE",
+      "pta_drawdown": "EMPTY_OUTPUT",
+      "pta_dsp": "AVAILABLE",
+      "pta_ebsw": "AVAILABLE",
+      "pta_entropy": "EMPTY_OUTPUT",
+      "pta_fisher_sig": "AVAILABLE",
+      "pta_hlc3": "AVAILABLE",
+      "pta_kdj": "AVAILABLE",
+      "pta_kurtosis": "AVAILABLE",
+      "pta_log_ret": "AVAILABLE",
+      "pta_long_run": "AVAILABLE",
+      "pta_mfi_sig": "AVAILABLE",
+      "pta_rsx": "AVAILABLE",
+      "pta_short_run": "AVAILABLE",
+      "pta_skew": "AVAILABLE",
+      "pta_squeeze": "AVAILABLE",
+      "pta_tsi": "AVAILABLE",
+      "pta_ttm": "AVAILABLE",
+      "pta_vortex": "AVAILABLE",
+      "pta_zscore": "AVAILABLE",
+      "rsi": "AVAILABLE",
+      "si_adaptive_flow": "AVAILABLE",
+      "si_bahai": "AVAILABLE",
+      "si_bb_break": "AVAILABLE",
+      "si_bos": "AVAILABLE",
+      "si_cdl": "AVAILABLE",
+      "si_cdl_mb": "AVAILABLE",
+      "si_chandelier": "AVAILABLE",
+      "si_choch": "AVAILABLE",
+      "si_cm_strg_pivt": "AVAILABLE",
+      "si_cpr": "AVAILABLE",
+      "si_cpr_v4": "AVAILABLE",
+      "si_ctz_gann": "AVAILABLE",
+      "si_curve": "AVAILABLE",
+      "si_dark_cloud": "AVAILABLE",
+      "si_dbl": "AVAILABLE",
+      "si_delta_vp": "AVAILABLE",
+      "si_dual_ma_osc": "AVAILABLE",
+      "si_fib": "AVAILABLE",
+      "si_fmfm300": "AVAILABLE",
+      "si_fractal": "AVAILABLE",
+      "si_fvg": "AVAILABLE",
+      "si_har_zz": "EMPTY_OUTPUT",
+      "si_harmonic": "EMPTY_OUTPUT",
+      "si_hourly_pvt": "AVAILABLE",
+      "si_hs": "AVAILABLE",
+      "si_hyb_opening_range_rev": "AVAILABLE",
+      "si_hybrid_ml": "AVAILABLE",
+      "si_hybrid_ml_cpr": "AVAILABLE",
+      "si_ichi_trend_osc": "AVAILABLE",
+      "si_ichimoku": "AVAILABLE",
+      "si_impulse": "AVAILABLE",
+      "si_inside_candle_strategy": "AVAILABLE",
+      "si_inside_out": "AVAILABLE",
+      "si_kc_pyti": "AVAILABLE",
+      "si_liq_intelg": "AVAILABLE",
+      "si_liquidity_entry": "AVAILABLE",
+      "si_lrb": "AVAILABLE",
+      "si_macd_ta": "AVAILABLE",
+      "si_mk_inside": "AVAILABLE",
+      "si_mp_va": "AVAILABLE",
+      "si_nbar": "AVAILABLE",
+      "si_ob": "AVAILABLE",
+      "si_opening_range_rev": "AVAILABLE",
+      "si_outside_rev": "AVAILABLE",
+      "si_problty_grid": "AVAILABLE",
+      "si_rev_radar": "AVAILABLE",
+      "si_rsi_div": "AVAILABLE",
+      "si_rsi_div_auto": "AVAILABLE",
+      "si_rsi_ss": "AVAILABLE",
+      "si_sar_tapy": "AVAILABLE",
+      "si_sbs": "AVAILABLE",
+      "si_sfb_hybrid": "AVAILABLE",
+      "si_sfp": "AVAILABLE",
+      "si_st_talipp": "AVAILABLE",
+      "si_strg_pivt": "AVAILABLE",
+      "si_sweep_inside_rr": "AVAILABLE",
+      "si_swing_break": "AVAILABLE",
+      "si_swing_str": "AVAILABLE",
+      "si_three_inside": "AVAILABLE",
+      "si_three_inside_filtered": "EMPTY_OUTPUT",
+      "si_trend_sig": "AVAILABLE",
+      "si_trendln": "AVAILABLE",
+      "si_twin_range": "AVAILABLE",
+      "si_vol_exh": "AVAILABLE",
+      "si_vwap_bb_ml_conf": "AVAILABLE",
+      "si_vwap_conf": "AVAILABLE",
+      "si_vwap_super": "AVAILABLE",
+      "si_wekly_pivot": "AVAILABLE",
+      "si_zz_swing": "AVAILABLE",
+      "smc": "AVAILABLE",
+      "stoch": "AVAILABLE",
+      "supertrend": "AVAILABLE",
+      "trendlines": "AVAILABLE",
+      "vp": "AVAILABLE",
+      "vwap": "AVAILABLE",
+      "wr": "AVAILABLE",
+      "zigzag": "AVAILABLE",
+      "ma": "AVAILABLE",
+      "trf": "AVAILABLE"
+    }
+  },
+  "menu_browser": {
+    "adx": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-adx"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "adx"
+      ],
+      "errors": []
+    },
+    "aroon": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-aroon"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "aroon"
+      ],
+      "errors": []
+    },
+    "atr": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-atr"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "atr"
+      ],
+      "errors": []
+    },
+    "bb": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "bb"
+      ],
+      "errors": []
+    },
+    "cci": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-cci"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "cci"
+      ],
+      "errors": []
+    },
+    "cdl": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 12,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "cdl"
+      ],
+      "errors": []
+    },
+    "curves": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 30,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "curves"
+      ],
+      "errors": []
+    },
+    "donchian": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "donchian"
+      ],
+      "errors": []
+    },
+    "elliottwave": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 6
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "elliottwave"
+      ],
+      "errors": []
+    },
+    "ema": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "ema"
+      ],
+      "errors": []
+    },
+    "fib": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "fib"
+      ],
+      "errors": []
+    },
+    "fisher": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-fisher"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "fisher"
+      ],
+      "errors": []
+    },
+    "hma": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "hma"
+      ],
+      "errors": []
+    },
+    "horizontalsr": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 20,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "horizontalsr"
+      ],
+      "errors": []
+    },
+    "hp": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 1,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "hp"
+      ],
+      "errors": []
+    },
+    "keltner": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "keltner"
+      ],
+      "errors": []
+    },
+    "ma": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60"
+      ],
+      "errors": []
+    },
+    "macd": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-macd"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "macd"
+      ],
+      "errors": []
+    },
+    "mfi": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-mfi"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "mfi"
+      ],
+      "errors": []
+    },
+    "obv": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-obv"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "obv"
+      ],
+      "errors": []
+    },
+    "pivot": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pivot"
+      ],
+      "errors": []
+    },
+    "psar": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "psar"
+      ],
+      "errors": []
+    },
+    "pta_amat": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 63,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_amat"
+      ],
+      "errors": []
+    },
+    "pta_aroon_sig": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 10,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_aroon_sig"
+      ],
+      "errors": []
+    },
+    "pta_chop": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 9,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_chop"
+      ],
+      "errors": []
+    },
+    "pta_cmf": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 21,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_cmf"
+      ],
+      "errors": []
+    },
+    "pta_drawdown": {
+      "active": true,
+      "notice": "pta_drawdown · No visible signal in this window",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60"
+      ],
+      "errors": []
+    },
+    "pta_dsp": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 32,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_dsp"
+      ],
+      "errors": []
+    },
+    "pta_ebsw": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 134,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_ebsw"
+      ],
+      "errors": []
+    },
+    "pta_entropy": {
+      "active": true,
+      "notice": "pta_entropy · No visible signal in this window",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60"
+      ],
+      "errors": []
+    },
+    "pta_fisher_sig": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 80,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_fisher_sig"
+      ],
+      "errors": []
+    },
+    "pta_hlc3": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 8,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_hlc3"
+      ],
+      "errors": []
+    },
+    "pta_kdj": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 75,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_kdj"
+      ],
+      "errors": []
+    },
+    "pta_kurtosis": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 2,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_kurtosis"
+      ],
+      "errors": []
+    },
+    "pta_log_ret": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 43,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_log_ret"
+      ],
+      "errors": []
+    },
+    "pta_long_run": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 7,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_long_run"
+      ],
+      "errors": []
+    },
+    "pta_mfi_sig": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 20,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_mfi_sig"
+      ],
+      "errors": []
+    },
+    "pta_rsx": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 16,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_rsx"
+      ],
+      "errors": []
+    },
+    "pta_short_run": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 6,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_short_run"
+      ],
+      "errors": []
+    },
+    "pta_skew": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 8,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_skew"
+      ],
+      "errors": []
+    },
+    "pta_squeeze": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 8,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_squeeze"
+      ],
+      "errors": []
+    },
+    "pta_tsi": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 27,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_tsi"
+      ],
+      "errors": []
+    },
+    "pta_ttm": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 54,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_ttm"
+      ],
+      "errors": []
+    },
+    "pta_vortex": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 36,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_vortex"
+      ],
+      "errors": []
+    },
+    "pta_zscore": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 14,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "pta_zscore"
+      ],
+      "errors": []
+    },
+    "rsi": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-rsi"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "rsi"
+      ],
+      "errors": []
+    },
+    "si_adaptive_flow": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 11,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_adaptive_flow"
+      ],
+      "errors": []
+    },
+    "si_bahai": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 4,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_bahai"
+      ],
+      "errors": []
+    },
+    "si_bb_break": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 18,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_bb_break"
+      ],
+      "errors": []
+    },
+    "si_bos": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 10,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_bos"
+      ],
+      "errors": []
+    },
+    "si_cdl": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 12,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_cdl"
+      ],
+      "errors": []
+    },
+    "si_cdl_mb": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 9,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_cdl_mb"
+      ],
+      "errors": []
+    },
+    "si_chandelier": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 9,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_chandelier"
+      ],
+      "errors": []
+    },
+    "si_choch": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 6,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_choch"
+      ],
+      "errors": []
+    },
+    "si_cm_strg_pivt": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_cm_strg_pivt"
+      ],
+      "errors": []
+    },
+    "si_cpr": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 13,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_cpr"
+      ],
+      "errors": []
+    },
+    "si_cpr_v4": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "V4 P,V4 BC,V4 TC,V4 R1,V4 S1,V4 R2,V4 S2,ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_cpr_v4"
+      ],
+      "errors": []
+    },
+    "si_ctz_gann": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 8,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_ctz_gann"
+      ],
+      "errors": []
+    },
+    "si_curve": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 9,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_curve"
+      ],
+      "errors": []
+    },
+    "si_dark_cloud": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 8,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_dark_cloud"
+      ],
+      "errors": []
+    },
+    "si_dbl": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 9,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_dbl"
+      ],
+      "errors": []
+    },
+    "si_delta_vp": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_delta_vp"
+      ],
+      "errors": []
+    },
+    "si_dual_ma_osc": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-si_dual_ma_osc"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 7,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_dual_ma_osc"
+      ],
+      "errors": []
+    },
+    "si_fib": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 2,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_fib"
+      ],
+      "errors": []
+    },
+    "si_fmfm300": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 16,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_fmfm300"
+      ],
+      "errors": []
+    },
+    "si_fractal": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 15,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_fractal"
+      ],
+      "errors": []
+    },
+    "si_fvg": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 13,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_fvg"
+      ],
+      "errors": []
+    },
+    "si_har_zz": {
+      "active": true,
+      "notice": "si_har_zz · No visible signal in this window",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60"
+      ],
+      "errors": []
+    },
+    "si_harmonic": {
+      "active": true,
+      "notice": "si_harmonic · No visible signal in this window",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60"
+      ],
+      "errors": []
+    },
+    "si_hourly_pvt": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_hourly_pvt"
+      ],
+      "errors": []
+    },
+    "si_hs": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 3,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_hs"
+      ],
+      "errors": []
+    },
+    "si_hyb_opening_range_rev": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_hyb_opening_range_rev"
+      ],
+      "errors": []
+    },
+    "si_hybrid_ml": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 12,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_hybrid_ml"
+      ],
+      "errors": []
+    },
+    "si_hybrid_ml_cpr": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 54,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_hybrid_ml_cpr"
+      ],
+      "errors": []
+    },
+    "si_ichi_trend_osc": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-si_ichi_osc"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 21,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_ichi_trend_osc"
+      ],
+      "errors": []
+    },
+    "si_ichimoku": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 10,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_ichimoku"
+      ],
+      "errors": []
+    },
+    "si_impulse": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 11,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_impulse"
+      ],
+      "errors": []
+    },
+    "si_inside_candle_strategy": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 31,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_inside_candle_strategy"
+      ],
+      "errors": []
+    },
+    "si_inside_out": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 365,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_inside_out"
+      ],
+      "errors": []
+    },
+    "si_kc_pyti": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 10,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_kc_pyti"
+      ],
+      "errors": []
+    },
+    "si_liq_intelg": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 31,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_liq_intelg"
+      ],
+      "errors": []
+    },
+    "si_liquidity_entry": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 54,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_liquidity_entry"
+      ],
+      "errors": []
+    },
+    "si_lrb": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 6,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_lrb"
+      ],
+      "errors": []
+    },
+    "si_macd_ta": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 13,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_macd_ta"
+      ],
+      "errors": []
+    },
+    "si_mk_inside": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 19,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_mk_inside"
+      ],
+      "errors": []
+    },
+    "si_mp_va": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 3,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_mp_va"
+      ],
+      "errors": []
+    },
+    "si_nbar": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 8,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_nbar"
+      ],
+      "errors": []
+    },
+    "si_ob": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 6,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_ob"
+      ],
+      "errors": []
+    },
+    "si_opening_range_rev": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 3,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_opening_range_rev"
+      ],
+      "errors": []
+    },
+    "si_outside_rev": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 15,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_outside_rev"
+      ],
+      "errors": []
+    },
+    "si_problty_grid": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 13,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_problty_grid"
+      ],
+      "errors": []
+    },
+    "si_rev_radar": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 5,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_rev_radar"
+      ],
+      "errors": []
+    },
+    "si_rsi_div": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-si_rsidiv"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_rsi_div"
+      ],
+      "errors": []
+    },
+    "si_rsi_div_auto": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 4,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_rsi_div_auto"
+      ],
+      "errors": []
+    },
+    "si_rsi_ss": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 5,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_rsi_ss"
+      ],
+      "errors": []
+    },
+    "si_sar_tapy": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 13,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_sar_tapy"
+      ],
+      "errors": []
+    },
+    "si_sbs": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 3,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_sbs"
+      ],
+      "errors": []
+    },
+    "si_sfb_hybrid": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 2,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_sfb_hybrid"
+      ],
+      "errors": []
+    },
+    "si_sfp": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 7,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_sfp"
+      ],
+      "errors": []
+    },
+    "si_st_talipp": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 5,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_st_talipp"
+      ],
+      "errors": []
+    },
+    "si_strg_pivt": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_strg_pivt"
+      ],
+      "errors": []
+    },
+    "si_sweep_inside_rr": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 33,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_sweep_inside_rr"
+      ],
+      "errors": []
+    },
+    "si_swing_break": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 2,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_swing_break"
+      ],
+      "errors": []
+    },
+    "si_swing_str": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 51,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_swing_str"
+      ],
+      "errors": []
+    },
+    "si_three_inside": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 4,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_three_inside"
+      ],
+      "errors": []
+    },
+    "si_three_inside_filtered": {
+      "active": true,
+      "notice": "si_three_inside_filtered · No visible signal in this window",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60"
+      ],
+      "errors": []
+    },
+    "si_trend_sig": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 4,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_trend_sig"
+      ],
+      "errors": []
+    },
+    "si_trendln": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 12,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_trendln"
+      ],
+      "errors": []
+    },
+    "si_twin_range": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 8,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_twin_range"
+      ],
+      "errors": []
+    },
+    "si_vol_exh": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 9,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_vol_exh"
+      ],
+      "errors": []
+    },
+    "si_vwap_bb_ml_conf": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 39,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_vwap_bb_ml_conf"
+      ],
+      "errors": []
+    },
+    "si_vwap_conf": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "5",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_vwap_conf"
+      ],
+      "errors": []
+    },
+    "si_vwap_super": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 4,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_vwap_super"
+      ],
+      "errors": []
+    },
+    "si_wekly_pivot": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_wekly_pivot"
+      ],
+      "errors": []
+    },
+    "si_zz_swing": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 2,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "si_zz_swing"
+      ],
+      "errors": []
+    },
+    "smc": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 53,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "smc"
+      ],
+      "errors": []
+    },
+    "stoch": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-stoch"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "stoch"
+      ],
+      "errors": []
+    },
+    "supertrend": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "supertrend"
+      ],
+      "errors": []
+    },
+    "trendlines": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 16,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "trendlines"
+      ],
+      "errors": []
+    },
+    "trf": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 13,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "trf1",
+        "trf2",
+        "trf_signals"
+      ],
+      "errors": []
+    },
+    "vp": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "vp"
+      ],
+      "errors": []
+    },
+    "vwap": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "vwap"
+      ],
+      "errors": []
+    },
+    "wr": {
+      "active": true,
+      "notice": "",
+      "panes": [
+        "osc-panel-wr"
+      ],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "wr"
+      ],
+      "errors": []
+    },
+    "zigzag": {
+      "active": true,
+      "notice": "",
+      "panes": [],
+      "patterns": {
+        "hp": 0,
+        "curves": 0,
+        "trendlines": 0,
+        "horizontalsr": 0,
+        "elliottwave": 0
+      },
+      "cpr": 0,
+      "markers": 1,
+      "lines": "ORH,ORL,Mid",
+      "curves": "0",
+      "returned": [
+        "ma5",
+        "ma20",
+        "ma60",
+        "zigzag"
+      ],
+      "errors": []
+    }
+  },
+  "repair": {
+    "observed_at": "2026-12-14T18:30:10.743721+00:00",
+    "previous": "8dbc21bbed2eb37f",
+    "scope": "Current 800 saved bars, 375 shown with complete prior 375 used only by context indicators. Chart smoke plus affected item reruns. Guidance on 160 x 5m. Other prior tests retain their original scope.",
+    "fmfm": "Invalid early ATR suppressed for zones only. Strict validation retained. First load and warm cache pass.",
+    "engine_tests": 27,
+    "build": "TypeScript/Vite passed",
+    "same_source_replay": "prior matched, 150 visible bars, MA5 and 5m cutoff checked",
+    "control": "Independent INFY 5m historical calculation check only. No INFY candles passed into RELIANCE.",
+    "remaining": "si_pta_cdl requires TA-Lib. si_flowscope is a constant placeholder blocked by policy."
+  },
+  "markers": {
+    "RELIANCE_1m": {
+      "si_zz_swing": {
+        "markers": 0,
+        "errors": [],
+        "lastDay": 0
+      },
+      "si_harmonic": {
+        "markers": 0,
+        "errors": [],
+        "lastDay": 0
+      },
+      "si_har_zz": {
+        "markers": 0,
+        "errors": [],
+        "lastDay": 0
+      },
+      "si_three_inside_filtered": {
+        "markers": 0,
+        "errors": [],
+        "lastDay": 0
+      },
+      "pta_entropy": {
+        "markers": 0,
+        "errors": [],
+        "lastDay": 0
+      },
+      "pta_drawdown": {
+        "markers": 0,
+        "errors": [],
+        "lastDay": 0
+      }
+    },
+    "RELIANCE_750": {
+      "si_zz_swing": {
+        "markers": 1,
+        "errors": [],
+        "lastDay": 1
+      },
+      "si_harmonic": {
+        "markers": 0,
+        "errors": [],
+        "lastDay": 0
+      },
+      "si_har_zz": {
+        "markers": 0,
+        "errors": [],
+        "lastDay": 0
+      },
+      "si_three_inside_filtered": {
+        "markers": 2,
+        "errors": [],
+        "lastDay": 0
+      },
+      "pta_entropy": {
+        "markers": 0,
+        "errors": [],
+        "lastDay": 0
+      },
+      "pta_drawdown": {
+        "markers": 0,
+        "errors": [],
+        "lastDay": 0
+      }
+    },
+    "independent_INFY_5m": {
+      "si_zz_swing": {
+        "markers": 6,
+        "errors": [],
+        "lastDay": 0
+      },
+      "si_harmonic": {
+        "markers": 1,
+        "errors": [],
+        "lastDay": 1
+      },
+      "si_har_zz": {
+        "markers": 1,
+        "errors": [],
+        "lastDay": 1
+      },
+      "si_three_inside_filtered": {
+        "markers": 11,
+        "errors": [],
+        "lastDay": 1
+      },
+      "pta_entropy": {
+        "markers": 10,
+        "errors": [],
+        "lastDay": 0
+      },
+      "pta_drawdown": {
+        "markers": 10,
+        "errors": [],
+        "lastDay": 1
+      }
+    }
+  },
+  "render": {
+    "hp": {
+      "count": 1,
+      "painted": true,
+      "notice": ""
+    },
+    "trendlines": {
+      "count": 16,
+      "painted": true,
+      "notice": ""
+    },
+    "curves": {
+      "count": 30,
+      "painted": true,
+      "notice": ""
+    },
+    "horizontalsr": {
+      "count": 20,
+      "painted": true,
+      "notice": ""
+    },
+    "elliottwave": {
+      "count": 6,
+      "painted": true,
+      "notice": ""
+    },
+    "current": {
+      "cpr": 1394.6,
+      "lines": 375,
+      "markers": [
+        "HML Sell",
+        "CE Bear",
+        "BREAKOUT_LONG",
+        "HML Sell",
+        "CE Bear",
+        "HML Sell",
+        "HML Buy",
+        "HML Sell",
+        "HML Buy",
+        "CE Bull",
+        "CE Bear",
+        "HML Sell",
+        "CE Bear",
+        "HML Sell",
+        "CE Bull",
+        "HML Buy",
+        "HML Sell",
+        "HML Buy",
+        "Fib Short",
+        "CE Bull",
+        "CE Bear"
+      ],
+      "noLeak": true
+    },
+    "replay": {
+      "cpr": 1394.6,
+      "lines": 150,
+      "markers": [
+        "HML Sell",
+        "CE Bear",
+        "HML Sell",
+        "CE Bear",
+        "HML Sell",
+        "HML Buy"
+      ],
+      "noLeak": true
+    }
+  },
+  "files": {
+    "apps/api/app/behavior/chart_reasoning_volatility.py": "e9d05be29f6cd1516972ce4a91eb0a0ca20376774e3b63ed651c365d3363578a",
+    "apps/api/app/behavior/chart_replay.py": "b56668532f5842687124bb91f08b2e20e874e73d30c342dea896b0f188d075ad",
+    "apps/api/app/behavior/jarvis_chart_overlay_qa.py": "d0422d96be812847d43436dfdf6f1b3e075d313f222bc3fc9828648483570c50",
+    "apps/web/src/components/orb-design/price-chart.tsx": "5501d6693310a4e843775fbe654759ff5e5bd4b244f9709e11f1b596e9561129",
+    "apps/web/src/components/orb-integration/DeskChart.tsx": "857a6738ffad2347a9bd4ed163fb7dc617f6405a57b40431b3e51c49c5325ac8",
+    "apps/web/src/components/orb-integration/OrbDesk.tsx": "cc9438ee249a3a43c10806c1ccac385a7042e8521e7b764ead30f08bf684ea9f",
+    "apps/web/src/components/orb-integration/useOrbConnection.ts": "9ee2dd1d2c1de092cd752357a4c0ebf45de59b710e2080379817abd353512140",
+    "scripts/stock_chart_bridge.js": "3a363a6ae7ba28acc9c6013707c7c4e0bdcafb3fe710c9e896f95e2d6414ec0d",
+    "scripts/stock_chart_catalog.py": "b27db953b962ae6bafb43c7fb88771a8e7dfff551881204d1342911201593996",
+    "scripts/stock_chart_engine.py": "944f3081914200a1f75630cc467cea8ce4b303e896728c30180a4f1badbdadab",
+    "scripts/stock_chart_frame.css": "cddd66a9ecddf928d00be82cc1cd9ad31f16745d52765b32cd1976d21be21407",
+    "scripts/stock_chart_service.py": "834e60546a10a7e47f2e4e46371984a1b74bcd26d0585292d548cc7ded5503c4",
+    "scripts/orb-checks/chart-calculations.py": "ee55659a60e3c8d7de245eaf7e8a06889526313f80aaece7f97c144192f83517",
+    "scripts/orb-checks/chartcheck.cjs": "e0be06a03b21cf5ea1a7b9ee03a5ec727df5460b6f76a37e0292ec8446f95baf",
+    "scripts/orb-checks/chartcompare.cjs": "48be92df2f0d56a09f8364193ee155b19bfb4bcf91a6199fb26c23a0dcbe8232",
+    "scripts/orb-checks/chartsmoke.cjs": "8f1f8c2ed130e6649bda3f32d36ba9b50ef7c0c36b1a095d310d0a3edcb389ac",
+    "apps/api/tests/test_stock_chart_engine.py": "940d8cdf1f6f9ffc740e4129f581020fb5d88cebe7c0bfee08e9a309be8f473d",
+    "apps/web/src/components/orb-integration/stockChart.css": "ca7db68eb67bf78369c2ee5d374e2fce37cba51d9f10a190f29fecdf387bee95",
+    "docs/fable/orb-integration/ORB_CHART_MENU.json": "2415ec0097a6d915e17a5aece74ebc6fa57d8cc384fb255d374fcb6fc5e47fb6",
+    "apps/api/app/vendor/stock_app/shared/indicators/self_indc.py": "22ecbd01c2fd024d69f1c9a82955af602f51d2ed690bf2bc84b37c909dda0745",
+    "scripts/stock_chart_empty.py": "9a01b3b9d31a9a431d99161f30f7b3e149078806ef397332a70f37cd84ca5077",
+    "scripts/stock_chart_patterns.js": "f70d10d3ce0bfd29bc0a758700d2d1647df7cd2b0df0c8804e27d6da56e7942a",
+    "scripts/stock_chart_patterns.py": "3c96f4c52bc69e85bdac93f0269460376f073a249315a8c80f2dbdad626d8a3f",
+    "scripts/orb-checks/chart-drawing.cjs": "a63413fd391434a4d16c76b0d95f2f06ad1e0683fb6eae0bc5be1191474c73d7",
+    "scripts/orb-checks/chart-marker-control.py": "28b75e0eb79d15c416ff6195c4bceaf1fa877c6030a223105ea7f81e67a3de4f",
+    "apps/api/tests/test_stock_chart_empty.py": "e88ae02e7b7c52b16a071db23d888938b46fffc7a2d51df86a1f5ccac2472c86",
+    "apps/api/tests/test_stock_chart_patterns.py": "a1da8f3f6868a34270d709c9aac6316aa91ef4b64cf345a2386c5e705a045dd4"
+  }
+}

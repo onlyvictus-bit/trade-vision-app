@@ -1,3 +1,4 @@
+import { ReplayControls, TimingLab } from "./components/orb-integration/SharedLabs";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ApiClientError, ContractValidationError, api } from "./api/client";
 import { AiCredentialsPanel } from "./components/aiCredentialsPanel";
@@ -6,6 +7,7 @@ import { IntegrityPanel, OrderPathPanel, RiskPanel } from "./components/safetyPa
 import { Implementation, Knowledge } from "./components/workspaces/referenceWorkspaces";
 import { ReplayEvidencePanels } from "./components/workspaces/replayEvidencePanels";
 import { System } from "./components/workspaces/systemWorkspace";
+import { ORB_TIMEFRAME_MINUTES, buildOrbGuidancePayload, buildOrbLifecycleSeries } from "./orbShared";
 import type { ApiEnvelope } from "@tradevision/contracts";
 
 type Workspace = "cockpit" | "marketdna" | "behavior" | "research" | "jarvis" | "replay" | "knowledge" | "implementation" | "system";
@@ -611,6 +613,7 @@ export function App() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLElement && event.target.closest("input, select, textarea, [contenteditable]")) return;
       const idx = Number(event.key);
       if (idx >= 1 && idx <= workspaces.length) setActive(workspaces[idx - 1].id);
     };
@@ -640,6 +643,7 @@ export function App() {
       {killTriggered && <div className="kill-curtain">KILL SWITCH TRIGGERED - ALL ORDER PATHS BLOCKED</div>}
       <aside className="rail">
         <div className="brand">TV</div>
+        <a href="#orb" className="orb-link">ORB Desk</a>
         {workspaces.map((workspace, index) => (
           <button key={workspace.id} className={active === workspace.id ? "active" : ""} onClick={() => setActive(workspace.id)}>
             <b>{index + 1}</b>
@@ -1545,166 +1549,6 @@ function ImportedOhlcvPreview({ importResult }: { importResult: any }) {
       </div>
     </div>
   );
-}
-
-const ORB_TIMEFRAME_MINUTES: Record<string, number> = {
-  "1m": 1,
-  "5m": 5,
-  "15m": 15,
-  "1H": 60,
-};
-
-function buildOrbGuidancePayload(
-  importResult: any,
-  primaryTimeframe: "1m" | "5m" | "15m",
-  direction: "long" | "short",
-  replayForwardBars = 0,
-) {
-  const source = importResult?.series;
-  if (!source?.bars?.length) {
-    throw new Error("Downloaded RELIANCE candle data is unavailable.");
-  }
-  const allSeries = buildOrbSeriesMap(source);
-  const fullPrimary = allSeries[primaryTimeframe];
-  const cutoff = Math.max(
-    1,
-    fullPrimary.bars.length - Math.max(0, replayForwardBars),
-  );
-  const primary = {
-    ...fullPrimary,
-    bars: fullPrimary.bars.slice(0, cutoff),
-    snapshot_id: `${fullPrimary.snapshot_id ?? "local"}-decision-${cutoff}`,
-  };
-  if (!primary?.bars?.length) {
-    throw new Error(`No complete ${primaryTimeframe} candles could be built.`);
-  }
-  const last = primary.bars[primary.bars.length - 1];
-  const durationNs =
-    ORB_TIMEFRAME_MINUTES[primaryTimeframe] * 60 * 1_000_000_000;
-  const decisionTimeNs = Number(last.timestamp_ns) + durationNs;
-  const hierarchy = ["1m", "5m", "15m", "1H"];
-  const primaryIndex = hierarchy.indexOf(primaryTimeframe);
-  const higher = hierarchy
-    .slice(primaryIndex + 1)
-    .map((timeframe) => ({
-      ...allSeries[timeframe],
-      bars: (allSeries[timeframe]?.bars ?? []).filter(
-        (bar: any) =>
-          Number(bar.timestamp_ns) +
-            ORB_TIMEFRAME_MINUTES[timeframe] * 60 * 1_000_000_000 <=
-          decisionTimeNs,
-      ),
-    }))
-    .filter((series) => series?.bars?.length);
-  return {
-    symbol: String(primary.symbol ?? "RELIANCE").toUpperCase(),
-    timeframe: primaryTimeframe,
-    series: primary,
-    decision_time_ns: decisionTimeNs,
-    direction,
-    higher_timeframe_series: higher,
-    required_higher_timeframes: higher.map((series) => series.timeframe),
-    include_kronos: false,
-    include_orb_playbook: true,
-    timezone_offset_minutes: 330,
-  };
-}
-
-function buildOrbSeriesMap(source: any): Record<string, any> {
-  return {
-    "1m": source,
-    "5m": resampleNseSeries(source, "5m"),
-    "15m": resampleNseSeries(source, "15m"),
-    "1H": resampleNseSeries(source, "1H"),
-  };
-}
-
-function buildOrbLifecycleSeries(
-  importResult: any,
-  primaryTimeframe: "1m" | "5m" | "15m",
-  decisionTimeNs: number,
-) {
-  const source = importResult?.series;
-  if (!source?.bars?.length) {
-    throw new Error("Replay candles are unavailable for lifecycle evaluation.");
-  }
-  const full = buildOrbSeriesMap(source)[primaryTimeframe];
-  const bars = (full?.bars ?? []).filter(
-    (bar: any) => Number(bar.timestamp_ns) >= decisionTimeNs,
-  );
-  if (!bars.length) {
-    throw new Error(
-      "No closed candles remain after the ORB decision. Increase Replay forward bars and analyze again.",
-    );
-  }
-  return {
-    ...full,
-    bars,
-    snapshot_id: `${full.snapshot_id ?? "local"}-outcome-${decisionTimeNs}`,
-    schema_version: `${full.schema_version ?? "candles.v1"}.orb-outcome`,
-  };
-}
-
-function resampleNseSeries(source: any, timeframe: "5m" | "15m" | "1H") {
-  const bucketMinutes = ORB_TIMEFRAME_MINUTES[timeframe];
-  const groups = new Map<string, { startMs: number; bars: any[] }>();
-  for (const bar of source.bars ?? []) {
-    const utcMs = Number(bar.timestamp_ns) / 1_000_000;
-    const localMs = utcMs + 330 * 60_000;
-    const local = new Date(localMs);
-    const minutes = local.getUTCHours() * 60 + local.getUTCMinutes();
-    const sessionOffset = minutes - (9 * 60 + 15);
-    if (sessionOffset < 0 || sessionOffset >= 375) continue;
-    const bucket = Math.floor(sessionOffset / bucketMinutes);
-    const dayStartLocalMs = Date.UTC(
-      local.getUTCFullYear(),
-      local.getUTCMonth(),
-      local.getUTCDate(),
-    );
-    const bucketStartLocalMs =
-      dayStartLocalMs +
-      (9 * 60 + 15 + bucket * bucketMinutes) * 60_000;
-    const bucketStartUtcMs = bucketStartLocalMs - 330 * 60_000;
-    const key = `${local.getUTCFullYear()}-${local.getUTCMonth()}-${local.getUTCDate()}-${bucket}`;
-    const current = groups.get(key) ?? {
-      startMs: bucketStartUtcMs,
-      bars: [],
-    };
-    current.bars.push(bar);
-    groups.set(key, current);
-  }
-  const bars = Array.from(groups.values())
-    .filter((group) => group.bars.length === bucketMinutes)
-    .sort((a, b) => a.startMs - b.startMs)
-    .map((group, index) => {
-      const rows = group.bars.sort(
-        (a, b) => Number(a.timestamp_ns) - Number(b.timestamp_ns),
-      );
-      const first = rows[0];
-      const last = rows[rows.length - 1];
-      return {
-        symbol: String(source.symbol ?? first.symbol ?? "RELIANCE").toUpperCase(),
-        timeframe,
-        timestamp_ns: Math.round(group.startMs * 1_000_000),
-        open: Number(first.open),
-        high: Math.max(...rows.map((row) => Number(row.high))),
-        low: Math.min(...rows.map((row) => Number(row.low))),
-        close: Number(last.close),
-        volume: rows.reduce(
-          (total, row) => total + Number(row.volume ?? 0),
-          0,
-        ),
-        source: "user_csv",
-        sequence_number: index + 1,
-      };
-    });
-  return {
-    symbol: String(source.symbol ?? "RELIANCE").toUpperCase(),
-    timeframe,
-    bars,
-    snapshot_id: `${source.snapshot_id ?? "local-reliance"}:${timeframe}:closed`,
-    schema_version: source.schema_version ?? "candles.v1",
-  };
 }
 
 function formatPrice(value: unknown) {
@@ -4868,43 +4712,6 @@ function Research({ data }: { data: AppData }) {
               setImportingOhlcv(false);
             }
           }
-          const [timingSymbols, setTimingSymbols] = useState("RELIANCE, SBIN, TCS, INFY");
-          const [timingRunning, setTimingRunning] = useState(false);
-          const [timingProgress, setTimingProgress] = useState("");
-          const [timingResult, setTimingResult] = useState<any | null>(null);
-          const [timingError, setTimingError] = useState<string | null>(null);
-          async function runTimingResearch() {
-            setTimingRunning(true);
-            setTimingError(null);
-            setTimingResult(null);
-            try {
-              const symbols = timingSymbols.split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
-              if (symbols.length === 0) throw new Error("Enter at least one symbol");
-              const jobResp = await api.orbTimingSubmit({
-                symbols_source: "explicit",
-                symbols,
-                timeframe: "5m",
-              });
-              const jobId = (jobResp.data as any).job_id as string;
-              let job: any = null;
-              for (let i = 0; i < 600; i++) {
-                await new Promise((r) => setTimeout(r, 2000));
-                const resp = await api.orbTimingJob(jobId);
-                job = resp.data as any;
-                setTimingProgress(`${job.progress_pct ?? 0}% ${job.current_symbol ?? ""}`);
-                if (job.status === "completed" || job.status === "failed") break;
-              }
-              if (job?.status === "completed") {
-                setTimingResult(job.result);
-              } else {
-                setTimingError(job?.error ?? "research job did not complete");
-              }
-            } catch (err: any) {
-              setTimingError(String(err?.message ?? err));
-            } finally {
-              setTimingRunning(false);
-            }
-          }
           return (
             <div className="workspace">
               <Panel title="Research Workbench" span="wide" badge="mock">
@@ -4933,48 +4740,7 @@ function Research({ data }: { data: AppData }) {
                   ))}
                 </div>
       </Panel>
-              <Panel title="ORB Timing Lab (v1.97)" span="wide" badge="research only">
-                <div className="toolbar">
-                  <input
-                    value={timingSymbols}
-                    onChange={(e) => setTimingSymbols(e.target.value)}
-                    placeholder="RELIANCE, SBIN, TCS"
-                    style={{ minWidth: 280 }}
-                  />
-                  <button onClick={runTimingResearch} disabled={timingRunning}>
-                    {timingRunning ? `Running ${timingProgress}` : "Run Timing Research"}
-                  </button>
-                  {timingResult && (
-                    <a href={api.orbTimingExportUrl(timingResult.run_id)}>Download CSV</a>
-                  )}
-                </div>
-                {timingError && <small style={{ color: "#ff6b6b" }}>{timingError}</small>}
-                {timingResult && (
-                  <div className="capability-table compact">
-                    {timingResult.leaderboard?.map((entry: any) => (
-                      <div key={entry.symbol}>
-                        <b>{entry.symbol}</b>
-                        <span>
-                          {entry.verdict === "OK"
-                            ? `BEST ${entry.best_window_composite?.[0]}-${entry.best_window_composite?.[1]}`
-                            : entry.verdict}
-                        </span>
-                        <small>
-                          score {(entry.top_composite_score ?? 0).toFixed(2)} · spread {(entry.composite_spread ?? 0).toFixed(2)} · days {entry.session_days ?? 0}
-                        </small>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {timingResult && (
-                  <small>
-                    Window wins: {JSON.stringify(timingResult.universe_window_win_counts ?? {})} · Research only — no trade authority. Default windows: 09:20 / 09:30 / 09:35 / 09:40.
-                  </small>
-                )}
-                {!timingResult && !timingError && (
-                  <small>Per-stock ORB clock-window research (09:20 / 09:30 / 09:35 / 09:40) on 5m HSTRY data. Research only — no trade authority.</small>
-                )}
-              </Panel>
+              <TimingLab />
               <Panel title="Stock Memory Profile" span="wide" badge={stockMemoryProfile?.minimum_sample_pass ? "evidence pass" : "low evidence"}>
                 <div className="dna-grid">
                   <Metric label="Snapshots" value={String(stockMemoryProfile?.snapshot_count ?? 0)} />
@@ -5974,59 +5740,9 @@ function Research({ data }: { data: AppData }) {
 }
 
 function Replay({ data }: { data: AppData }) {
-  const [seed, setSeed] = useState(42);
-  const [session, setSession] = useState<any>(data.replay?.data);
-  const replay = session ?? data.replay?.data;
-  const firstEventTime = replay?.events?.[0]?.virtual_timestamp_ns ?? replay?.current_timestamp_ns ?? 0;
-  const lastEventTime = replay?.events?.[replay.events.length - 1]?.virtual_timestamp_ns ?? replay?.current_timestamp_ns ?? 0;
-  async function start() {
-    const response = await api.startReplay(seed);
-    setSession(response.data);
-  }
-  async function play() {
-    if (!replay?.session_id) return;
-    const response = await api.playReplay(replay.session_id);
-    setSession(response.data);
-  }
-  async function pause() {
-    if (!replay?.session_id) return;
-    const response = await api.pauseReplay(replay.session_id);
-    setSession(response.data);
-  }
-  async function step(steps = 1) {
-    if (!replay?.session_id) return;
-    const response = await api.stepReplay(replay.session_id, steps);
-    setSession(response.data);
-  }
-  async function seek(timestamp: number) {
-    if (!replay?.session_id) return;
-    const response = await api.seekReplay(replay.session_id, timestamp);
-    setSession(response.data);
-  }
   return (
     <div className="workspace">
-      <Panel title="Deterministic Replay" span="wide" badge={replay?.state ?? "paused"}>
-        <div className="toolbar">
-          <input type="number" value={seed} onChange={(e) => setSeed(Number(e.target.value))} />
-          <button onClick={start}>Start Seeded Replay</button>
-          <button onClick={play}>Play</button>
-          <button onClick={pause}>Pause</button>
-          <button onClick={() => step(1)}>Step 1</button>
-          <button onClick={() => step(5)}>Step 5</button>
-          <button onClick={() => seek(firstEventTime)}>Seek Start</button>
-          <button onClick={() => seek(lastEventTime)}>Seek End</button>
-          <span>Session: {replay?.session_id}</span>
-        </div>
-        <div className="replay-strip">
-          <Metric label="Seed" value={String(replay?.seed ?? seed)} />
-          <Metric label="State" value={replay?.state ?? "pending"} />
-          <Metric label="Current ns" value={String(replay?.current_timestamp_ns ?? 0)} />
-          <Metric label="Events" value={String(replay?.events?.length ?? 0)} />
-        </div>
-        <div className="event-list">
-          {replay?.events.map((event: any) => <div className="event" key={event.event_id}><b>#{event.sequence_number}</b><span>{event.symbol}</span><span>{String(event.payload.price)}</span><small>{event.watermark?.slice(0, 12)}</small></div>)}
-        </div>
-      </Panel>
+      <ReplayControls initial={data.replay?.data} />
       <ReplayEvidencePanels data={data} />
     </div>
   );

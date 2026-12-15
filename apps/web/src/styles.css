@@ -1146,3 +1146,5 @@ p { color: var(--muted); line-height: 1.45; }
   .comparison-grid { grid-template-columns: 1fr; }
 }
 
+.rail { overflow-y: auto; }
+.rail .orb-link { display:grid; place-items:center; padding:10px 4px; min-width:66px; font-size:12px; font-weight:700; border:1px solid #416699; border-radius:7px; color:#b5d5ff; text-decoration:none; }

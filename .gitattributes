@@ -1,2 +1,38 @@
 # Preserve exact original line endings inside the verified ORB source appendix.
 /docs/ORB_DOCUMENT_INDEX.md -text
+
+# Keep ORB audit and recovery hashes stable on Windows with core.autocrlf=true.
+/apps/api/app/behavior/real_indicator_adapter.py text eol=lf
+/apps/api/tests/test_stock_chart_empty.py text eol=lf
+/apps/api/tests/test_stock_chart_patterns.py text eol=lf
+/apps/web/src/api/client.ts text eol=lf
+/apps/web/src/components/orb-design/price-chart.tsx text eol=lf
+/apps/web/src/components/orb-integration/DeskChart.tsx text eol=lf
+/apps/web/src/components/orb-integration/DeskEvidence.tsx text eol=lf
+/apps/web/src/components/orb-integration/DevelopmentAudit.tsx text eol=lf
+/apps/web/src/components/orb-integration/OrbDesk.tsx text eol=lf
+/apps/web/src/components/orb-integration/contracts.ts text eol=lf
+/apps/web/src/components/orb-integration/desk.css text eol=lf
+/apps/web/src/components/orb-integration/registry.ts text eol=lf
+/apps/web/src/components/orb-integration/stockChart.css -text
+/apps/web/src/components/orb-integration/useOrbConnection.ts text eol=lf
+/apps/web/src/orbShared.ts text eol=lf
+/apps/web/src/styles.css -text
+/docs/fable/ORB_CHART_PLAN.md -text
+/docs/fable/orb-integration/ORB_SOURCE_OCCURRENCES.json text eol=lf
+/scripts/orb-checks/chart-calculations.py text eol=lf
+/scripts/orb-checks/chartcheck.cjs text eol=lf
+/scripts/orb-checks/chartcompare.cjs text eol=lf
+/scripts/orb-checks/chartsmoke.cjs text eol=lf
+/scripts/orb-checks/fixture.py -text
+/scripts/orb-checks/levels.cjs text eol=lf
+/scripts/orb_occurrences.cjs text eol=lf
+/scripts/orb_registry.py text eol=lf
+/scripts/orb_status.py text eol=lf
+/scripts/stock_chart_bridge.js text eol=lf
+/scripts/stock_chart_catalog.py text eol=lf
+/scripts/stock_chart_empty.py text eol=lf
+/scripts/stock_chart_engine.py text eol=lf
+/scripts/stock_chart_patterns.js text eol=lf
+/scripts/stock_chart_patterns.py text eol=lf
+/scripts/stock_chart_service.py text eol=lf

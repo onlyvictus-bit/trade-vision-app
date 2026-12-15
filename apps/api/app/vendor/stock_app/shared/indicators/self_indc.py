@@ -6418,10 +6418,18 @@ def _fmfm_build_order_blocks(work: pd.DataFrame, atr: pd.Series, lookback: int =
     for idx, value in pl.tail(limit).items():
         i = work.index.get_loc(idx)
         atr_v = float(atr.iloc[i]) if pd.notna(atr.iloc[i]) else float((work["high"] - work["low"]).rolling(14).mean().iloc[i])
+        # A confirmed pivot can occur before the ATR warm-up window.  That
+        # historical pivot has no finite zone width, so it cannot describe a
+        # usable order block.  Skipping only that zone preserves later,
+        # fully-formed pivots and keeps the public payload strict-JSON safe.
+        if not np.isfinite(atr_v) or atr_v <= 0:
+            continue
         zones.append({"start_index": int(i), "end_index": len(work) - 1, "top": round(float(value + atr_v), 4), "bottom": round(float(value), 4), "direction": "bull", "label": "DEMAND ZONE"})
     for idx, value in ph.tail(limit).items():
         i = work.index.get_loc(idx)
         atr_v = float(atr.iloc[i]) if pd.notna(atr.iloc[i]) else float((work["high"] - work["low"]).rolling(14).mean().iloc[i])
+        if not np.isfinite(atr_v) or atr_v <= 0:
+            continue
         zones.append({"start_index": int(i), "end_index": len(work) - 1, "top": round(float(value), 4), "bottom": round(float(value - atr_v), 4), "direction": "bear", "label": "SUPPLY ZONE"})
     return sorted(zones, key=lambda z: z["start_index"])[-limit * 2:]
 

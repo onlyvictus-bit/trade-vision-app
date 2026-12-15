@@ -216,10 +216,35 @@ export const api = {
               "2026-01-05T09:18:00+05:30,101.2,101.8,101,101.6,13000",
             ].join("\n"),
           }, envelope(BehaviorOhlcvImportSchema)),
-          behaviorImportLocalReliancePreview: (rows = 390, position: "head" | "tail" = "tail") => get(
-            `/api/v1/behavior/data/local/reliance-1m/preview?rows=${rows}&position=${position}&persist_snapshot=true`,
+          behaviorImportOhlcv: (payload: unknown) => post(
+            "/api/v1/behavior/data/import/ohlcv",
+            payload,
             envelope(BehaviorOhlcvImportSchema),
           ),
+          behaviorImportLocalReliancePreview: (
+            rows = 390,
+            position: "head" | "tail" = "tail",
+            persistSnapshot = true,
+          ) => get(
+            `/api/v1/behavior/data/local/reliance-1m/preview?rows=${rows}&position=${position}&persist_snapshot=${persistSnapshot}`,
+            envelope(BehaviorOhlcvImportSchema),
+          ),
+          trendforgeIntakes: () => get("/api/v1/integrations/trendforge/intakes?limit=5",envelope(z.array(z.record(z.unknown())))),
+          orbBuild: (payload: unknown) => post(
+            "/api/v1/orb/build",
+            payload,
+            envelope(z.object({}).passthrough()),
+          ),
+          orbPlaybooks: (symbol?: string, timeframe?: string) => {
+            const params = new URLSearchParams();
+            if (symbol) params.set("symbol", symbol);
+            if (timeframe) params.set("timeframe", timeframe);
+            const suffix = params.size ? `?${params.toString()}` : "";
+            return get(
+              `/api/v1/orb/playbooks${suffix}`,
+              envelope(z.array(z.object({}).passthrough())),
+            );
+          },
           orbTimingSubmit: (payload: unknown) => post(
             "/api/v1/orb/timing-research",
             payload,
@@ -451,7 +476,7 @@ export const api = {
   nineCandlePathAnalogs: (symbol = "RELIANCE", timeframe = "1m", limit = 8) => get(`/api/v1/behavior/9c-dna/path-analogs/${encodeURIComponent(symbol)}?timeframe=${encodeURIComponent(timeframe)}&limit=${encodeURIComponent(String(limit))}`, envelope(z.object({}).passthrough())),
   nineCandleOodStatus: (symbol = "RELIANCE", timeframe = "1m") => get(`/api/v1/behavior/9c-dna/ood-status/${encodeURIComponent(symbol)}?timeframe=${encodeURIComponent(timeframe)}`, envelope(z.object({}).passthrough())),
   nineCandleHypotheses: (symbol = "RELIANCE", timeframe = "1m") => get(`/api/v1/behavior/9c-dna/hypotheses/${encodeURIComponent(symbol)}?timeframe=${encodeURIComponent(timeframe)}`, envelope(z.object({}).passthrough())),
-  nineCandleCalibration: (symbol = "RELIANCE", timeframe = "1m") => get(`/api/v1/behavior/9c-dna/calibration?symbol=${encodeURIComponent(symbol)}&timeframe=${encodeURIComponent(timeframe)}`, envelope(z.object({}).passthrough())),
+  nineCandleCalibration: (symbol = "RELIANCE", timeframe = "1m") => get(`/api/v1/behavior/9c-dna/calibration?symbol=${encodeURIComponent(symbol)}&timeframe=${encodeURIComponent(timeframe)}`, envelope(z.union([z.array(z.object({predicted_bucket:z.string(),sample_count:z.number().int().nonnegative(),actual_target_rate:z.number().min(0).max(1),actual_stop_rate:z.number().min(0).max(1),calibration_error:z.number().min(0).max(1)})), z.object({bins:z.array(z.object({}).passthrough())}).passthrough()]))),
   nineCandlePromotionGuard: (symbol = "RELIANCE", timeframe = "1m") => get(`/api/v1/behavior/9c-dna/model-promotion-guard?symbol=${encodeURIComponent(symbol)}&timeframe=${encodeURIComponent(timeframe)}`, envelope(z.object({}).passthrough())),
   tvProdRed001: (symbol = "RELIANCE", timeframe = "1m") => get(`/api/v1/behavior/red-team/tv-prod-red-001?symbol=${encodeURIComponent(symbol)}&timeframe=${encodeURIComponent(timeframe)}`, envelope(z.object({}).passthrough())),
 };
