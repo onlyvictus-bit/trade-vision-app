@@ -285,6 +285,8 @@ def apply(rows,revision):
    row.update(verification_status='STALE',overall_status='AMBER',test_results='STALE',blocker='Revision or dependencies changed: '+', '.join(stale),status_reason='Re-run affected tests before relying on this evidence.',next_action='Repeat the affected checks.')
  from orb_followup import apply_followup
  apply_followup(rows,catalog,revision)
+ from orb_ticket_audit import apply_reviews
+ apply_reviews(rows,catalog,routes,result,revision)
  for parent in [r for r in rows if not r['parent_id']]:
   kids=[r for r in rows if r['parent_id']==parent['feature_id']]
   counts=Counter(r['overall_status'] for r in kids)

@@ -253,8 +253,9 @@ export const api = {
             payload,
             envelope(z.object({}).passthrough()),
           ),
-          orbPlaybooks: (symbol?: string, timeframe?: string) => {
+          orbPlaybooks: (symbol?: string, timeframe?: string, includeRetired = false) => {
             const params = new URLSearchParams();
+            if (includeRetired) params.set("include_retired", "true");
             if (symbol) params.set("symbol", symbol);
             if (timeframe) params.set("timeframe", timeframe);
             const suffix = params.size ? `?${params.toString()}` : "";
@@ -295,6 +296,15 @@ export const api = {
             `/api/v1/paper-guidance/paper-records?symbol=${encodeURIComponent(symbol)}&timeframe=${encodeURIComponent(timeframe)}`,
             envelope(z.array(z.object({}).passthrough())),
           ),
+          reviewPaperTicket: (payload: {
+            guidance_id: string; source_snapshot_hash: string; deterministic_hash: string;
+            decision: "MODIFY_REQUESTED" | "REJECTED"; reviewed_by: string; reason: string;
+          }) => post("/api/v1/paper-guidance/orb-tickets/review", payload,
+            envelope(z.object({
+              guidance_id:z.string(), source_snapshot_hash:z.string(), deterministic_hash:z.string(),
+              can_record_paper:z.literal(false),
+              review:z.object({decision:z.string(), reviewed_by:z.string(), reason:z.string(), reviewed_at:z.string()})
+            }))),
           paperGuidanceRecordSimulated: (payload: unknown) => post(
             "/api/v1/paper-guidance/record-simulated",
             payload,

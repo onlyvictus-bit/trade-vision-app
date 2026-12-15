@@ -8,7 +8,9 @@ from ..models import (
     now_iso,
 )
 from .atomic_json_store import load_record_map, update_record_map
-from .orb_guidance import load_guidance_ticket
+from . import orb_guidance
+from .atomic_json_store import locked_records
+from ..models import OrbGuidanceTicket, PaperTicketReview, PaperTicketReviewRequest
 from .paper_guidance_config import load_paper_guidance_storage_config
 
 
@@ -19,12 +21,49 @@ SIMULATED_PAPER_STORE_PATH = load_paper_guidance_storage_config().paper_store_pa
 def record_simulated_paper_trade(
     request: SimulatedPaperRecordApprovalRequest,
 ) -> SimulatedPaperTradeRecord:
-    ticket = load_guidance_ticket(request.guidance_id, require_fresh=True)
+    # Both decisions lock guidance first and the paper ledger second.
+    with locked_records(orb_guidance.ORB_GUIDANCE_STORE_PATH) as rows:
+        ticket = orb_guidance.validate_stored_ticket(rows.get(request.guidance_id))
+        return _record(request, ticket)
+
+
+def review_paper_ticket(request: PaperTicketReviewRequest) -> OrbGuidanceTicket:
+    def decide(rows):
+        row = rows.get(request.guidance_id)
+        if row is None:
+            raise KeyError("Ticket not found")
+        ticket = OrbGuidanceTicket.model_validate(row)
+        if (ticket.guidance_id != request.guidance_id
+                or ticket.source_snapshot_hash != request.source_snapshot_hash
+                or ticket.deterministic_hash != request.deterministic_hash):
+            raise ValueError("Ticket identity changed. Refresh the proposal.")
+        if ticket.review:
+            if ticket.review.model_dump(exclude={"reviewed_at"}) == request.model_dump():
+                return rows, ticket
+            raise ValueError("Ticket already reviewed")
+        orb_guidance.validate_stored_ticket(row)
+        _require_eligible(ticket)
+        if any(r.get("guidance_id") == ticket.guidance_id
+               for r in load_record_map(SIMULATED_PAPER_STORE_PATH).values()):
+            raise ValueError("Ticket already recorded")
+        review = PaperTicketReview(**request.model_dump(), reviewed_at=now_iso())
+        row.update(review=review.model_dump(mode="json"), can_record_paper=False)
+        return rows, OrbGuidanceTicket.model_validate(row)
+
+    return update_record_map(orb_guidance.ORB_GUIDANCE_STORE_PATH, decide)
+
+
+def _record(request, ticket):
     if ticket is None:
         raise KeyError(f"ORB guidance {request.guidance_id} was not found")
     if ticket.source_snapshot_hash != request.source_snapshot_hash:
         raise ValueError("Source snapshot hash does not match the server guidance ticket")
-    if not ticket.can_record_paper or ticket.final_band != "ENTER_PAPER":
+    _require_eligible(ticket)
+    return _insert_record(request, ticket)
+
+
+def _require_eligible(ticket):
+    if ticket.review or not ticket.can_record_paper or ticket.final_band != "ENTER_PAPER":
         raise ValueError("Guidance is not eligible for simulated paper recording")
     if (
         ticket.entry_plan is None
@@ -35,6 +74,8 @@ def record_simulated_paper_trade(
     ):
         raise ValueError("Guidance ticket is missing proof-backed paper fields")
 
+
+def _insert_record(request, ticket):
     record_id = str(
         uuid5(
             NAMESPACE_URL,

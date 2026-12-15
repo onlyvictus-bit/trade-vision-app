@@ -103,6 +103,7 @@ from .models import (
     OrbGuidanceTicket,
     OrbPaperReliabilityReport,
     PaperGuidanceStorageMonitor,
+    PaperTicketReviewRequest,
     SimulatedPaperRecordApprovalRequest,
     SimulatedPaperLifecycleObservationRequest,
     SimulatedPaperLifecycleOutcome,
@@ -400,6 +401,7 @@ from .behavior.orb_guidance import (
 )
 from .behavior.simulated_paper_ledger import (
     list_simulated_paper_trades,
+    review_paper_ticket,
     record_simulated_paper_trade,
 )
 from .behavior.atomic_json_store import AtomicJsonStoreError
@@ -5733,6 +5735,22 @@ async def paper_guidance_orb_tickets(
 
 
 @app.post(
+    "/api/v1/paper-guidance/orb-tickets/review",
+    response_model=ApiEnvelope[OrbGuidanceTicket],
+)
+async def paper_guidance_review(payload: PaperTicketReviewRequest):
+    try:
+        ticket = review_paper_ticket(payload)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except AtomicJsonStoreError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return envelope(ticket, capability_status=CapabilityStatus.MOCK, trust=0.0)
+
+
+@app.post(
     "/api/v1/paper-guidance/record-simulated",
     response_model=ApiEnvelope[SimulatedPaperTradeRecord],
 )
@@ -5954,9 +5972,9 @@ async def orb_playbook_promote(payload: OrbPlaybookPromotionRequest):
     "/api/v1/orb/playbooks",
     response_model=ApiEnvelope[list[OrbPlaybook]],
 )
-async def orb_playbooks(symbol: str | None = None, timeframe: str | None = None):
+async def orb_playbooks(symbol: str | None = None, timeframe: str | None = None, include_retired: bool = False):
     return envelope(
-        list_orb_playbooks(symbol=symbol, timeframe=timeframe),
+        list_orb_playbooks(symbol=symbol, timeframe=timeframe, active_only=not include_retired),
         capability_status=CapabilityStatus.MOCK,
     )
 

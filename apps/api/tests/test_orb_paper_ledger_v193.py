@@ -199,3 +199,59 @@ def test_tv_v193_010_openapi_and_capability_are_exposed():
     names = {item["name"] for item in capabilities}
     assert "ORB Jarvis Guidance" in names
     assert "ORB Simulated Paper Ledger" in names
+
+
+REVIEW_URL = "/api/v1/paper-guidance/orb-tickets/review"
+
+
+def _review():
+    return dict(guidance_id="guidance-eligible", source_snapshot_hash="b"*64,
+                deterministic_hash="c"*64, reviewed_by="QA", reason="Check risk",
+                decision="MODIFY_REQUESTED")
+
+
+@pytest.mark.parametrize("decision", ["MODIFY_REQUESTED", "REJECTED"])
+def test_persisted_review(decision):
+    _save_guidance_ticket(_ticket())
+    body = dict(_review(), decision=decision)
+    saved = client.post(REVIEW_URL, json=body)
+    assert saved.status_code == 200
+    assert saved.json()["data"]["review"]["decision"] == decision
+    assert not _save_guidance_ticket(_ticket()).can_record_paper
+    assert client.post(REVIEW_URL, json=body).json()["data"] == saved.json()["data"]
+    assert client.post(REVIEW_URL, json=dict(body, reason="changed")).status_code == 409
+    with pytest.raises(ValueError):
+        record_simulated_paper_trade(_approval())
+    assert not list_simulated_paper_trades()
+
+
+def test_review_guards():
+    from app.behavior import orb_guidance as orb
+    body = _review()
+    assert client.post(REVIEW_URL, json=body).status_code == 404
+    _save_guidance_ticket(_ticket(can_record=False))
+    assert client.post(REVIEW_URL, json=body).status_code == 409
+    _save_guidance_ticket(_ticket())
+    for field in ("reason", "reviewed_by"):
+        assert client.post(REVIEW_URL, json={**body, field:"  "}).status_code == 422
+    for field in ("source_snapshot_hash", "deterministic_hash"):
+        assert client.post(REVIEW_URL, json={**body, field:"f"*64}).status_code == 409
+    def expire(rows):
+        rows[body["guidance_id"]]["_store_metadata"]["expires_at_ns"] = 1
+        return rows, None
+    orb.update_record_map(orb.ORB_GUIDANCE_STORE_PATH, expire)
+    assert client.post(REVIEW_URL, json=body).status_code == 409
+    _save_guidance_ticket(_ticket())
+    record_simulated_paper_trade(_approval())
+    assert client.post(REVIEW_URL, json=body).status_code == 409
+
+
+def test_review_races_record():
+    from concurrent.futures import ThreadPoolExecutor
+    _save_guidance_ticket(_ticket())
+    with ThreadPoolExecutor(2) as pool:
+        review = pool.submit(client.post, REVIEW_URL, json=_review())
+        record = pool.submit(client.post, "/api/v1/paper-guidance/record-simulated",
+                             json=_approval().model_dump())
+    assert sorted([review.result().status_code, record.result().status_code]) == [200, 409]
+    assert bool(list_simulated_paper_trades()) == (record.result().status_code == 200)

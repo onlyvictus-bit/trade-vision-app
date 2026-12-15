@@ -6,12 +6,12 @@
     "leaves": 251,
     "parentRows": 37,
     "counts": {
-      "AMBER": 199,
+      "AMBER": 213,
       "BLUE": 14,
-      "RED": 24,
-      "GREEN": 14
+      "RED": 21,
+      "GREEN": 3
     },
-    "sourceIndex": 2426,
+    "sourceIndex": 2435,
     "manualCopy": true,
     "export": true,
     "mobileOverflow": 0,
@@ -1643,5 +1643,64 @@
       "saved_timing_rows": 4
     }
   },
-  "current_scope": "See connection_followup for the latest scoped tests. Top-level backend_passed and observed_at belong to the historical baseline."
+  "current_scope": "ticket_review is the current scoped receipt. Earlier test suites and connection_followup are historical.",
+  "ticket_review": {
+    "revision": "0546ea638d0170093569b19063eadb1771268552",
+    "observed_at": "2026-12-15T18:36:36.052093+00:00",
+    "sources": {
+      "apps/api/app/behavior/atomic_json_store.py": "740be87c66558a49f165566f2bd325aba996e00999a0cc7bd6a5fce488fd50b8",
+      "apps/api/app/behavior/orb_guidance.py": "f87c461782701dedc11ea7410c3730077e8479799d2c9a3a2e56b19518d40065",
+      "apps/api/app/behavior/simulated_paper_ledger.py": "4db17bba314925942ea973811a4ca5c2d84a9d3cac99dc21dc1bf43776676174",
+      "apps/api/app/main.py": "65a754df128df7bef98ad7cb44581e0dff4a9941e5b53ebdb6d8fe4f51570520",
+      "apps/api/app/models.py": "6ca18ce97e26433098fd56323603e04767ab030464618990675bc18b7d3d89de",
+      "apps/api/app/orb/proof.py": "d1db5af38533eac408aab0fcdce02e5b76902b6abee6cb3e605e4068fb3b6260",
+      "apps/api/tests/test_orb_paper_ledger_v193.py": "8f1b12b178b618b5b182def4c8006a1a947b2ed74495f81ebaa2f80aece31974",
+      "apps/api/tests/test_orb_v191.py": "adf6e94fe07e3a2d5f302cf18938c59572ed44324c039a6113674094cd4979ff",
+      "apps/web/src/api/client.ts": "d1a32d54c285f2b9228aca8eaf50ca2d8c240a6cfc7890aef89ba8cd51766a9f",
+      "apps/web/src/components/orb-integration/OrbDesk.tsx": "41096404328ef119b592b5356f22f02cef8c13fd85fd460ccb95e68e65b1386c",
+      "apps/web/src/components/orb-integration/useOrbConnection.ts": "c65ca60c33ce99924b4d06ea3e9584d59ddbe99a4f52080a50d4a27ca1b6ddd0",
+      "scripts/orb-checks/review.cjs": "5e548a69e1cf79703a7e2eedf1a21ceb362b7dd7f0a9ee0948c9699ed6042146",
+      "scripts/orb-checks/review-server.py": "b1aac5c05a17f6a1a4b7c5935d95e2b63d5dbe16e15248c4b9db4fa5d814a8f6"
+    },
+    "identity": "Local 6d13663941da826d",
+    "features": {
+      "V01.04": "MODIFY_REQUESTED",
+      "V01.05": "REJECTED",
+      "R05.04": "Retirement history"
+    },
+    "browser": {
+      "scope": "Synthetic eligible ticket from v193 using an isolated server. Real ledger, expiry, lifecycle and browser. No broker.",
+      "MODIFY_REQUESTED": true,
+      "REJECTED": true,
+      "retirement": true,
+      "reload": true,
+      "recordWrites": 0
+    },
+    "tests": "122 passed, 12 warnings",
+    "build": "TypeScript + Vite passed",
+    "audit": {
+      "leaves": 251,
+      "parentRows": 37,
+      "counts": {
+        "AMBER": 213,
+        "BLUE": 14,
+        "RED": 21,
+        "GREEN": 3
+      },
+      "sourceIndex": 2435,
+      "manualCopy": true,
+      "export": true,
+      "mobileOverflow": 0,
+      "sample": {
+        "alphamot": 37,
+        "betastl": 37,
+        "gammapharm": 37,
+        "deltacem": 37,
+        "epsilonfmg": 37,
+        "crudeoil": 37,
+        "synvolt": 37
+      },
+      "errors": []
+    }
+  }
 }

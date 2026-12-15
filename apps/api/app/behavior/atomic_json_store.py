@@ -31,6 +31,13 @@ def load_record_map(path: Path) -> dict[str, dict]:
         return _read_record_map(path, allow_recovery=True)
 
 
+@contextmanager
+def locked_records(path: Path):
+    """Hold the source lock through a dependent write to another store."""
+    with _PROCESS_LOCK, _exclusive_file_lock(path):
+        yield _read_record_map(path, allow_recovery=True)
+
+
 def update_record_map(
     path: Path,
     update: Callable[[dict[str, dict]], tuple[dict[str, dict], T]],

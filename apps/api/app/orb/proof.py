@@ -170,7 +170,12 @@ def promote_orb_playbook(request: OrbPlaybookPromotionRequest) -> OrbPlaybook:
             and value.get("timeframe") == playbook.timeframe
             and value.get("status") == "active"
         ):
-            value["status"] = "retired"
+            value.update(
+                status="retired",
+                retirement_reason="Superseded by a new proof-backed playbook",
+                retired_at=playbook.promoted_at,
+                replaced_by=playbook_id,
+            )
             records[key] = value
     records[playbook_id] = playbook.model_dump(mode="json")
     _write_records(ORB_PLAYBOOK_STORE_PATH, records)

@@ -226,7 +226,9 @@ def run_paper_guidance_with_orb(
         warnings=warnings,
         reasons=reasons,
     )
-    _save_guidance_ticket(ticket)
+    ticket = _save_guidance_ticket(ticket)
+    if ticket.review:
+        blockers = [*blockers, ticket.review.decision]
 
     orb_receipt = _orb_receipt(base, orb_result, ticket)
     arbiter_receipt = _arbiter_receipt(base, arbiter)
@@ -333,6 +335,10 @@ def load_guidance_ticket(
     now_ns: int | None = None,
 ) -> OrbGuidanceTicket | None:
     payload = _load_records(ORB_GUIDANCE_STORE_PATH).get(guidance_id)
+    return validate_stored_ticket(payload, require_fresh=require_fresh, now_ns=now_ns)
+
+
+def validate_stored_ticket(payload, *, require_fresh=True, now_ns=None):
     if payload is None:
         return None
     if require_fresh:
@@ -625,7 +631,7 @@ def _clean_base_warnings(values: list[str]) -> list[str]:
     ]
 
 
-def _save_guidance_ticket(ticket: OrbGuidanceTicket) -> None:
+def _save_guidance_ticket(ticket: OrbGuidanceTicket) -> OrbGuidanceTicket:
     settings = load_paper_guidance_storage_config()
     stored_at_ns = time.time_ns()
     payload = ticket.model_dump(mode="json")
@@ -637,10 +643,18 @@ def _save_guidance_ticket(ticket: OrbGuidanceTicket) -> None:
     }
 
     def _upsert(records: dict[str, dict]):
+        previous = records.get(ticket.guidance_id)
+        if previous and previous.get("review") is not None:
+            saved = OrbGuidanceTicket.model_validate(previous)
+            if (saved.source_snapshot_hash, saved.deterministic_hash) != (
+                ticket.source_snapshot_hash, ticket.deterministic_hash
+            ):
+                raise ValueError("Reviewed ticket identity changed. Use a fresh decision snapshot.")
+            return records, saved
         records[ticket.guidance_id] = payload
-        return records, None
+        return records, ticket
 
-    update_record_map(ORB_GUIDANCE_STORE_PATH, _upsert)
+    return update_record_map(ORB_GUIDANCE_STORE_PATH, _upsert)
 
 
 def _load_records(path: Path) -> dict[str, dict]:

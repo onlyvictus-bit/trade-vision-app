@@ -21,7 +21,7 @@ def apply_followup(rows,catalog,revision):
   row["dependency_paths"]=list(dict.fromkeys(row["dependency_paths"]+[n for n in sources if n.startswith(("apps/","scripts/"))]))
   row["dependency_hashes"]={n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() if (ROOT/n).is_file() else "MISSING" for n in row["dependency_paths"]}
   changed=[n for n,h in sources.items() if not (ROOT/n).is_file() or hashlib.sha256((ROOT/n).read_bytes()).hexdigest()!=h]
-  if changed:
+  if changed and row["connection_status"] in ("CONNECTED","LOCAL_UI"):
    row.update(verification_status="STALE",overall_status="AMBER",test_results="STALE",last_verified_at=None,
      status_reason="Follow-up source changed. Repeat the affected checks.",blocker=", ".join(changed))
   row["working_tree_identity"]=ledger.get("working_tree_identity","local follow-up on "+revision)

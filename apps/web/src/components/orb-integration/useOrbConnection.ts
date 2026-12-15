@@ -121,7 +121,7 @@ export function useOrbConnection(options: UseOrbConnectionOptions) {
       read("records", api.paperGuidancePaperRecords(symbol, options.timeframe), (response) => setRecords(response.data as Record<string, unknown>[])),
       read("outcomes", api.paperGuidancePaperOutcomes(), (response) => setOutcomes(response.data as Record<string, unknown>[])),
       read("monitor", api.paperGuidanceStorageMonitor(), (response) => setMonitor(response.data as Record<string, unknown>)),
-      read("playbooks", api.orbPlaybooks(symbol, options.timeframe), (response) => setPlaybooks(response.data as Record<string, unknown>[])),
+      read("playbooks", api.orbPlaybooks(symbol, options.timeframe, true), (response) => setPlaybooks(response.data as Record<string, unknown>[])),
     ]);
     if (isCurrent(sequence)) setPhase("idle");
   }, [clearIssue, isCurrent, options.timeframe, setIssue, symbol, timeoutMs]);

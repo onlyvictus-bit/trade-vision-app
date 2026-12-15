@@ -4817,6 +4817,9 @@ class OrbPlaybookPromotionRequest(BaseModel):
 
 
 class OrbPlaybook(BaseModel):
+    retirement_reason: str | None = None
+    retired_at: str | None = None
+    replaced_by: str | None = None
     playbook_version: str
     playbook_id: str
     symbol: str
@@ -4836,7 +4839,22 @@ class OrbPlaybook(BaseModel):
     live_trading_blocked: Literal[True] = True
 
 
+class PaperTicketReviewRequest(BaseModel):
+    model_config = {"extra": "forbid", "str_strip_whitespace": True}
+    guidance_id: str = Field(min_length=1, max_length=80)
+    source_snapshot_hash: str = Field(min_length=64, max_length=64)
+    deterministic_hash: str = Field(min_length=64, max_length=64)
+    decision: Literal["MODIFY_REQUESTED", "REJECTED"]
+    reason: str = Field(min_length=1, max_length=500)
+    reviewed_by: str = Field(min_length=1, max_length=80)
+
+
+class PaperTicketReview(PaperTicketReviewRequest):
+    reviewed_at: str
+
+
 class OrbGuidanceTicket(BaseModel):
+    review: PaperTicketReview | None = None
     ticket_version: str
     guidance_id: str
     symbol: str

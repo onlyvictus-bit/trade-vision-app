@@ -76,7 +76,11 @@ export default function OrbDesk(){
  const safety=useSafety(refresh),guard=safety.data;
  const safe=guard?.mode==="MOCK"&&guard?.kill==="armed"&&guard?.simulation_only===true&&guard?.live_order_routing_enabled===false&&guard?.allows_live_orders===false;
  const c=useOrbConnection({symbol,timeframe:tf,direction,reservedBars:reserve,localRows});
- const busy=c.phase!=="idle"&&c.phase!=="error";
+ const [submitting,setSubmitting]=useState(false);
+ const [reviewMessage,setReviewMessage]=useState("");
+ const [reason,setReason]=useState("");
+ const [decision,setDecision]=useState<"MODIFY_REQUESTED"|"REJECTED"|null>(null);
+ const busy=submitting||c.phase!=="idle"&&c.phase!=="error";
  const source=c.importResult?.series;
  const [replay,moveReplay]=useState<ReplayPoint|null>(null),[chartInterval,chartTF]=useState("1m");
  const replayRun=useRef<{data:NonNullable<typeof c.importResult>,bars:number}|null>(null);
@@ -114,8 +118,9 @@ export default function OrbDesk(){
    c.monitor?.integrity_passed===true&&c.tickets.some(t=>t.guidance_id===ticket.guidance_id&&t.source_snapshot_hash===ticket.source_snapshot_hash&&t.can_record_paper===true&&t.deterministic_hash===ticket.deterministic_hash&&t.proof_hash===ticket.proof_hash&&JSON.stringify(t.entry_plan)===JSON.stringify(ticket.entry_plan))&&
    [plan?.entry,plan?.stop,plan?.target].every(v=>Number.isFinite(v)&&v>0);
  const blockers=[...new Set<string>([...(guidance?.blockers??[]),...(ticket?.blockers??[])])];
- const primary=replay?"Replay changed · guidance cleared":!safe?(safety.failed?"Safety check unavailable":guard?"Practice guard blocked":"Checking practice guard"):issue.length?"Request needs attention":busy?"Checking data":recorded?"Already recorded":ticket?.candidate_state==="NO_PLAYBOOK"?"No active proof-backed playbook":blockers[0]??(canRecord?"Human confirmation required":guidance?"No eligible proposal":"No analysis yet");
- const next=replay?"Pause and rerun guidance":!safe?"Check order guard":busy?"Wait for response":recorded?"Reopen paper record":canRecord?"Review paper proposal":!guidance?"Load saved candles":ticket?.candidate_state==="NO_PLAYBOOK"?"Check playbook":"Inspect the evidence";
+ const savedReview=c.tickets.find(t=>t.guidance_id===ticket?.guidance_id&&t.source_snapshot_hash===ticket?.source_snapshot_hash)?.review as Row|undefined;
+ const primary=replay?"Replay changed · guidance cleared":!safe?(safety.failed?"Safety check unavailable":guard?"Practice guard blocked":"Checking practice guard"):issue.length?"Request needs attention":busy?"Checking data":recorded?"Already recorded":savedReview?String(savedReview.decision):ticket?.candidate_state==="NO_PLAYBOOK"?"No active proof-backed playbook":blockers[0]??(canRecord?"Human confirmation required":guidance?"No eligible proposal":"No analysis yet");
+ const next=replay?"Pause and rerun guidance":!safe?"Check order guard":busy?"Wait for response":recorded?"Reopen paper record":savedReview?"Use a fresh proposal":canRecord?"Review paper proposal":!guidance?"Load saved candles":ticket?.candidate_state==="NO_PLAYBOOK"?"Check playbook":"Inspect the evidence";
  useEffect(()=>{if(source&&cutoff)void c.buildCandidate()},[source,cutoff]);
  useEffect(()=>{if(!canRecord)dialog.current?.close()},[canRecord]);
  useEffect(()=>{
@@ -172,25 +177,55 @@ export default function OrbDesk(){
   <select aria-label="Direction" disabled={c.phase==="recording"||c.phase==="observing"} value={direction} onChange={e=>side(e.target.value as OrbDeskDirection)}><option value="long">Study long</option><option value="short">Study short</option></select>
   <button className="od-go" disabled={busy||!!replay?.playing||replayBars<0} onClick={run}>{busy?c.phase.replaceAll("_"," "):"Run paper guidance"}</button>
  </div>;
+ useEffect(()=>{setReviewMessage("")},[ticket?.guidance_id]);
+ async function saveReview(){
+   if(!ticket||!canRecord||!decision||review!==ticket.guidance_id||!reason.trim()||!operator.trim())return;
+   const request={guidance_id:ticket.guidance_id,source_snapshot_hash:ticket.source_snapshot_hash,
+     deterministic_hash:String(ticket.deterministic_hash),decision,reason:reason.trim(),reviewed_by:operator.trim()};
+   setSubmitting(true);
+   dialog.current?.close();
+   try{
+     const {data}=await api.reviewPaperTicket(request);
+     if(data.guidance_id!==request.guidance_id||data.source_snapshot_hash!==request.source_snapshot_hash||
+        data.deterministic_hash!==request.deterministic_hash||data.review.decision!==decision||
+        data.review.reason!==request.reason||data.review.reviewed_by!==request.reviewed_by)throw Error();
+     setReviewMessage(decision==="REJECTED"?"Ticket rejected.":"Modification requested. A fresh proposal needs approval.");
+   }catch{
+     setReviewMessage("Decision unconfirmed. Check stored tickets and refresh before retrying.");
+   }finally{
+     await c.refresh();
+     setSubmitting(false);
+   }
+ }
  const paper=<>
   <div className="od-line"><strong>{symbol} · {tf} · simulation only</strong><button disabled={busy} onClick={()=>void c.refresh()}>Refresh ledger</button></div>
   {ticket&&<Facts items={pick(ticket,"candidate_state final_band decision_time_ns guidance_id source_snapshot_hash proof_id proof_hash playbook_id entry_plan")}/>}
   <p>Expiry time is unavailable. The server checks eligibility and age on submission. A saved record is not a fill.</p>
-  <button disabled={!canRecord} onClick={()=>{setReview(ticket!.guidance_id);setOperator("");setQty("1");dialog.current?.showModal()}}>Review proposal</button>
+  <button disabled={!canRecord} onClick={()=>{setReview(ticket!.guidance_id);setOperator("");setQty("1");setDecision(null);setReason("");dialog.current?.showModal()}}>Review proposal</button>
   {!canRecord&&<p>{recorded?"This proposal is already saved.":primary}</p>}
+  {reviewMessage&&<p role="status">{reviewMessage}</p>}
+  {savedReview&&<Facts items={pick(savedReview,"decision reason reviewed_by reviewed_at")}/>}
   {c.recordRecovery.message&&<p role="status">{value(c.recordRecovery.message)}</p>}
   <dialog ref={dialog} aria-label="Confirm simulated paper record">
    <h2>Review simulated paper record</h2><p>Historical replay only · no real order</p>
    {ticket&&<Facts items={pick(ticket,"symbol timeframe guidance_id source_snapshot_hash playbook_id proof_id proof_hash entry_plan")}/>}
    <form onSubmit={e=>{e.preventDefault();if(!ticket||!canRecord||review!==ticket.guidance_id||!operator.trim())return;
+    if(decision){void saveReview();return}
     dialog.current?.close();void c.record({guidance_id:ticket.guidance_id,source_snapshot_hash:ticket.source_snapshot_hash,quantity:Number(qty),approved_by:operator.trim(),approval_text:"RECORD_SIMULATED_PAPER_TRADE",note:""})}}>
-    <label>Quantity<input type="number" required min={1} max={1000000} step={1} value={qty} onChange={e=>setQty(e.target.value)}/></label>
-    <label>Approved by<input autoFocus required maxLength={80} value={operator} onChange={e=>setOperator(e.target.value)}/></label>
+    {!decision&&<label>Quantity<input type="number" required min={1} max={1000000} step={1} value={qty} onChange={e=>setQty(e.target.value)}/></label>}
+    <label>{decision?"Reviewed by":"Approved by"}<input autoFocus required maxLength={80} value={operator} onChange={e=>setOperator(e.target.value)}/></label>
     <button type="button" onClick={()=>dialog.current?.close()}>Cancel</button>
-    <button disabled={!canRecord||!operator.trim()||review!==ticket?.guidance_id}>Confirm simulated record</button>
+    {decision?<><p>This closes the proposal without recording a trade. Any change requires fresh guidance.</p>
+     <label>Reason<textarea required maxLength={500} value={reason} onChange={e=>setReason(e.target.value)}/></label>
+     <button disabled={!canRecord||!operator.trim()||!reason.trim()}>{decision==="REJECTED"?"Confirm rejection":"Confirm modification request"}</button>
+    </>:<>
+     <button disabled={!canRecord||!operator.trim()||review!==ticket?.guidance_id}>Confirm simulated record</button>
+     <button type="button" onClick={()=>setDecision("MODIFY_REQUESTED")}>Request modification</button>
+     <button type="button" onClick={()=>setDecision("REJECTED")}>Reject ticket</button>
+    </>}
    </form>
   </dialog>
-  <details><summary>Stored tickets · {c.tickets.length}</summary>{c.tickets.map(t=><details key={String(t.guidance_id)}><summary>{String(t.candidate_state)} · {timeIST(Number(t.decision_time_ns))}</summary><Facts items={pick(t,"guidance_id source_snapshot_hash playbook_id proof_id proof_hash entry_plan blockers warnings")}/></details>)}</details>
+  <details><summary>Stored tickets · {c.tickets.length}</summary>{c.tickets.map(t=><details key={String(t.guidance_id)}><summary>{String((t.review as Row)?.decision??t.candidate_state)} · {timeIST(Number(t.decision_time_ns))}</summary><Facts items={pick(t,"guidance_id source_snapshot_hash playbook_id proof_id proof_hash entry_plan review blockers warnings")}/></details>)}</details>
   <h3>Saved records</h3>
   <label>Record direction<select aria-label="Record side" value={ledgerSide} onChange={e=>filterSide(e.target.value)}><option value="ALL">Both sides</option><option value="LONG">Long</option><option value="SHORT">Short</option></select></label>
   {c.errors.records?<p role="alert">Records unavailable. Refresh before retrying.</p>:!shownRecords.length?<p>{busy?"Checking records…":"No records returned for this selection."}</p>:shownRecords.map(r=>{
@@ -245,7 +280,7 @@ export default function OrbDesk(){
  R01:<><p>Independent timing research on saved server history. This does not use your pasted CSV or change the active playbook.</p><TimingLab key={symbol} initial={symbol}/><a href="#research">Open Research →</a></>,
  V02:<><Evidence id="V02" symbol={symbol} tf={tf}/><p>Independent seeded simulation. Start a session to use replay controls. It does not advance the selected chart.</p><ReplayControls/></>,
  R04:<Runs/>,
- R05:c.errors.playbooks?<p>Playbook lookup failed.</p>:c.playbooks.length?c.playbooks.map(b=><Facts key={String(b.playbook_id)} items={pick(b,"symbol timeframe status playbook_id config proof_id proof_hash research_only promoted_at storage_backend")}/>):<p>{busy?"Checking playbooks…":"No matching playbook returned for "+symbol+" · "+tf+"."}</p>,
+ R05:c.errors.playbooks?<p>Playbook lookup failed.</p>:c.playbooks.length?c.playbooks.map(b=><Facts key={String(b.playbook_id)} items={pick(b,"symbol timeframe status playbook_id config proof_id proof_hash research_only promoted_at storage_backend retirement_reason retired_at replaced_by")}/>):<p>{busy?"Checking playbooks…":"No matching playbook returned for "+symbol+" · "+tf+"."}</p>,
  R06:<><p>Discovery and proof use the loaded historical source. A proof report never promotes a playbook or enables paper recording.</p><DiscoveryProofLab key={symbol+tf+cutoff} source={replay||busy||c.analysisInvalidated||reserve?null:c.importResult}/>{ticket?.proof_id?<Facts items={pick(ticket,"proof_id proof_hash proof_metrics historical_match_count minimum_evidence_count")}/>:<p>Missing proposal proof. Paper recording stays blocked.</p>}</>,
  R12:<>{canonical?<>{canonical.status_counts?.ERROR>0&&<p className="od-indicator-error">Indicator errors · {canonical.status_counts.ERROR} of {canonical.requested_count}. Excluded from this display.</p>}<Facts items={pick(canonical,"requested_count accounted_count status_counts used_for_probability")}/><Lines list={indicator.warnings}/><details><summary>Individual indicator results</summary>
  {indicator.output_summary.telemetry?.map((r:Row)=><details key={r.indicator_id}><summary>{r.indicator_id} · {r.canonical_status??r.status}</summary><Facts items={pick(r,"status canonical_status cache_hit latency_ms output_present error")}/></details>)}</details></>:<p>No matched indicator receipt.</p>}<Evidence id="R12" symbol={symbol} tf={tf}/></>,

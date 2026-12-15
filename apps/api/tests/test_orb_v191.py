@@ -305,3 +305,18 @@ def test_tv_v191_014_all_proof_trades_stay_within_one_session(_stores):
             trade.exit_timestamp_ns / 1_000_000_000, tz=timezone.utc
         ).date()
         assert trade.local_session_date == str(entry_day) == str(exit_day)
+
+
+def test_retirement_history(_stores):
+    books = []
+    for days in (32, 36):
+        report = run_orb_proof(_proof_request(["win"] * days))
+        books.append(promote_orb_playbook(OrbPlaybookPromotionRequest(
+            proof_id=report.proof_id, combo_id=report.eligible_combo_ids[0], promoted_by="qa")))
+    url = "/api/v1/orb/playbooks?symbol=RELIANCE&timeframe=5m"
+    assert len(client.get(url).json()["data"]) == 1
+    rows = client.get(url + "&include_retired=true").json()["data"]
+    old = next(row for row in rows if row["status"] == "retired")
+    assert old["playbook_id"] == books[0].playbook_id
+    assert old["retirement_reason"] and old["retired_at"] == books[1].promoted_at
+    assert old["replaced_by"] == books[1].playbook_id

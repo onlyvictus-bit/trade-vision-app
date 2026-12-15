@@ -13,7 +13,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_local_reliance_1m_preview",
       "backend_service": "import_ohlcv_csv, audit, save_point_in_time_snapshot, build_import_snapshot",
-      "handler_line": 1156,
+      "handler_line": 1158,
       "request_model": "query/path",
       "request_fields": [
         "rows",
@@ -56,7 +56,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_import_ohlcv",
       "backend_service": "import_ohlcv_csv, save_point_in_time_snapshot, audit, build_import_snapshot",
-      "handler_line": 1114,
+      "handler_line": 1116,
       "request_model": "BehaviorOhlcvImportRequest",
       "request_fields": [
         "symbol",
@@ -108,7 +108,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "orb_build",
       "backend_service": "build_orb_candidate, audit",
-      "handler_line": 5875,
+      "handler_line": 5893,
       "request_model": "OrbBuildRequest",
       "request_fields": [
         "series",
@@ -156,14 +156,18 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "orb_playbooks",
       "backend_service": "list_orb_playbooks",
-      "handler_line": 5957,
+      "handler_line": 5975,
       "request_model": "query/path",
       "request_fields": [
         "symbol",
-        "timeframe"
+        "timeframe",
+        "include_retired"
       ],
       "response_model": "ApiEnvelope[list[OrbPlaybook]]",
       "response_fields": [
+        "retirement_reason",
+        "retired_at",
+        "replaced_by",
         "playbook_version",
         "playbook_id",
         "symbol",
@@ -183,8 +187,8 @@
         "live_trading_blocked"
       ],
       "api_client_function": "orbPlaybooks",
-      "scope": "ordinary browser response",
-      "evidence": "HTTP and screen check",
+      "scope": "Local paper review",
+      "evidence": "Isolated browser and API tests in ORB_VERIFICATION_RESULTS.json / ticket_review",
       "connection_status": "CONNECTED"
     },
     {
@@ -197,7 +201,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "orb_timing_research_submit",
       "backend_service": "submit_timing_research, audit",
-      "handler_line": 5968,
+      "handler_line": 5986,
       "request_model": "OrbTimingResearchRequest",
       "request_fields": [
         "symbols_source",
@@ -242,7 +246,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "orb_timing_research_status",
       "backend_service": "get_timing_research_job",
-      "handler_line": 5989,
+      "handler_line": 6007,
       "request_model": "query/path",
       "request_fields": [
         "job_id"
@@ -276,7 +280,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "orb_timing_research_runs",
       "backend_service": "list_orb_timing_runs",
-      "handler_line": 6000,
+      "handler_line": 6018,
       "request_model": "query/path",
       "request_fields": [
         "limit"
@@ -317,7 +321,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "orb_timing_research_export",
       "backend_service": "get_orb_timing_run, export_csv_bytes, audit",
-      "handler_line": 6019,
+      "handler_line": 6037,
       "request_model": "query/path",
       "request_fields": [
         "run_id"
@@ -338,7 +342,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_mode",
       "backend_service": "get_mode",
-      "handler_line": 701,
+      "handler_line": 703,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -357,7 +361,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_killswitch",
       "backend_service": "get_killswitch",
-      "handler_line": 745,
+      "handler_line": 747,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -376,7 +380,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_order_path_status",
       "backend_service": "order_path_status",
-      "handler_line": 1039,
+      "handler_line": 1041,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -395,7 +399,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_risk",
       "backend_service": "MockRiskReport",
-      "handler_line": 887,
+      "handler_line": 889,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -414,7 +418,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_portfolio",
       "backend_service": "PortfolioState",
-      "handler_line": 874,
+      "handler_line": 876,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -433,7 +437,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_market_dna",
       "backend_service": "MarketDNAState",
-      "handler_line": 901,
+      "handler_line": 903,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -452,7 +456,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_microstructure",
       "backend_service": "MicrostructureState",
-      "handler_line": 918,
+      "handler_line": 920,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -473,7 +477,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_replay_session",
       "backend_service": "latest_replay, archive_replay, deterministic_events",
-      "handler_line": 933,
+      "handler_line": 935,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -492,7 +496,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "replay_archive",
       "backend_service": "list_replays",
-      "handler_line": 1029,
+      "handler_line": 1031,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -511,7 +515,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "ai_credentials_status",
       "backend_service": "build_ai_credential_status",
-      "handler_line": 1519,
+      "handler_line": 1521,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -530,7 +534,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_knowledge_graph",
       "backend_service": "get_knowledge_graph",
-      "handler_line": 7083,
+      "handler_line": 7101,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -549,7 +553,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_features",
       "backend_service": "CapabilityManifest",
-      "handler_line": 706,
+      "handler_line": 708,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -568,7 +572,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_audit_integrity",
       "backend_service": "audit_integrity_report",
-      "handler_line": 7063,
+      "handler_line": 7081,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -587,7 +591,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_pipeline",
       "backend_service": "PipelineStep, PipelineState",
-      "handler_line": 786,
+      "handler_line": 788,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -606,7 +610,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_nine_candle_hypotheses",
       "backend_service": "build_hypothesis_report",
-      "handler_line": 5201,
+      "handler_line": 5203,
       "request_model": "query/path",
       "request_fields": [
         "symbol",
@@ -629,7 +633,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_nine_candle_path_analogs",
       "backend_service": "build_path_analog_report",
-      "handler_line": 5209,
+      "handler_line": 5211,
       "request_model": "query/path",
       "request_fields": [
         "symbol",
@@ -652,7 +656,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_nine_candle_calibration",
       "backend_service": "build_calibration_bins_for",
-      "handler_line": 5250,
+      "handler_line": 5252,
       "request_model": "query/path",
       "request_fields": [
         "symbol",
@@ -674,7 +678,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "kronos_status",
       "backend_service": "build_kronos_status",
-      "handler_line": 5649,
+      "handler_line": 5651,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -693,7 +697,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "twin_current",
       "backend_service": "_build_current_twin",
-      "handler_line": 6061,
+      "handler_line": 6079,
       "request_model": "query/path",
       "request_fields": [
         "symbol"
@@ -714,7 +718,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_indicator_cache_status",
       "backend_service": "indicator_cache_status",
-      "handler_line": 5149,
+      "handler_line": 5151,
       "request_model": "query/path",
       "request_fields": [
         "symbol",
@@ -737,7 +741,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "paper_guidance_run",
       "backend_service": "run_paper_guidance_with_orb, audit",
-      "handler_line": 5699,
+      "handler_line": 5701,
       "request_model": "PaperGuidanceRequest",
       "request_fields": [
         "symbol",
@@ -810,7 +814,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "paper_guidance_orb_tickets",
       "backend_service": "list_guidance_tickets",
-      "handler_line": 5725,
+      "handler_line": 5727,
       "request_model": "query/path",
       "request_fields": [
         "symbol",
@@ -818,6 +822,7 @@
       ],
       "response_model": "ApiEnvelope[list[OrbGuidanceTicket]]",
       "response_fields": [
+        "review",
         "ticket_version",
         "guidance_id",
         "symbol",
@@ -867,7 +872,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "paper_guidance_paper_records",
       "backend_service": "list_simulated_paper_trades",
-      "handler_line": 5768,
+      "handler_line": 5786,
       "request_model": "query/path",
       "request_fields": [
         "symbol",
@@ -920,7 +925,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "paper_guidance_record_simulated",
       "backend_service": "audit, record_simulated_paper_trade",
-      "handler_line": 5739,
+      "handler_line": 5757,
       "request_model": "SimulatedPaperRecordApprovalRequest",
       "request_fields": [
         "guidance_id",
@@ -977,7 +982,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "paper_guidance_observe_simulated_lifecycle",
       "backend_service": "audit, evaluate_simulated_paper_lifecycle",
-      "handler_line": 5786,
+      "handler_line": 5804,
       "request_model": "SimulatedPaperLifecycleObservationRequest",
       "request_fields": [
         "paper_record_id",
@@ -1050,7 +1055,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "paper_guidance_paper_outcomes",
       "backend_service": "list_simulated_paper_outcomes",
-      "handler_line": 5816,
+      "handler_line": 5834,
       "request_model": "query/path",
       "request_fields": [
         "paper_record_id",
@@ -1120,7 +1125,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "paper_guidance_orb_reliability",
       "backend_service": "build_orb_paper_reliability",
-      "handler_line": 5836,
+      "handler_line": 5854,
       "request_model": "query/path",
       "request_fields": [
         "playbook_id",
@@ -1169,7 +1174,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "paper_guidance_storage_monitor",
       "backend_service": "build_paper_guidance_storage_monitor",
-      "handler_line": 5861,
+      "handler_line": 5879,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "ApiEnvelope[PaperGuidanceStorageMonitor]",
@@ -1210,7 +1215,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "play_replay",
       "backend_service": "load_replay, archive_replay, audit",
-      "handler_line": 969,
+      "handler_line": 971,
       "request_model": "ReplayControlRequest",
       "request_fields": [
         "session_id"
@@ -1233,7 +1238,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "pause_replay",
       "backend_service": "load_replay, archive_replay, audit",
-      "handler_line": 987,
+      "handler_line": 989,
       "request_model": "ReplayControlRequest",
       "request_fields": [
         "session_id"
@@ -1256,7 +1261,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "step_replay",
       "backend_service": "load_replay, archive_replay, audit",
-      "handler_line": 1005,
+      "handler_line": 1007,
       "request_model": "ReplayStepRequest",
       "request_fields": [
         "session_id",
@@ -1279,7 +1284,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "seek_replay",
       "backend_service": "load_replay, archive_replay",
-      "handler_line": 952,
+      "handler_line": 954,
       "request_model": "ReplaySeekRequest",
       "request_fields": [
         "session_id",
@@ -1303,7 +1308,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "start_replay",
       "backend_service": "deterministic_events, audit, archive_replay",
-      "handler_line": 942,
+      "handler_line": 944,
       "request_model": "ReplayStartRequest",
       "request_fields": [
         "scenario_id",
@@ -1325,7 +1330,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "get_observability_status",
       "backend_service": "observability_status",
-      "handler_line": 716,
+      "handler_line": 718,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -1344,7 +1349,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "trendforge_intakes",
       "backend_service": "list_trendforge_intakes",
-      "handler_line": 581,
+      "handler_line": 583,
       "request_model": "query/path",
       "request_fields": [
         "limit"
@@ -1358,6 +1363,68 @@
     },
     {
       "service_sources": [
+        "apps/api/app/behavior/simulated_paper_ledger.py#review_paper_ticket"
+      ],
+      "http_method": "POST",
+      "api_route": "/api/v1/paper-guidance/orb-tickets/review",
+      "backend_path": "apps/api/app/main.py",
+      "backend_symbol": "paper_guidance_review",
+      "backend_service": "review_paper_ticket",
+      "handler_line": 5741,
+      "request_model": "PaperTicketReviewRequest",
+      "request_fields": [
+        "guidance_id",
+        "source_snapshot_hash",
+        "deterministic_hash",
+        "decision",
+        "reason",
+        "reviewed_by"
+      ],
+      "response_model": "ApiEnvelope[OrbGuidanceTicket]",
+      "response_fields": [
+        "review",
+        "ticket_version",
+        "guidance_id",
+        "symbol",
+        "timeframe",
+        "decision_time_ns",
+        "source_snapshot_hash",
+        "playbook_id",
+        "proof_id",
+        "proof_hash",
+        "strategy_family",
+        "candidate_state",
+        "final_band",
+        "opening_range",
+        "signal",
+        "entry_plan",
+        "proof_metrics",
+        "historical_match_count",
+        "minimum_evidence_count",
+        "mtf_complete",
+        "liquidity_grade",
+        "trap_score",
+        "can_record_paper",
+        "explicit_approval_required",
+        "blockers",
+        "warnings",
+        "reasons",
+        "deterministic_hash",
+        "research_only",
+        "simulation_only",
+        "trade_allowed",
+        "paper_execution_attempted",
+        "broker_order_created",
+        "order_routing_enabled",
+        "live_trading_blocked"
+      ],
+      "api_client_function": "reviewPaperTicket",
+      "scope": "Local paper review",
+      "evidence": "Isolated browser and API tests in ORB_VERIFICATION_RESULTS.json / ticket_review",
+      "connection_status": "CONNECTED"
+    },
+    {
+      "service_sources": [
         "apps/api/app/orb/discovery.py#submit_orb_discovery",
         "apps/api/app/state.py#audit"
       ],
@@ -1366,7 +1433,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "orb_discover",
       "backend_service": "submit_orb_discovery, audit",
-      "handler_line": 5895,
+      "handler_line": 5913,
       "request_model": "OrbDiscoveryRequest",
       "request_fields": [
         "series",
@@ -1407,7 +1474,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "orb_discover_status",
       "backend_service": "get_orb_discovery_job",
-      "handler_line": 5911,
+      "handler_line": 5929,
       "request_model": "query/path",
       "request_fields": [
         "job_id"
@@ -1441,7 +1508,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "orb_prove",
       "backend_service": "run_orb_proof, audit",
-      "handler_line": 5922,
+      "handler_line": 5940,
       "request_model": "OrbProofRequest",
       "request_fields": [
         "discovery_request",
@@ -1487,7 +1554,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "orb_playbook_promote",
       "backend_service": "audit, promote_orb_playbook",
-      "handler_line": 5937,
+      "handler_line": 5955,
       "request_model": "OrbPlaybookPromotionRequest",
       "request_fields": [
         "proof_id",
@@ -1496,6 +1563,9 @@
       ],
       "response_model": "ApiEnvelope[OrbPlaybook]",
       "response_fields": [
+        "retirement_reason",
+        "retired_at",
+        "replaced_by",
         "playbook_version",
         "playbook_id",
         "symbol",
@@ -1528,7 +1598,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "orb_timing_research_run",
       "backend_service": "get_orb_timing_run",
-      "handler_line": 6011,
+      "handler_line": 6029,
       "request_model": "query/path",
       "request_fields": [
         "run_id"
@@ -1569,7 +1639,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_context_gap",
       "backend_service": "scan_data_quality, analyze_gap_context, audit",
-      "handler_line": 2786,
+      "handler_line": 2788,
       "request_model": "GapContextRequest",
       "request_fields": [
         "series",
@@ -1592,7 +1662,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_nine_candle_setup_memory",
       "backend_service": "build_setup_memory",
-      "handler_line": 5078,
+      "handler_line": 5080,
       "request_model": "query/path",
       "request_fields": [
         "symbol",
@@ -1615,7 +1685,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_nine_candle_ood_status",
       "backend_service": "build_ood_status_report",
-      "handler_line": 5217,
+      "handler_line": 5219,
       "request_model": "query/path",
       "request_fields": [
         "symbol",
@@ -1637,7 +1707,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_nine_candle_model_promotion_guard",
       "backend_service": "build_model_promotion_guard",
-      "handler_line": 5255,
+      "handler_line": 5257,
       "request_model": "query/path",
       "request_fields": [
         "symbol",
@@ -1660,7 +1730,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "kronos_forecast",
       "backend_service": "build_kronos_forecast_with_optional_service, audit",
-      "handler_line": 5675,
+      "handler_line": 5677,
       "request_model": "KronosForecastRequest",
       "request_fields": [
         "symbol",
@@ -1689,7 +1759,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_indicator_cache_results",
       "backend_service": "indicator_cache_results",
-      "handler_line": 5154,
+      "handler_line": 5156,
       "request_model": "query/path",
       "request_fields": [
         "symbol",
@@ -1712,7 +1782,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_golden_replay_fixtures",
       "backend_service": "list_golden_replay_fixtures",
-      "handler_line": 3438,
+      "handler_line": 3440,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
@@ -1733,7 +1803,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_golden_replay_fixture_verify",
       "backend_service": "load_golden_replay_fixture, deterministic_events, verify_golden_replay_fixture",
-      "handler_line": 3444,
+      "handler_line": 3446,
       "request_model": "query/path",
       "request_fields": [
         "fixture_id"
@@ -1754,7 +1824,7 @@
       "backend_path": "apps/api/app/main.py",
       "backend_symbol": "behavior_capability_manifest",
       "backend_service": "set, CapabilityManifest",
-      "handler_line": 5634,
+      "handler_line": 5636,
       "request_model": "query/path",
       "request_fields": [],
       "response_model": "Unknown",
