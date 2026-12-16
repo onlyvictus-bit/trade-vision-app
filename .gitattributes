@@ -40,3 +40,11 @@
 # Preserve the supplied screen and exact public overview bytes.
 /apps/web/public/quantum-order-flow.html text eol=lf
 /tools/project-overview-v3/** -text whitespace=cr-at-eol
+
+# Stable Dhan sources for the local audit.
+/apps/api/app/dhan_* text eol=lf
+/apps/api/tests/test_dhan_* text eol=lf
+/apps/web/src/components/orb-integration/*han* text eol=lf
+/scripts/orb_dhan_audit.py text eol=lf
+/scripts/orb-checks/dhan-* text eol=lf
+/scripts/orb-local/Start-Dhan.ps1 text eol=lf

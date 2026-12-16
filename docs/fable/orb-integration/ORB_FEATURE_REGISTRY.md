@@ -136,3 +136,31 @@ Independent simulated ES session or validated local import. No Dhan, shared repl
 | D03.OF71 | Footprint dialog close | Return from the detail table | footprintDialog | LOCAL_UI |
 | D03.OF72 | Settings dialog close | Dismiss chart settings | settingsDialog | LOCAL_UI |
 | D03.OF73 | Help dialog close | Dismiss the control guide | helpDialog | LOCAL_UI |
+
+
+## Dhan market data · partial verification
+
+- D01.DH01 · Account and market health · http://127.0.0.1:8771/market/status · AMBER
+- D01.DH02 · Validate and replace Windows credential · http://127.0.0.1:8771/market/save · AMBER
+- D01.DH03 · Test connection and reconnect · http://127.0.0.1:8771/market/test · AMBER
+- D01.DH04 · Token countdown and two-hour warning · http://127.0.0.1:8771/market/status · AMBER
+- D01.DH05 · Renew active web token · http://127.0.0.1:8771/market/renew · AMBER
+- D01.DH06 · Opt in to last-hour renewal · http://127.0.0.1:8771/market/auto · AMBER
+- D01.DH07 · End active session and stop recording · http://127.0.0.1:8771/market/disconnect · AMBER
+- D01.DH08 · Remove local credential after confirmation · http://127.0.0.1:8771/market/remove · AMBER
+- D08.DH01 · Real trading disabled · http://127.0.0.1:8771/market/status · BLUE
+- D02.DH01 · Resolve NSE equity and security ID · http://127.0.0.1:8771/market/history · AMBER
+- D02.DH02 · Load one-minute history by date · http://127.0.0.1:8771/market/history · AMBER
+- D02.DH03 · Start full feed and local recording · http://127.0.0.1:8771/market/start · AMBER
+- D02.DH04 · Stop shared feed · http://127.0.0.1:8771/market/stop · AMBER
+- D02.DH05 · Forming price and freshness · http://127.0.0.1:8771/market/snapshot · AMBER
+- D03.DH01 · Preview observed closed bars on Stock App · http://127.0.0.1:8771/market/snapshot · AMBER
+- D03.DH02 · History preview and indicator replay · http://127.0.0.1:8771/market/history · AMBER
+- D03.DH03 · Pin closed candles for existing paper guidance · http://127.0.0.1:8771/market/history · AMBER
+- D03.DH04 · Load bounded depth replay · http://127.0.0.1:8771/market/recordings · AMBER
+- D03.DH05 · Observe five-level depth and heatmap · http://127.0.0.1:8771/market/snapshot · AMBER
+- D03.DH06 · Estimated footprint, imbalance and delta · http://127.0.0.1:8771/market/snapshot · AMBER
+- C04.DH01 · Select an option expiry · http://127.0.0.1:8771/market/expiries · AMBER
+- C04.DH02 · View contract OI, IV, gamma and lot · http://127.0.0.1:8771/market/options · AMBER
+- C04.DH03 · Estimated GEX by strike and selected expiry · http://127.0.0.1:8771/market/options · AMBER
+- D03.DH07 · Selected-expiry GEX profile by receipt time · http://127.0.0.1:8771/market/options · AMBER

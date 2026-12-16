@@ -1834,6 +1834,388 @@
       "scope": "MOCK research or local evidence",
       "evidence": "Browser receipt in connection-followup/ROUTES.json",
       "connection_status": "CONNECTED"
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/status",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "Desk.status",
+      "service_sources": [
+        "apps/api/app/dhan_service.py#Desk.status",
+        "apps/api/app/dhan_service.py#expiry"
+      ],
+      "api_client_function": "request / status",
+      "request_model": "JSON",
+      "request_fields": [
+        "{}"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "saved",
+        "masked_id",
+        "connected",
+        "plan",
+        "last_tick",
+        "live",
+        "feed_state",
+        "expires_at",
+        "now",
+        "trading_enabled"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/save",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "WindowsVault.write",
+      "service_sources": [
+        "apps/api/app/dhan_vault.py#WindowsVault.write"
+      ],
+      "api_client_function": "request / save",
+      "request_model": "JSON",
+      "request_fields": [
+        "client_id",
+        "token",
+        "auto_renew"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "masked_id",
+        "expires_at",
+        "connected"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/test",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "Desk._check",
+      "service_sources": [
+        "apps/api/app/dhan_service.py#Desk._check"
+      ],
+      "api_client_function": "request / test",
+      "request_model": "JSON",
+      "request_fields": [
+        "{}"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "last_test",
+        "plan",
+        "connected"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/renew",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "Desk._renew",
+      "service_sources": [
+        "apps/api/app/dhan_service.py#Desk._renew"
+      ],
+      "api_client_function": "request / renew",
+      "request_model": "JSON",
+      "request_fields": [
+        "{}"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "expires_at",
+        "connected",
+        "notice"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/auto",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "Desk.maintain",
+      "service_sources": [
+        "apps/api/app/dhan_service.py#Desk.maintain"
+      ],
+      "api_client_function": "request / auto",
+      "request_model": "JSON",
+      "request_fields": [
+        "enabled"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "auto_renew"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/disconnect",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "Desk._disconnect",
+      "service_sources": [
+        "apps/api/app/dhan_service.py#Desk._disconnect"
+      ],
+      "api_client_function": "request / disconnect",
+      "request_model": "JSON",
+      "request_fields": [
+        "{}"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "connected",
+        "saved"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/remove",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "WindowsVault.remove",
+      "service_sources": [
+        "apps/api/app/dhan_vault.py#WindowsVault.remove"
+      ],
+      "api_client_function": "request / remove",
+      "request_model": "JSON",
+      "request_fields": [
+        "{}"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "saved",
+        "connected"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/history",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "MarketData.resolve",
+      "service_sources": [
+        "apps/api/app/dhan_data.py#MarketData.resolve",
+        "apps/api/app/dhan_data.py#MarketData.history"
+      ],
+      "api_client_function": "request / history",
+      "request_model": "JSON",
+      "request_fields": [
+        "symbol",
+        "start",
+        "end"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "instrument.symbol",
+        "instrument.security_id",
+        "instrument.tick_size",
+        "total",
+        "bars",
+        "received_at",
+        "bars.time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/start",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "Feed.start",
+      "service_sources": [
+        "apps/api/app/dhan_feed.py#Feed.start"
+      ],
+      "api_client_function": "request / start",
+      "request_model": "JSON",
+      "request_fields": [
+        "symbol"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "instrument",
+        "feed_state"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/stop",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "Feed.stop",
+      "service_sources": [
+        "apps/api/app/dhan_feed.py#Feed.stop"
+      ],
+      "api_client_function": "request / stop",
+      "request_model": "JSON",
+      "request_fields": [
+        "{}"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "instrument",
+        "feed_state"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/snapshot",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "Feed.snapshot",
+      "service_sources": [
+        "apps/api/app/dhan_feed.py#Feed.snapshot",
+        "apps/api/app/dhan_feed.py#Feed._ingest",
+        "apps/api/app/dhan_feed.py#decode_full_packet"
+      ],
+      "api_client_function": "request / snapshot",
+      "request_model": "JSON",
+      "request_fields": [
+        "{}"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "status.live",
+        "feed.forming",
+        "feed.last_tick",
+        "feed.bars",
+        "feed.ticks.bids",
+        "feed.ticks.asks",
+        "feed.ticks.price",
+        "feed.ticks.volume",
+        "feed.ticks.quantity"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/recordings",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "Feed.recordings",
+      "service_sources": [
+        "apps/api/app/dhan_feed.py#Feed.recordings"
+      ],
+      "api_client_function": "request / recordings",
+      "request_model": "JSON",
+      "request_fields": [
+        "symbol"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "ticks"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/expiries",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "MarketData.expiries",
+      "service_sources": [
+        "apps/api/app/dhan_data.py#MarketData.expiries"
+      ],
+      "api_client_function": "request / expiries",
+      "request_model": "JSON",
+      "request_fields": [
+        "symbol"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "expiries"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
+    },
+    {
+      "connection_status": "CONNECTED",
+      "api_route": "http://127.0.0.1:8771/market/options",
+      "http_method": "POST",
+      "backend_path": "apps/api/app/dhan_service.py",
+      "backend_symbol": "Desk.execute",
+      "backend_service": "MarketData.options",
+      "service_sources": [
+        "apps/api/app/dhan_data.py#MarketData.options",
+        "apps/api/app/dhan_data.py#_gex"
+      ],
+      "api_client_function": "request / options",
+      "request_model": "JSON",
+      "request_fields": [
+        "symbol",
+        "expiry"
+      ],
+      "response_model": "Market data JSON",
+      "response_fields": [
+        "options.contracts",
+        "options.spot",
+        "options.net_gex_estimate",
+        "options.assumptions",
+        "options.contracts.gex_estimate",
+        "received_at"
+      ],
+      "scope": "Local market companion",
+      "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+      "handler_line": 199
     }
-  ]
+  ],
+  "dhan": {
+    "base": "8880cb3eca1343a6932a34aea909dd997ac285b3",
+    "receipt": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+    "functions": 24,
+    "actions": 14,
+    "scope": "Local market companion. Earlier demo and frozen checks remain separate. No live provider verification or order entry."
+  }
 }

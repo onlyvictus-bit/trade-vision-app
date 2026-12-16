@@ -1575,3 +1575,38 @@ Independent simulated ES session or validated local import. No Dhan, shared repl
 | D03.OF71 | Footprint dialog close | Return from the detail table | footprintDialog | LOCAL_UI |
 | D03.OF72 | Settings dialog close | Dismiss chart settings | settingsDialog | LOCAL_UI |
 | D03.OF73 | Help dialog close | Dismiss the control guide | helpDialog | LOCAL_UI |
+
+## Dhan data update · 16 December 2026
+
+This supplement updates the earlier Dhan pending note for the connected ORB desk. The original demo and its evidence remain unchanged. Base 8880cb3e. All eight local phases approved. 37 topics, 324 earlier functions and 24 Dhan functions. Fourteen POST actions on the separate loopback service. Live account verification pending. Real trading disabled. See docs/fable/DHAN_INTEGRATION.md and docs/fable/orb-integration/DHAN_VERIFICATION.json.
+
+- `apps/web/src/components/orb-integration/OrbDesk.tsx`
+- `apps/web/src/components/orb-integration/DhanPanel.tsx`
+- `apps/web/src/components/orb-integration/DhanFlow.tsx`
+- `apps/web/src/components/orb-integration/useDhan.ts`
+- `apps/web/src/components/orb-integration/dhanFlowModel.ts`
+- `apps/web/src/components/orb-integration/dhanPanel.css`
+- `apps/web/src/components/orb-integration/dhanFlow.css`
+- `apps/web/src/components/orb-integration/DeskChart.tsx`
+- `apps/web/src/components/orb-integration/useOrbConnection.ts`
+- `apps/api/app/dhan_data.py`
+- `apps/api/app/dhan_service.py`
+- `apps/api/app/dhan_feed.py`
+- `apps/api/app/dhan_socket.cjs`
+- `apps/api/app/dhan_vault.py`
+- `apps/web/src/App.tsx`
+- `apps/web/public/quantum-order-flow.html`
+- `scripts/orb-local/Start-Dhan.ps1`
+- `scripts/orb-local/Start-ORB.ps1`
+- `scripts/orb-checks/dhan-ui.cjs`
+- `scripts/orb-checks/dhan-flow-model.mjs`
+- `apps/api/tests/test_dhan_service.py`
+- `apps/api/tests/test_dhan_data.py`
+- `apps/api/tests/test_dhan_feed.py`
+- `apps/api/tests/test_dhan_socket.py`
+- `scripts/orb_dhan_audit.py`
+- `scripts/orb_status.py`
+- `scripts/orb_occurrences.cjs`
+- `scripts/orb_registry.py`
+- `docs/fable/DHAN_INTEGRATION.md`
+- `docs/fable/orb-integration/DHAN_VERIFICATION.json`

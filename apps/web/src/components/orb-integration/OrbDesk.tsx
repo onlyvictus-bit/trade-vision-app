@@ -1,3 +1,5 @@
+import {DhanSettings,DhanControls,DhanOptionsTable,DhanDepth,DhanChart} from "./DhanPanel";
+import {useDhan,whenIST} from "./useDhan";
 import {DiscoveryProofLab,TimingLab,ReplayControls} from "./SharedLabs";
 import {lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode} from "react";
 import {api} from "../../api/client";
@@ -49,6 +51,9 @@ function useSafety(reload:number){
 }
 
 export default function OrbDesk(){
+ const dhan=useDhan();
+ const [pin,setPin]=useState<{input:OrbCsvInput;label:string}>();
+ const [watch,setWatch]=useState(false),[depth,setDepth]=useState(false);
  const [mode,setMode]=useState<AuditMode>("trading"),[selected,inspect]=useState("audit");
  const [registry,setRegistry]=useState<RegistryDocument>(),[loadError,setError]=useState(false);
  const [tf,timeframe]=useState<OrbDeskTimeframe>("5m"),[direction,side]=useState<OrbDeskDirection>("long"),[reserve,setReserve]=useState(0);
@@ -71,6 +76,7 @@ export default function OrbDesk(){
   }catch{shortMessage("Saved research unavailable. Retry.")}
  }
  const symbol=csv?.symbol??"RELIANCE";
+ const originLabel=pin&&pin.input===csv?pin.label:"";
  const [refresh,recheck]=useState(0),[auditRefresh,rescan]=useState(0);
  const [expanded,expand]=useState(false);
  const safety=useSafety(refresh),guard=safety.data;
@@ -252,7 +258,7 @@ export default function OrbDesk(){
  <p>Load 800 rows or a multi-day CSV to switch days. Selecting a day reruns historical guidance at its close.</p>
  <label>Reserve later candles<select aria-label="Reserved bars" disabled={c.phase==="recording"||c.phase==="observing"} value={reserve} onChange={e=>setReserve(Number(e.target.value))}>{[...new Set([0,1,3,5,10,reserve])].map(n=><option value={n} key={n}>{n} bars · {tf}</option>)}</select></label>
  <p>Changing instrument, timeframe, direction or reserve clears the current analysis. Saved records stay on the server.</p></>,
- D02:<><strong>{symbol} · NSE</strong><p>{csv?"User-supplied CSV · identity declared by user":"Saved 1-minute data · latest "+localRows+" rows"}</p>
+ D02:<><strong>{symbol} · NSE</strong><p>{originLabel?originLabel:csv?"User-supplied CSV · identity declared by user":"Saved 1-minute data · latest "+localRows+" rows"}</p>
  {!csv&&<label>Saved history<select aria-label="Saved history" disabled={busy} value={localRows} onChange={e=>historyRows(Number(e.target.value))}><option value={390}>390 rows · latest session</option><option value={800}>800 rows · include prior session</option></select></label>}
  <details ref={csvForm}><summary>Use another equity CSV</summary><p>Enter a symbol and paste 1-minute data with timestamp, open, high, low, close, volume. Separate date and time columns are also supported. IST · NSE equities only.</p>
  <form onSubmit={e=>{e.preventDefault();c.clear();setCsv({symbol:draft.trim().toUpperCase(),timeframe:"1m",csv_text:csvText,timezone_offset_minutes:330,...(csvText.split("\n")[0].toLowerCase().split(",").includes("date")?{date_column:"date",time_column:"time"}:{})})}}>
@@ -267,7 +273,9 @@ export default function OrbDesk(){
  D03:<>
  <div className="od-line" role="group" aria-label="Chart view">
  {["Candles","Split","Order Flow"].map(view=><button type="button" key={view} aria-pressed={chartView===view} onClick={()=>setChartView(view)}>{view}</button>)}
- {chartView!=="Candles"&&<small>ES demo only · independent data and replay</small>}
+ {chartView!=="Order Flow"&&<button aria-pressed={watch} onClick={()=>setWatch(!watch)}>{watch?"Return to paper chart":"Preview Dhan candles"}</button>}
+ {chartView!=="Candles"&&<><button aria-pressed={depth} onClick={()=>setDepth(!depth)}>{depth?"Return to ES demo":"Dhan depth"}</button>
+ <small>{depth?"Dhan · "+dhan.symbol+" · independent of paper snapshot":"ES demo only · independent data and replay"}</small></>}
  </div>
  {mode!=="trading"&&registry&&<details className="od-flow-index">
    <summary>Order Flow audit · local simulation · {registry.features.filter(r=>r.feature_id.startsWith("D03.OF")).length} features</summary>
@@ -276,21 +284,21 @@ export default function OrbDesk(){
      <button key={r.feature_id} type="button" onClick={()=>navigate(r.feature_id)}>{r.feature_id} · {r.feature_name}</button>)}</div>
  </details>}
  <div className={chartView==="Split"?"od-chart-pair":""}>
- <div hidden={chartView==="Order Flow"} style={{minWidth:0}}>{source&&cutoff?<>{replay&&<p className="od-warn" role="status">{replay.playing?"Pause replay to run guidance.":replayBars<0?"No complete guidance candle yet.":"Run paper guidance for the last complete "+tf+" candle at this cursor. Chart settings reset on a new analysis."}</p>}
+ <div hidden={chartView==="Order Flow"} style={{minWidth:0}}>{watch?<DhanChart d={dhan}/>:source&&cutoff?<>{replay&&<p className="od-warn" role="status">{replay.playing?"Pause replay to run guidance.":replayBars<0?"No complete guidance candle yet.":"Run paper guidance for the last complete "+tf+" candle at this cursor. Chart settings reset on a new analysis."}</p>}
  <DeskChart key={symbol+cutoff} identity={c.sourcePayloadHash??String(cutoff)} locked={c.phase==="recording"||c.phase==="observing"}
  onInterval={chartTF} replay={replay} onCursor={point=>{moveReplay(point);dialog.current?.close()}} source={source} cutoff={cutoff} build={build} ticket={ticket} prior={prior} cpr={cpr} vwap={vwap?.value} tf={tf}/></>:<p>{busy?"Loading closed bars…":"Run paper guidance to view the selected session. No sample candles are shown."}</p>}</div>
  <div hidden={chartView==="Candles"} style={{minWidth:0}}>
- <iframe title="Quantum Order Flow demo" sandbox="allow-scripts" allowFullScreen loading="lazy" src="/quantum-order-flow.html" style={{display:"block",width:"100%",height:"clamp(620px,78vh,950px)",border:0}}/>
+ {depth?<DhanDepth d={dhan}/>:<iframe title="Quantum Order Flow demo" sandbox="allow-scripts" allowFullScreen loading="lazy" src="/quantum-order-flow.html" style={{display:"block",width:"100%",height:"clamp(620px,78vh,950px)",border:0}}/>}
  </div></div></>,
  D04:guidance?<><Facts items={{...pick(guidance,"final_band next_action"),"Decision time":cutoff?timeIST(cutoff):null}}/><strong>Blockers</strong><Lines list={blockers}/><details><summary className="od-warn">Warnings · {guidance.warnings?.length??0}</summary><Lines list={guidance.warnings}/></details><details><summary>Decision checks and engine receipts</summary><Facts items={pick(guidance,"evidence_votes engine_receipts engines_run engines_skipped safety_gate")}/></details><p>MOCK paper guidance. AFRE is separate.</p></>:<p>No current paper guidance. Recording is disabled.</p>,
  D05:guidance?<><strong>Support</strong><Lines list={guidance.reason_for}/><strong>Opposition</strong><Lines list={guidance.reason_against}/><Facts items={pick(guidance,"entry_plan risk_summary memory_summary")}/></>:<p>Run guidance for the decision brief.</p>,
  D06:<><Facts items={{...pick(risk,"system_mode kill_switch_state data_quality_score point_in_time_passed liquidity_grade paper_entry_authority orb_playbook_active orb_snapshot_identity_match"),"Current ticket already recorded":ticket?recorded:null}}/><Evidence id="D06" symbol={symbol} tf={tf}/></>,
  D07:<>{plan?<Facts items={pick(plan,"side entry stop target invalidation r_ratio")}/>:<p>No proposal levels. Money risk and position size have no verified policy.</p>}<Evidence id="D07" symbol={symbol} tf={tf}/></>,
  D08:guard?<Facts items={pick(guard,"mode simulation_only live_order_routing_enabled kill_switch_state accepts_simulated_orders blocks_reason required_gates")}/>:<p>Safety state unavailable. Recording is blocked.</p>,
- C01:<Facts items={{Session:levels?.session,Symbol:symbol,Source:csv?"User CSV":"Saved local preview",Market:"NSE equity · historical",Timezone:"IST · UTC+05:30",Timeframe:tf,"Session close used":cutoff?timeIST(cutoff):null,"Instrument verification":"Contract master and holiday calendar pending"}}/>,
+ C01:<Facts items={{Session:levels?.session,Symbol:symbol,Source:originLabel|| (csv?"User CSV":"Saved local preview"),Market:"NSE equity · historical",Timezone:"IST · UTC+05:30",Timeframe:tf,"Session close used":cutoff?timeIST(cutoff):null,"Instrument verification":"Contract master and holiday calendar pending"}}/>,
  C02:<>{prior?<Facts items={{...pick(prior,"session_id high low close source_bar_count first_bar_timestamp_ns last_bar_timestamp_ns source_hash"),"CPR":cpr,Relation:levels?.latest}}/>:<p>{value(prev?.reason??"No matching complete prior session.")} {csv?"Supply more closed history.":"Select 800 rows in Decision and rerun guidance."}</p>}
  {vwap&&<Facts items={{"Session VWAP at decision":vwap}}/>}<p>Previous open and candle patterns are unverified.</p></>,
- C04:<><p>Selected snapshot only. No contract-matched chain or live calendar.</p><Facts items={pick(execution,"liquidity_grade slippage_risk event_context_status options_context_status depth_context_status unavailable_reasons")}/></>,
+ C04:<><DhanOptionsTable d={dhan}/><p>Decision snapshot below. No automatic option matching or live calendar.</p><Facts items={pick(execution,"liquidity_grade slippage_risk event_context_status options_context_status depth_context_status unavailable_reasons")}/></>,
  C03:guidance?<><p>Multi-timeframe evidence for this decision. The full context matrix is pending.</p><Facts items={{Evidence:guidance.mtf_evidence,Trend:pick(summary("CHART_REASONING"),"trend_health chop_risk volatility_regime trend_persistence_score"),Liquidity:pick(summary("MARKET_STRUCTURE_LIQUIDITY"),"auction_state profile_shape value_area_position trap_score"),Quality:levels?.quality,Integrity:risk?.decision_context?.integrity}}/></>:<p>Awaiting a matching decision snapshot.</p>,
  C06:<><p>Application mode · {guard?.mode??"Unavailable"}. Separate model inputs can be missing. No calibrated ORB probability.</p><Evidence id="C06" symbol={symbol} tf={tf}/><Evidence id="micro" symbol={symbol} tf={tf}/></>,
  R01:<><p>Independent timing research on saved server history. This does not use your pasted CSV or change the active playbook.</p><TimingLab key={symbol} initial={symbol}/><a href="#research">Open Research →</a></>,
@@ -301,7 +309,7 @@ export default function OrbDesk(){
  R12:<>{canonical?<>{canonical.status_counts?.ERROR>0&&<p className="od-indicator-error">Indicator errors · {canonical.status_counts.ERROR} of {canonical.requested_count}. Excluded from this display.</p>}<Facts items={pick(canonical,"requested_count accounted_count status_counts used_for_probability")}/><Lines list={indicator.warnings}/><details><summary>Individual indicator results</summary>
  {indicator.output_summary.telemetry?.map((r:Row)=><details key={r.indicator_id}><summary>{r.indicator_id} · {r.canonical_status??r.status}</summary><Facts items={pick(r,"status canonical_status cache_hit latency_ms output_present error")}/></details>)}</details></>:<p>No matched indicator receipt.</p>}<Evidence id="R12" symbol={symbol} tf={tf}/></>,
  V01:paper,
- V03:source?<><Facts items={{"Selected data provider":csv?"User CSV":"Local RELIANCE archive","Other provider coverage":"No live feed attached",Source:csv?"User CSV":"Saved RELIANCE CSV","Rows parsed":c.importResult?.parsed_bar_count,"Source hash":c.sourcePayloadHash,"Decision hash":guidance?.snapshot_hash,"Last closed":cutoff?timeIST(cutoff):null,"Data quality":c.dataQuality,"Point in time":c.importResult?.point_in_time,Integrity:risk?.decision_context?.integrity}}/><Lines list={c.sourceWarnings}/></>:<p>Source unverified. Run guidance to check timestamps and quality.</p>,
+ V03:source?<><Facts items={{"Selected data provider":originLabel||(csv?"User CSV":"Local RELIANCE archive"),"Other provider coverage":"Dhan monitored separately",Source:originLabel|| (csv?"User CSV":"Saved RELIANCE CSV"),"Rows parsed":c.importResult?.parsed_bar_count,"Source hash":c.sourcePayloadHash,"Decision hash":guidance?.snapshot_hash,"Last closed":cutoff?timeIST(cutoff):null,"Data quality":c.dataQuality,"Point in time":c.importResult?.point_in_time,Integrity:risk?.decision_context?.integrity}}/><Lines list={c.sourceWarnings}/></>:<p>Source unverified. Run guidance to check timestamps and quality.</p>,
  V06:<>{c.monitor&&!c.errors.monitor?<Facts items={pick(c.monitor,"generated_at integrity_passed guidance_ticket_count paper_record_count completed_outcome_count stale_ticket_count orphan_outcome_count retention_days blockers")}/>:<p>Storage status unavailable.</p>}<Evidence id="obs" symbol={symbol} tf={tf}/><Evidence id="V09" symbol={symbol} tf={tf}/></>,
  V11:<><p>Current application workspaces · the sample remains a design reference.</p><div className="od-tool">{["cockpit","marketdna","behavior","research","jarvis","replay","knowledge","implementation","system"].map(w=><a key={w} href={"#"+w}>{w} ↗</a>)}</div></>,
  V10:<><DependencyGraph/><Evidence id="V10" symbol={symbol} tf={tf}/></>
@@ -320,13 +328,24 @@ export default function OrbDesk(){
  return <div className="od">
  <header className="od-head"><div className="od-tool"><a className="od-home" href="#cockpit">Trade Vision</a><span className="od-logo">ORB Command Center</span></div>
  <nav>{groups.map(([name])=><a key={name} href={"#orb/"+name} onClick={()=>jump(name)}>{name}</a>)}</nav>
- <div className="od-tool"><strong className="od-safe">MOCK · No live orders</strong>
+ <div className="od-tool"><DhanSettings d={dhan}/><strong className="od-safe">MOCK · No live orders</strong>
  {import.meta.env.DEV&&<><select aria-label="Desk view" value={mode} onChange={e=>{setMode(e.target.value as AuditMode);inspect("audit")}}><option value="trading">Trading</option><option value="development">Development</option><option value="audit">Audit</option></select><a href="/orb-sample.html" target="_blank" rel="noreferrer">Sample design ↗</a></>}</div></header>
  <main>
+ <details className="dh-tray"><summary>Dhan market data · History, live feed, depth and options {dhan.live?" · "+dhan.status?.instrument?.symbol:""}</summary>
+ <DhanControls d={dhan} locked={busy} pin={()=>{
+  const input=dhan.pin();
+  c.clear();setReserve(0);moveReplay(null);setWatch(false);setCsv(input);
+  setPin({input,label:"Dhan · NSE "+dhan.instrument?.security_id+" · frozen through "+whenIST(dhan.closed.at(-1)!.time+60)+" · "+dhan.observed+" observed bars"});
+ }}/>
+ {dhan.chain&&<DhanOptionsTable d={dhan}/>}
+ {mode!=="trading"&&registry&&<details className="dh-audit"><summary>Dhan audit · local checks and live limits</summary>
+ <div className="od-line">{registry.features.filter(r=>r.feature_id.includes(".DH")).map(r=><button key={r.feature_id} onClick={()=>navigate(r.feature_id)}>{r.feature_id} · {r.feature_name} · {r.overall_status}</button>)}</div></details>}
+ </details>
+ {originLabel&&<p className="od-warn">{originLabel} · {source?"Paper snapshot":"Run paper guidance to validate this snapshot."}</p>}
  <div className="od-line" id="Decision"><div className="od-tool"><h2><span>01</span>Decision</h2>{filters}</div>
  <div className="od-tool"><a href="#orb/system-graph" onClick={()=>jump("system-graph")}>System dependency graph</a>
  <button onClick={()=>changeView(!expanded)}>{expanded?"Collapse all":"Expand all"}</button><button onClick={()=>changeView(false)}>Focus view</button></div></div>
- <div className="od-line"><span className="od-warn">Historical only · {cutoff?timeIST(replay?.time??cutoff):"Data not loaded"} · Live freshness unavailable</span>
+ <div className="od-line"><span className="od-warn">Paper snapshot · {cutoff?timeIST(replay?.time??cutoff):"Data not loaded"} · Separate from live feed</span>
  <span>Guard · {guard?.kill??(safety.failed?"Unavailable":"Checking")} · Explicit approval required</span></div>
  <div className="od-signals" aria-live="polite">
  <div><small>Paper guidance</small><strong>{safe&&!issue.length&&!busy?guidance?.final_band??"WAIT":"WAIT"}</strong></div>

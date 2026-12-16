@@ -35,7 +35,8 @@
       "sha256": "ba0f98099d5986d46d3d907d1f443705f26d60afd2bb448ac8210f72bc6f60a5",
       "source_path": "site/index.html"
       },
-      "path": "site/index.html", "bytes": 32521, "sha256": "9f6245512e773a4a3aa15c62c3bba4b22a552e5168853bc4d2fa0844408db860", "source_path": "site/index.html"
+      "before_dhan": {"path": "site/index.html", "bytes": 32521, "sha256": "9f6245512e773a4a3aa15c62c3bba4b22a552e5168853bc4d2fa0844408db860", "source_path": "site/index.html"},
+      "path": "site/index.html", "bytes": 35380, "sha256": "0dd9181bcfc011309295fddcc4034c00e164947d5971aac9004b336ac183d9ce", "source_path": "site/index.html"
     },
     {
       "path": "site/legacy/orb-state.json",

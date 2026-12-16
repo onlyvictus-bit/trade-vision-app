@@ -31,6 +31,39 @@
   </header>
 
   <main id="main" tabindex="-1">
+    <details class="card" id="dhan-data-audit" style="margin:12px 0;padding:16px;overflow-wrap:anywhere">
+      <summary style="cursor:pointer;font-weight:bold">Dhan market data · 24 functions · live account check pending</summary>
+      <p>16 December 2026 · ORB supplement to 8880cb3e. This updates the Dhan status in the historical demo section below. The original ES demo is still available.</p>
+      <p>37 topics · 348 functions including 73 Order Flow features. The header opens Dhan settings. The data tray loads NSE equity candles, observed depth and expiry-specific options. Real trading stays disabled.</p>
+      <p>Local tests used fixtures. Only the public instrument master was checked with Dhan. Five-level depth, estimated delta and estimated GEX carry no execution permission. The paper chart uses a pinned snapshot with a separate replay cursor.</p>
+      <p>Source and limits in docs/fable/DHAN_INTEGRATION.md and docs/fable/orb-integration/DHAN_VERIFICATION.json. Actions use POST on the local market companion at port 8771.</p>
+      <ol id="dhan-features">
+      <li>D01.DH01 · Account and market health · status</li>
+      <li>D01.DH02 · Validate and replace Windows credential · save</li>
+      <li>D01.DH03 · Test connection and reconnect · test</li>
+      <li>D01.DH04 · Token countdown and two-hour warning · status</li>
+      <li>D01.DH05 · Renew active web token · renew</li>
+      <li>D01.DH06 · Opt in to last-hour renewal · auto</li>
+      <li>D01.DH07 · End active session and stop recording · disconnect</li>
+      <li>D01.DH08 · Remove local credential after confirmation · remove</li>
+      <li>D08.DH01 · Real trading disabled · status</li>
+      <li>D02.DH01 · Resolve NSE equity and security ID · history</li>
+      <li>D02.DH02 · Load one-minute history by date · history</li>
+      <li>D02.DH03 · Start full feed and local recording · start</li>
+      <li>D02.DH04 · Stop shared feed · stop</li>
+      <li>D02.DH05 · Forming price and freshness · snapshot</li>
+      <li>D03.DH01 · Preview observed closed bars on Stock App · snapshot</li>
+      <li>D03.DH02 · History preview and indicator replay · history</li>
+      <li>D03.DH03 · Pin closed candles for existing paper guidance · history</li>
+      <li>D03.DH04 · Load bounded depth replay · recordings</li>
+      <li>D03.DH05 · Observe five-level depth and heatmap · snapshot</li>
+      <li>D03.DH06 · Estimated footprint, imbalance and delta · snapshot</li>
+      <li>C04.DH01 · Select an option expiry · expiries</li>
+      <li>C04.DH02 · View contract OI, IV, gamma and lot · options</li>
+      <li>C04.DH03 · Estimated GEX by strike and selected expiry · options</li>
+      <li>D03.DH07 · Selected-expiry GEX profile by receipt time · options</li>
+      </ol>
+    </details>
     <details class="card" id="order-flow-audit" style="margin:12px 0;padding:16px;overflow-wrap:anywhere">
       <summary style="cursor:pointer;font-weight:bold">D03 · Quantum Order Flow — 73 features · independent demo</summary>
       <p>Application supplement · 8f9a788d · 16 December 2026. Frozen overview at 5472e5d. Simulated ES data or local JSON. Dhan and shared replay pending.</p>

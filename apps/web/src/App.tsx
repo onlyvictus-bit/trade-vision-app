@@ -1,3 +1,4 @@
+import {DhanChartWorkspace} from "./components/orb-integration/DhanPanel";
 import { ReplayControls, TimingLab } from "./components/orb-integration/SharedLabs";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ApiClientError, ContractValidationError, api } from "./api/client";
@@ -2251,6 +2252,7 @@ function JarvisDecisionRoom({ data, onRefresh }: { data: AppData; onRefresh: () 
       </Panel>
 
       <Panel title="Stock-App Chart, Indicators, Replay, Signals" span="full" tab="trade" badge="original chart engine">
+        <DhanChartWorkspace/>
         <div className="stock-app-shell">
           <div className="stock-app-toolbar">
             <span>Symbol {decodeURIComponent(chartSymbol)} | Timeframe {decodeURIComponent(chartTimeframe)}</span>

@@ -289,6 +289,8 @@ def apply(rows,revision):
  apply_reviews(rows,catalog,routes,result,revision)
  from orb_flow_audit import extend_flow
  extend_flow(rows)
+ from orb_dhan_audit import extend_dhan
+ extend_dhan(rows,catalog)
  for parent in [r for r in rows if not r['parent_id']]:
   kids=[r for r in rows if r['parent_id']==parent['feature_id']]
   counts=Counter(r['overall_status'] for r in kids)

@@ -10,6 +10,7 @@ function Test-OrbListener([int]$port) {
     $sock = [System.Net.Sockets.TcpClient]::new()
     try { $sock.Connect('127.0.0.1',$port); return $true } catch {return $false} finally { $sock.Dispose() }
 }
+try { & (Join-Path $PSScriptRoot 'Start-Dhan.ps1') } catch { Write-Warning 'Dhan unavailable. Continuing in offline mode.' }
 $apiReady = Test-OrbListener 8017
 $webReady = Test-OrbListener 5197
 if ($apiReady -and $webReady) {

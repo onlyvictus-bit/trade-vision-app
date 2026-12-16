@@ -622,3 +622,32 @@ order_routing_enabled=false, live_trading_blocked=true on every job, result, and
 Playbook promotion (trading-adjacent) remains a separate explicit action.
 No broker credentials, orders, or OpenAlgo routing exist on these surfaces.
 ```
+
+## Dhan data update · 16 December 2026
+
+This supplement updates the earlier Dhan pending note for the connected ORB desk. The original demo and its evidence remain unchanged. Base 8880cb3e. All eight local phases approved. 37 topics, 324 earlier functions and 24 Dhan functions. Fourteen POST actions on the separate loopback service. Live account verification pending. Real trading disabled. See docs/fable/DHAN_INTEGRATION.md and docs/fable/orb-integration/DHAN_VERIFICATION.json.
+
+- POST `http://127.0.0.1:8771/market/status` · Account and market health
+- POST `http://127.0.0.1:8771/market/save` · Validate and replace Windows credential
+- POST `http://127.0.0.1:8771/market/test` · Test connection and reconnect
+- POST `http://127.0.0.1:8771/market/status` · Token countdown and two-hour warning
+- POST `http://127.0.0.1:8771/market/renew` · Renew active web token
+- POST `http://127.0.0.1:8771/market/auto` · Opt in to last-hour renewal
+- POST `http://127.0.0.1:8771/market/disconnect` · End active session and stop recording
+- POST `http://127.0.0.1:8771/market/remove` · Remove local credential after confirmation
+- POST `http://127.0.0.1:8771/market/status` · Real trading disabled
+- POST `http://127.0.0.1:8771/market/history` · Resolve NSE equity and security ID
+- POST `http://127.0.0.1:8771/market/history` · Load one-minute history by date
+- POST `http://127.0.0.1:8771/market/start` · Start full feed and local recording
+- POST `http://127.0.0.1:8771/market/stop` · Stop shared feed
+- POST `http://127.0.0.1:8771/market/snapshot` · Forming price and freshness
+- POST `http://127.0.0.1:8771/market/snapshot` · Preview observed closed bars on Stock App
+- POST `http://127.0.0.1:8771/market/history` · History preview and indicator replay
+- POST `http://127.0.0.1:8771/market/history` · Pin closed candles for existing paper guidance
+- POST `http://127.0.0.1:8771/market/recordings` · Load bounded depth replay
+- POST `http://127.0.0.1:8771/market/snapshot` · Observe five-level depth and heatmap
+- POST `http://127.0.0.1:8771/market/snapshot` · Estimated footprint, imbalance and delta
+- POST `http://127.0.0.1:8771/market/expiries` · Select an option expiry
+- POST `http://127.0.0.1:8771/market/options` · View contract OI, IV, gamma and lot
+- POST `http://127.0.0.1:8771/market/options` · Estimated GEX by strike and selected expiry
+- POST `http://127.0.0.1:8771/market/options` · Selected-expiry GEX profile by receipt time

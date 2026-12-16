@@ -1,0 +1,59 @@
+{
+  "base_commit": "8880cb3eca1343a6932a34aea909dd997ac285b3",
+  "scope": "Local data integration only. No Dhan account, subscription or production session tested.",
+  "outcomes": {
+    "existing_functions_preserved": 324,
+    "topics": 37,
+    "order_flow_features": 73,
+    "dhan_features": 24,
+    "dhan_companion_actions": 14,
+    "backend_fixtures_passed": 18,
+    "native_windows_vault": "Unique dummy target round-trip and cleanup passed",
+    "production_build": "Passed, Vite bundle size warning",
+    "node": "Production model tested including empty input, volume and session separation",
+    "browser": "Chrome desktop and 390px mobile. Fixture Dhan status, credentials clearing, history, options, recorded depth, 13 layers, disconnect and removal. Real local MOCK paper endpoint and Stock App matched 375 candle values. MA5 replay length 150.",
+    "overview": "86 manifest hashes on Git sources including updated page. 31 inherited working copies differ from Git. Overview, audit navigation, search, export and mobile stacking exercised.",
+    "instrument_master": "Public detailed CSV via official_master. 2835 NSE equities at check time, RELIANCE 2885 and INFY 1594.",
+    "order_execution": "Disabled. No order transport or button handler."
+  },
+  "pending": [
+    "Profile, entitlements, authenticated renewal, history and WebSocket against a real account",
+    "Real depth completeness, actual chain units and numerical accuracy of flow estimates",
+    "Shared replay clock and independent execution-quality trade tape unavailable"
+  ],
+  "source_hashes_lf": {
+    "apps/web/src/components/orb-integration/OrbDesk.tsx": "4c801a86d87a8b27c1472a8eea17642b0aeadf111abb5d9e5cfd1860ecfaf3d8",
+    "apps/web/src/components/orb-integration/DhanPanel.tsx": "f6572e88c430af7c395bc3e60d09870ef9af67c267b2df7c276ccfbee8966681",
+    "apps/web/src/components/orb-integration/DhanFlow.tsx": "61f8cdaa3a9b756c2e64bd9dddd3ac1ef938d8fbcd3093e50a46d98fd9f3c60e",
+    "apps/web/src/components/orb-integration/useDhan.ts": "efcb2a457efd851181e2501d5fe4e2c0597de1356b7387f8da3b699e19987ff8",
+    "apps/web/src/components/orb-integration/dhanFlowModel.ts": "1fd64b498ad7214cd6cef2f2fbe147ac317f58c812574769f766aef26df216e3",
+    "apps/web/src/components/orb-integration/dhanPanel.css": "65ce12574eefbf992d258f15808db614af9e3c39d6518df75287377b1f6d5dd4",
+    "apps/web/src/components/orb-integration/dhanFlow.css": "1f84b259c473871cc8bfed628047bd60b85548cfe11389b3bfa3dc500c1dc8e5",
+    "apps/web/src/components/orb-integration/DeskChart.tsx": "857a6738ffad2347a9bd4ed163fb7dc617f6405a57b40431b3e51c49c5325ac8",
+    "apps/web/src/components/orb-integration/useOrbConnection.ts": "105c5e5a8670c9f36e569e2099f6d28fb100d5a4e3e5cdba8a8268ebf8f03d7a",
+    "apps/api/app/dhan_data.py": "347ec9cbb4690449475d98e6e645d39e18b504f65f800e213e06d63d8614279b",
+    "apps/api/app/dhan_service.py": "5bc5bb7653b49acff1c1582eb47f6471bbcebc9aecfa47d436c4100b9972ff8c",
+    "apps/api/app/dhan_feed.py": "575f9259b5471f2454989f58c50687622b58df5dd91e6db2b0f9281d959ae01b",
+    "apps/api/app/dhan_socket.cjs": "7e58ac46996f458a2518d31cac572438707ffa173ae05f2b56016bcab68da958",
+    "apps/api/app/dhan_vault.py": "f46e7c03667722f6beeef3c338150eb9642da17055ee6e3bcc312f2f5ffb88ac",
+    "apps/web/src/App.tsx": "e835d1fcf69d70c18b0022274778e4d8e946c0a63117166f617cc6d6f4dc0d2c",
+    "apps/web/public/quantum-order-flow.html": "5fc72827cd43350821885b7784684cc87b280a26d8f76f1e4557ec8c492079b0",
+    "scripts/orb-local/Start-Dhan.ps1": "0df466fc4e54c5dd6a6b9fa3df4b84b580940b9623a19a13d017debcf1776a65",
+    "scripts/orb-local/Start-ORB.ps1": "9c002c98a94a11db15667b1e272d1874c9d44b1d1e7d38b128a697e3c0050254"
+  },
+  "tests": [
+    "scripts/orb-checks/dhan-ui.cjs",
+    "scripts/orb-checks/dhan-flow-model.mjs",
+    "apps/api/tests/test_dhan_service.py",
+    "apps/api/tests/test_dhan_data.py",
+    "apps/api/tests/test_dhan_feed.py",
+    "apps/api/tests/test_dhan_socket.py"
+  ],
+  "checks": [
+    "python -m pytest apps/api/tests/test_dhan*.py",
+    "npm --prefix apps/web run build",
+    "node scripts/orb-checks/dhan-flow-model.mjs",
+    "node scripts/orb-checks/dhan-ui.cjs",
+    "node scripts/orb-checks/order-flow.cjs"
+  ]
+}

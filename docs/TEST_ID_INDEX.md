@@ -491,3 +491,14 @@ browser desktop/mobile: no horizontal overflow
 browser RELIANCE: WATCH / NO_PLAYBOOK / MTF ALIGNED / 0 of 30
 record and lifecycle buttons disabled; store integrity PASS
 ```
+
+## Dhan data update · 16 December 2026
+
+This supplement updates the earlier Dhan pending note for the connected ORB desk. The original demo and its evidence remain unchanged. Base 8880cb3e. All eight local phases approved. 37 topics, 324 earlier functions and 24 Dhan functions. Fourteen POST actions on the separate loopback service. Live account verification pending. Real trading disabled. See docs/fable/DHAN_INTEGRATION.md and docs/fable/orb-integration/DHAN_VERIFICATION.json.
+
+- `scripts/orb-checks/dhan-ui.cjs`
+- `scripts/orb-checks/dhan-flow-model.mjs`
+- `apps/api/tests/test_dhan_service.py`
+- `apps/api/tests/test_dhan_data.py`
+- `apps/api/tests/test_dhan_feed.py`
+- `apps/api/tests/test_dhan_socket.py`

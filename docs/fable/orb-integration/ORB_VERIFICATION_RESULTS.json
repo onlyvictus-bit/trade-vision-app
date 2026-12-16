@@ -1,32 +1,32 @@
 {
   "order_flow": {
-  "observed_at": "2026-12-16T04:25:25.726172+00:00",
-  "source_base": "8f9a788d40bd73c94bee1c06bf472759d087f4c4",
-  "scope": "D03 Order Flow additions only. Existing receipts retain their original scope. DEV recalculates stale status from dependency hashes.",
-  "browser": "scripts/orb-checks/order-flow.cjs",
-  "build": "TypeScript and Vite passed",
-  "checks": [
-    "Standalone overview from disk and search",
-    "13 layer switches toggled and restored",
-    "Reset and step changed the cursor",
-    "Three view controls clicked",
-    "Trading view hides the audit",
-    "All 73 entries reachable from D03 and heatmap detail opened",
-    "Search matched D03 only",
-    "73 exported records match saved entries",
-    "390px single column"
-  ],
-  "limits": [
-    "No financial calculations independently verified",
-    "Sandbox restricts embedded downloads",
-    "No live data or replay synchronization",
-    "No new backend routes"
-  ],
-  "feature_count": 73,
-  "standalone_entries": 307,
-  "topics": 37,
-  "total_leaf_rows": 324
-},
+    "observed_at": "2026-12-16T04:25:25.726172+00:00",
+    "source_base": "8f9a788d40bd73c94bee1c06bf472759d087f4c4",
+    "scope": "D03 Order Flow additions only. Existing receipts retain their original scope. DEV recalculates stale status from dependency hashes.",
+    "browser": "scripts/orb-checks/order-flow.cjs",
+    "build": "TypeScript and Vite passed",
+    "checks": [
+      "Standalone overview from disk and search",
+      "13 layer switches toggled and restored",
+      "Reset and step changed the cursor",
+      "Three view controls clicked",
+      "Trading view hides the audit",
+      "All 73 entries reachable from D03 and heatmap detail opened",
+      "Search matched D03 only",
+      "73 exported records match saved entries",
+      "390px single column"
+    ],
+    "limits": [
+      "No financial calculations independently verified",
+      "Sandbox restricts embedded downloads",
+      "No live data or replay synchronization",
+      "No new backend routes"
+    ],
+    "feature_count": 73,
+    "standalone_entries": 307,
+    "topics": 37,
+    "total_leaf_rows": 324
+  },
   "revision": "cc573c2321c538a2609aae21df5407d32e412abe",
   "tree": "local follow-up / cf9c69a929e28699",
   "observed_at": "2026-12-14T11:53:15.048740+00:00",
@@ -1730,5 +1730,12 @@
       },
       "errors": []
     }
+  },
+  "dhan": {
+    "base": "8880cb3eca1343a6932a34aea909dd997ac285b3",
+    "receipt": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
+    "functions": 24,
+    "actions": 14,
+    "scope": "Local market companion. Earlier demo and frozen checks remain separate. No live provider verification or order entry."
   }
 }

@@ -262,6 +262,8 @@ def markdown(rows: list[dict[str, Any]]) -> str:
     lines += ["## D03 Order Flow · local simulation", ""]
     lines += [f"- {r['feature_id']} {r['feature_name']} — {r['purpose']} ({r['connection_status']})"
               for r in rows if r['feature_id'].startswith("D03.OF")]
+    lines += ["", "## Dhan market data · local verification", ""]
+    lines += [f"- {r['feature_id']} {r['feature_name']} — {r['api_route']} ({r['overall_status']})" for r in rows if ".DH" in r["feature_id"]]
     return "\n".join(lines)
 
 def main() -> None:
