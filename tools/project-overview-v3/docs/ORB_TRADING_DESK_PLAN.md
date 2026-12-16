@@ -104,3 +104,11 @@ The one decision needed before that design is whether you accept the recommended
 - Test desktop, mobile, keyboard and the complete paper-trade journey.
 
 Before implementation compare target branch blob hashes; if changed recheck only affected contracts/dependencies. This avoids unnecessary rereads without assuming sources remain current.
+
+## D03 Order Flow supplement · 16 December 2026
+
+Application 8f9a788d. Existing 37 topics and 251 functions retained. 73 additional D03 entries bring the function inventory to 324. The 307 standalone source entries include controls, outputs, functions, callbacks and event bindings. They are separate from business features.
+
+Independent simulated ES session or validated local import. No Dhan, shared replay, price alignment, order authority or live inference. The embedded sandbox restricts JSON downloads. Earlier snapshots and tests remain historical. The 21 disconnected functions are separate.
+
+Open site/index.html#order-flow-audit. Expand the supplement and search by name, source symbol or feature ID. The original frozen application snapshot has not been refreshed.

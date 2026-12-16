@@ -36,3 +36,7 @@
 /scripts/stock_chart_patterns.js text eol=lf
 /scripts/stock_chart_patterns.py text eol=lf
 /scripts/stock_chart_service.py text eol=lf
+
+# Preserve the supplied screen and exact public overview bytes.
+/apps/web/public/quantum-order-flow.html text eol=lf
+/tools/project-overview-v3/** -text whitespace=cr-at-eol

@@ -39,3 +39,11 @@ Verify the downloaded frozen package before initialization. PUBLIC_MANIFEST reco
 
 
 ORB Trading Desk plan is available in the navigation. It preserves all16 frontend requirements, the complete original brief, proposed layout, reuse/API source pointers and open decisions. See docs/ORB_TRADING_DESK_PLAN.md and reports/orb-desk-plan-checks.json. The Trading Desk itself is not implemented by this planning change.
+
+## D03 Order Flow supplement · 16 December 2026
+
+Application 8f9a788d. Existing 37 topics and 251 functions retained. 73 additional D03 entries bring the function inventory to 324. The 307 standalone source entries include controls, outputs, functions, callbacks and event bindings. They are separate from business features.
+
+Independent simulated ES session or validated local import. No Dhan, shared replay, price alignment, order authority or live inference. The embedded sandbox restricts JSON downloads. Earlier snapshots and tests remain historical. The 21 disconnected functions are separate.
+
+Open site/index.html#order-flow-audit. Expand the supplement and search by name, source symbol or feature ID. The original frozen application snapshot has not been refreshed.

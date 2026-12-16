@@ -55,3 +55,20 @@ Trace the non-finite si_fmfm300 output in the existing vendor adapter for the 80
 ## D03 second screen · 16 December 2026
 
 Approved frontend-only copy of quantum-order-flow-source-0.3.1.zip, quantum-order-flow-v3/standalone.html into apps/web/public/quantum-order-flow.html. SHA256 5fc72827cd43350821885b7784684cc87b280a26d8f76f1e4557ec8c492079b0. Split by default, stacked on narrow layouts. Independent simulated ES data, no sync or backend integration.
+
+## D03 Order Flow supplement · 16 December 2026
+
+Application 8f9a788d. Existing 37 topics and 251 functions retained. 73 additional D03 entries bring the function inventory to 324. The 307 standalone source entries include controls, outputs, functions, callbacks and event bindings. They are separate from business features.
+
+Independent simulated ES session or validated local import. No Dhan, shared replay, price alignment, order authority or live inference. The embedded sandbox restricts JSON downloads. Earlier snapshots and tests remain historical. The 21 disconnected functions are separate.
+
+- Screen in apps/web/public/quantum-order-flow.html
+- Host and audit navigation in apps/web/src/components/orb-integration/OrbDesk.tsx, desk.css and registry.ts
+- Inventory in docs/fable/orb-integration/ORB_ORDER_FLOW.json, ORB_SOURCE_OCCURRENCES.json and ORB_FEATURE_REGISTRY.json
+- Source extraction in scripts/orb_flow_index.cjs and scripts/orb_occurrences.cjs
+- Feature mapping in scripts/orb_flow_audit.py, scripts/orb_status.py and scripts/orb_registry.py
+- Browser checks in scripts/orb-checks/order-flow.cjs
+- Overview in tools/project-overview-v3/site/index.html
+- Rebuild from the checkout using node scripts/orb_occurrences.cjs then python scripts/orb_registry.py. Preserve earlier receipts before regeneration.
+
+Next checks include validating live depth availability, matching replay times and testing numerical accuracy on known recordings. Keep the demo out of ORB eligibility.

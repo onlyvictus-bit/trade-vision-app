@@ -16,3 +16,11 @@ The original project's decisions and reasoning remain in private pinned source a
 ## 12 December 2026: approved document guide and Git publication
 
 See [ORB_DOCUMENT_GUIDE_PLAN.md](ORB_DOCUMENT_GUIDE_PLAN.md). This is the current scope; earlier no-publication statements above are historical. The real user review baseline remains unset.
+
+## D03 Order Flow supplement · 16 December 2026
+
+Application 8f9a788d. Existing 37 topics and 251 functions retained. 73 additional D03 entries bring the function inventory to 324. The 307 standalone source entries include controls, outputs, functions, callbacks and event bindings. They are separate from business features.
+
+Independent simulated ES session or validated local import. No Dhan, shared replay, price alignment, order authority or live inference. The embedded sandbox restricts JSON downloads. Earlier snapshots and tests remain historical. The 21 disconnected functions are separate.
+
+Open site/index.html#order-flow-audit. Expand the supplement and search by name, source symbol or feature ID. The original frozen application snapshot has not been refreshed.

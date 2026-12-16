@@ -12,3 +12,11 @@ An independent final AI reviewer did not run because helper turns hit workspace 
 13 December 2026: all16 requirement names and every cell match the preserved original brief. The complete text is present in the rendered planning section and saved Markdown. Seven focused browser checks cover the four tables, proposed layout, pinned links, status limits, clipboard payload/failure fallback, mobile width, existing68-document guide and offline export. Existing overview browser checks:21passed,0failed. ORB responsibility graph checks:10passed,0errors. Exact tested-asset hashes are retained in the JSON reports. Application data and trading code are unchanged; no new trading runtime acceptance is claimed.
 
 Publication scope is the existing overview package plus this planning section and its evidence. Previous files and originals remain present. The public manifest and GitHub readback are checked separately.
+
+## D03 Order Flow supplement · 16 December 2026
+
+Application 8f9a788d. Existing 37 topics and 251 functions retained. 73 additional D03 entries bring the function inventory to 324. The 307 standalone source entries include controls, outputs, functions, callbacks and event bindings. They are separate from business features.
+
+Independent simulated ES session or validated local import. No Dhan, shared replay, price alignment, order authority or live inference. The embedded sandbox restricts JSON downloads. Earlier snapshots and tests remain historical. The 21 disconnected functions are separate.
+
+Open site/index.html#order-flow-audit. Expand the supplement and search by name, source symbol or feature ID. The original frozen application snapshot has not been refreshed.

@@ -31,6 +31,409 @@
   </header>
 
   <main id="main" tabindex="-1">
+    <details class="card" id="order-flow-audit" style="margin:12px 0;padding:16px;overflow-wrap:anywhere">
+      <summary style="cursor:pointer;font-weight:bold">D03 · Quantum Order Flow — 73 features · independent demo</summary>
+      <p>Application supplement · 8f9a788d · 16 December 2026. Frozen overview at 5472e5d. Simulated ES data or local JSON. Dhan and shared replay pending.</p>
+      <p>37 topics · 251 earlier functions + 73 Order Flow features · 307 standalone source entries. Export is restricted inside the embedded screen.</p>
+      <p>apps/web/public/quantum-order-flow.html · apps/web/src/components/orb-integration/OrbDesk.tsx · docs/fable/orb-integration/ORB_ORDER_FLOW.json</p>
+      <label>Find a feature or function <input type="search" id="flow-search" placeholder="Try absorption or VWAP"></label>
+      <output id="flow-count" aria-live="polite"></output>
+      <ol style="max-height:24rem;overflow:auto" id="flow-features"><li>D03.OF01 · <b>Candles view</b> — Show only the existing ORB chart · LOCAL_UI · OrbDesk L269</li>
+<li>D03.OF02 · <b>Split view</b> — Compare independent panes side by side or stacked on a narrow screen · LOCAL_UI · OrbDesk L269</li>
+<li>D03.OF03 · <b>Order Flow view</b> — Show the embedded terminal alone · LOCAL_UI · OrbDesk L269</li>
+<li>D03.OF04 · <b>Session identity</b> — Read the instrument, demo source, last price and change · LOCAL_UI · sessionLabel lastPrice priceChange adapterStatus L133</li>
+<li>D03.OF05 · <b>Footprint</b> — Display bid and ask volume by price · LOCAL_UI · footprint drawFootprints L153</li>
+<li>D03.OF06 · <b>Heatmap</b> — Inspect depth intensity over time · LOCAL_UI · heatmap drawHeat L154</li>
+<li>D03.OF07 · <b>Diagonal imbalances</b> — Compare opposite sides at adjacent price levels · LOCAL_UI · imbalance diagonalImbalances L155</li>
+<li>D03.OF08 · <b>Delta bars</b> — Compare signed volume by bar · LOCAL_UI · delta drawDelta L156</li>
+<li>D03.OF09 · <b>Cumulative volume delta (CVD)</b> — Track accumulated signed session volume · LOCAL_UI · cvdCanvas cvdValue computeCvd L192</li>
+<li>D03.OF10 · <b>Order flow path</b> — Trace the visible sequence of prices · LOCAL_UI · orderflow drawPricePath L157</li>
+<li>D03.OF11 · <b>Gamma exposure (GEX)</b> — Inspect supplied or simulated gamma levels · LOCAL_UI · gex drawGex getGexLevels L158</li>
+<li>D03.OF12 · <b>Stacked imbalances</b> — Find consecutive imbalanced levels · LOCAL_UI · stacked detectStackedImbalances drawStackZones L159</li>
+<li>D03.OF13 · <b>Absorption candidates</b> — Inspect heuristic candidates without treating them as confirmed trades · LOCAL_UI · absorption detectAbsorption L160</li>
+<li>D03.OF14 · <b>Depth of market (DOM)</b> — Inspect bid and ask sizes by price · LOCAL_UI · dom renderDOM domRows domCurrentPrice L161</li>
+<li>D03.OF15 · <b>Pull and stack</b> — Compare displayed depth changes without inferring cancellations · LOCAL_UI · computeDomChanges bidChange askChange bookSummary L194</li>
+<li>D03.OF16 · <b>Depth freshness</b> — Inspect snapshot age and availability at the replay cursor · LOCAL_UI · depthStatus domLag snapshotAtOrBefore L195</li>
+<li>D03.OF17 · <b>Import session JSON</b> — Choose a local session up to 20 MB and validate before replacing the demo · LOCAL_UI · importButton importFile validateSession L164</li>
+<li>D03.OF18 · <b>Export session JSON</b> — The standalone download requires browser download permission · RESTRICTED · exportButton L165</li>
+<li>D03.OF19 · <b>Fit chart</b> — Reset the viewport and price range · LOCAL_UI · fitButton fit L166</li>
+<li>D03.OF20 · <b>Settings</b> — Open chart controls and close with Done · LOCAL_UI · settingsButton settingsDialog L167</li>
+<li>D03.OF21 · <b>Help</b> — Read data limitations, shortcuts and controls · LOCAL_UI · helpButton helpDialog L168</li>
+<li>D03.OF22 · <b>Same day expiry (0DTE)</b> — Select the same-day GEX scope · LOCAL_UI · 0dte L175</li>
+<li>D03.OF23 · <b>All expiries</b> — Inspect the combined expiry scope · LOCAL_UI · all L175</li>
+<li>D03.OF24 · <b>Session volume profile</b> — Display volume grouped by price · LOCAL_UI · profile drawSessionProfile computeSessionProfile L176</li>
+<li>D03.OF25 · <b>Session VWAP</b> — Inspect the volume weighted price through the selected bar · LOCAL_UI · vwap sessionVwap computeSessionVwap drawVwap L176</li>
+<li>D03.OF26 · <b>Value area</b> — Overlay the session value area · LOCAL_UI · value drawValueArea L176</li>
+<li>D03.OF27 · <b>Unfinished auctions</b> — Inspect flagged auction endpoints · LOCAL_UI · auctions detectUnfinishedAuctions drawAuctions openAuctions L176</li>
+<li>D03.OF28 · <b>GEX curve</b> — Toggle the exposure curve · LOCAL_UI · gexCurveButton drawGex L177</li>
+<li>D03.OF29 · <b>Pan left</b> — Move the visible window earlier · LOCAL_UI · panLeftButton pan L178</li>
+<li>D03.OF30 · <b>Pan right</b> — Move the visible window later · LOCAL_UI · panRightButton pan L178</li>
+<li>D03.OF31 · <b>Zoom out</b> — Show more bars · LOCAL_UI · zoomOutButton zoom L178</li>
+<li>D03.OF32 · <b>Zoom in</b> — Inspect fewer bars in detail · LOCAL_UI · zoomInButton zoom L178</li>
+<li>D03.OF33 · <b>Latest bar</b> — Jump to the last available bar · LOCAL_UI · latestButton L178</li>
+<li>D03.OF34 · <b>Replay reset</b> — Return to the first frame · LOCAL_UI · resetButton reset L144</li>
+<li>D03.OF35 · <b>Replay step</b> — Advance one frame · LOCAL_UI · stepButton step L145</li>
+<li>D03.OF36 · <b>Replay and pause</b> — Run or stop the independent demo clock · LOCAL_UI · playButton start stop L146</li>
+<li>D03.OF37 · <b>Replay speed</b> — Change playback rate · LOCAL_UI · speedSelect L147</li>
+<li>D03.OF38 · <b>Replay scrubber</b> — Choose the displayed session bar · LOCAL_UI · replayRange replayPosition L148</li>
+<li>D03.OF39 · <b>Imbalance ratio</b> — Set the minimum diagonal ratio · LOCAL_UI · imbalanceRatio L205</li>
+<li>D03.OF40 · <b>Minimum volume</b> — Set the imbalance volume threshold · LOCAL_UI · imbalanceMinimum L206</li>
+<li>D03.OF41 · <b>Stack count</b> — Set the minimum consecutive levels · LOCAL_UI · stackCount L207</li>
+<li>D03.OF42 · <b>Heat opacity</b> — Adjust the heat layer intensity · LOCAL_UI · heatOpacity L208</li>
+<li>D03.OF43 · <b>Zone extension</b> — Control how far zones extend · LOCAL_UI · extendZones L210</li>
+<li>D03.OF44 · <b>Price trace</b> — Toggle the price trace setting · LOCAL_UI · priceTrace L211</li>
+<li>D03.OF45 · <b>Pointer inspection</b> — Inspect the bar and price under the pointer · LOCAL_UI · chartCanvas inspectAt inspector L180</li>
+<li>D03.OF46 · <b>Footprint detail</b> — Open the native level detail table · LOCAL_UI · openFootprint footprintRows footprintDialog L225</li>
+<li>D03.OF47 · <b>Footprint grouping</b> — Combine levels at limited display resolution · LOCAL_UI · groupFootprintLevels L546</li>
+<li>D03.OF48 · <b>Footprint point of control</b> — Distinguish the native tick peak from a grouped peak · LOCAL_UI · nativeFootprintPoc footprintPoc L558</li>
+<li>D03.OF49 · <b>Drag navigation</b> — Drag horizontally through the visible session · LOCAL_UI · chartCanvas L180</li>
+<li>D03.OF50 · <b>Wheel zoom</b> — Adjust the time scale with the wheel · LOCAL_UI · chartCanvas L180</li>
+<li>D03.OF51 · <b>Price scale zoom</b> — Use Shift and the wheel to change the price span · LOCAL_UI · chartCanvas L180</li>
+<li>D03.OF52 · <b>Keyboard inspection</b> — Use arrows to inspect and Enter to open detail · LOCAL_UI · chartCanvas openFootprint L180</li>
+<li>D03.OF53 · <b>Replay shortcuts</b> — Use Space, R, F and Escape outside inputs and dialogs · LOCAL_UI · reset fit start stop L937</li>
+<li>D03.OF54 · <b>Session POC</b> — Locate the session volume peak · LOCAL_UI · sessionPoc computeSessionProfile L182</li>
+<li>D03.OF55 · <b>Value area high</b> — Inspect the upper boundary · LOCAL_UI · sessionVah L182</li>
+<li>D03.OF56 · <b>Value area low</b> — Inspect the lower boundary · LOCAL_UI · sessionVal L182</li>
+<li>D03.OF57 · <b>Call wall</b> — Read the call wall from the selected GEX scope · LOCAL_UI · drawGex L875</li>
+<li>D03.OF58 · <b>Put wall</b> — Read the put wall from the selected GEX scope · LOCAL_UI · drawGex L875</li>
+<li>D03.OF59 · <b>Zero gamma</b> — Inspect the indicated gamma transition · LOCAL_UI · drawGex L875</li>
+<li>D03.OF60 · <b>Negative gamma</b> — Inspect the negative gamma level · LOCAL_UI · drawGex L875</li>
+<li>D03.OF61 · <b>Net gamma exposure</b> — Read the exposure number and its unit · LOCAL_UI · gexNet gexUnit gexSummaryTitle L197</li>
+<li>D03.OF62 · <b>Snapshot time</b> — Check source time and session status · LOCAL_UI · dataAsOf statusTime statusText gexStatus L183</li>
+<li>D03.OF63 · <b>Invalid session warning</b> — Show an error for invalid imports and retain the previous session · LOCAL_UI · showError errorBanner L231</li>
+<li>D03.OF64 · <b>Depth grouping</b> — Aggregate depth into displayed price bands · LOCAL_UI · groupBook L401</li>
+<li>D03.OF65 · <b>Session validation</b> — Check tick alignment and session structure · LOCAL_UI · validateSession onGrid alignPrice L236</li>
+<li>D03.OF66 · <b>Replay time boundaries</b> — Limit depth and GEX selection to the local frame · LOCAL_UI · currentFrameEnd currentDepthIndex L859</li>
+<li>D03.OF67 · <b>Responsive rendering</b> — Redraw chart and lower pane at the available size · LOCAL_UI · sizeCanvas makeChartLayout queueRender L522</li>
+<li>D03.OF68 · <b>Demo session generation</b> — Create repeatable sample data locally · LOCAL_UI · buildDemoSession seeded L426</li>
+<li>D03.OF69 · <b>Shared price and time axes</b> — Align the layers within the terminal only · LOCAL_UI · drawAxes grid L874</li>
+<li>D03.OF70 · <b>Label placement</b> — Reduce collisions between level labels · LOCAL_UI · drawLabels overlap L927</li>
+<li>D03.OF71 · <b>Footprint dialog close</b> — Return from the detail table · LOCAL_UI · footprintDialog L225</li>
+<li>D03.OF72 · <b>Settings dialog close</b> — Dismiss chart settings · LOCAL_UI · settingsDialog L202</li>
+<li>D03.OF73 · <b>Help dialog close</b> — Dismiss the control guide · LOCAL_UI · helpDialog L214</li>
+</ol><details><summary>Standalone source index · 307 entries</summary><ul id="flow-code" style="max-height:22rem;overflow:auto"><li>L130 · div · app</li>
+<li>L133 · span · sessionLabel</li>
+<li>L140 · strong · lastPrice</li>
+<li>L140 · span · priceChange</li>
+<li>L143 · span · adapterStatus</li>
+<li>L144 · button · resetButton</li>
+<li>L145 · button · stepButton</li>
+<li>L146 · button · playButton</li>
+<li>L147 · select · speedSelect</li>
+<li>L148 · input · replayRange</li>
+<li>L148 · span · replayPosition</li>
+<li>L153 · button · footprint</li>
+<li>L154 · button · heatmap</li>
+<li>L155 · button · imbalance</li>
+<li>L156 · button · delta</li>
+<li>L157 · button · orderflow</li>
+<li>L158 · button · gex</li>
+<li>L159 · button · stacked</li>
+<li>L160 · button · absorption</li>
+<li>L161 · button · dom</li>
+<li>L164 · button · importButton</li>
+<li>L165 · button · exportButton</li>
+<li>L166 · button · fitButton</li>
+<li>L167 · button · settingsButton</li>
+<li>L168 · button · helpButton</li>
+<li>L170 · input · importFile</li>
+<li>L175 · button · 0dte</li>
+<li>L175 · button · all</li>
+<li>L176 · button · profile</li>
+<li>L176 · button · vwap</li>
+<li>L176 · button · value</li>
+<li>L176 · button · auctions</li>
+<li>L177 · button · gexCurveButton</li>
+<li>L178 · button · panLeftButton</li>
+<li>L178 · button · panRightButton</li>
+<li>L178 · button · zoomOutButton</li>
+<li>L178 · button · zoomInButton</li>
+<li>L178 · button · latestButton</li>
+<li>L180 · canvas · chartCanvas</li>
+<li>L181 · div · inspector</li>
+<li>L182 · div · contextValues</li>
+<li>L182 · span · sessionVwap</li>
+<li>L182 · span · sessionPoc</li>
+<li>L182 · span · sessionVah</li>
+<li>L182 · span · sessionVal</li>
+<li>L182 · span · openAuctions</li>
+<li>L183 · div · chartInfo</li>
+<li>L183 · div · gexStatus</li>
+<li>L185 · aside · domPanel</li>
+<li>L187 · div · domRows</li>
+<li>L188 · div · domCurrentPrice</li>
+<li>L191 · span · cvdSubtitle</li>
+<li>L192 · canvas · cvdCanvas</li>
+<li>L192 · span · cvdValue</li>
+<li>L194 · aside · bookSummary</li>
+<li>L195 · span · depthStatus</li>
+<li>L195 · span · domLag</li>
+<li>L196 · strong · bidChange</li>
+<li>L196 · strong · askChange</li>
+<li>L197 · span · gexSummaryTitle</li>
+<li>L197 · strong · gexNet</li>
+<li>L197 · small · gexUnit</li>
+<li>L197 · div · dataAsOf</li>
+<li>L200 · span · statusText</li>
+<li>L200 · span · statusTime</li>
+<li>L202 · dialog · settingsDialog</li>
+<li>L203 · strong · settingsTitle</li>
+<li>L203 · button · dialog close</li>
+<li>L205 · select · imbalanceRatio</li>
+<li>L206 · input · imbalanceMinimum</li>
+<li>L207 · select · stackCount</li>
+<li>L208 · input · heatOpacity</li>
+<li>L210 · input · extendZones</li>
+<li>L211 · input · priceTrace</li>
+<li>L212 · button · dialog close</li>
+<li>L214 · dialog · helpDialog</li>
+<li>L215 · strong · helpTitle</li>
+<li>L215 · button · dialog close</li>
+<li>L223 · button · dialog close</li>
+<li>L225 · dialog · footprintDialog</li>
+<li>L226 · strong · footprintTitle</li>
+<li>L226 · button · dialog close</li>
+<li>L227 · p · footprintHint</li>
+<li>L228 · div · footprintRows</li>
+<li>L229 · button · dialog close</li>
+<li>L231 · div · errorBanner</li>
+<li>L233 · function · session callback</li>
+<li>L236 · function · alignPrice</li>
+<li>L243 · function · onGrid</li>
+<li>L244 · function · validSize</li>
+<li>L246 · function · validateSession</li>
+<li>L283 · function · validateSession callback</li>
+<li>L285 · function · validateSession callback</li>
+<li>L296 · function · validateSession callback</li>
+<li>L302 · function · validateSession callback callback</li>
+<li>L317 · function · validateSession callback</li>
+<li>L322 · function · validateSession callback</li>
+<li>L339 · function · diagonalImbalances</li>
+<li>L340 · function · diagonalImbalances callback</li>
+<li>L341 · function · key</li>
+<li>L342 · function · diagonalImbalances callback</li>
+<li>L352 · function · detectStackedImbalances</li>
+<li>L356 · function · detectStackedImbalances callback</li>
+<li>L356 · function · detectStackedImbalances callback</li>
+<li>L358 · function · finish</li>
+<li>L367 · function · detectAbsorption</li>
+<li>L371 · function · detectAbsorption callback</li>
+<li>L371 · function · detectAbsorption callback</li>
+<li>L373 · function · detectAbsorption callback</li>
+<li>L373 · function · detectAbsorption callback</li>
+<li>L380 · function · computeDomChanges</li>
+<li>L384 · function · computeDomChanges callback</li>
+<li>L385 · function · computeDomChanges callback</li>
+<li>L394 · function · snapshotAtOrBefore</li>
+<li>L401 · function · groupBook</li>
+<li>L405 · function · groupBook callback</li>
+<li>L405 · function · groupBook callback</li>
+<li>L408 · function · computeCvd</li>
+<li>L408 · function · computeCvd callback</li>
+<li>L416 · function · getGexLevels</li>
+<li>L418 · function · missing</li>
+<li>L426 · function · seeded</li>
+<li>L426 · function · seeded callback</li>
+<li>L427 · function · clamp</li>
+<li>L431 · function · buildDemoSession</li>
+<li>L446 · function · buildDemoSession callback</li>
+<li>L477 · function · buildDemoSession callback</li>
+<li>L483 · function · profile</li>
+<li>L493 · function · makeSnapshot</li>
+<li>L520 · function · session callback</li>
+<li>L522 · function · makeChartLayout</li>
+<li>L536 · function · timeX</li>
+<li>L537 · function · priceY</li>
+<li>L538 · function · yPrice</li>
+<li>L539 · function · xIndex</li>
+<li>L546 · function · groupFootprintLevels</li>
+<li>L555 · function · groupFootprintLevels callback</li>
+<li>L558 · function · footprintPoc</li>
+<li>L571 · function · nativeFootprintPoc</li>
+<li>L573 · function · nativeFootprintPoc callback</li>
+<li>L577 · function · snapshotSpan</li>
+<li>L579 · function · map</li>
+<li>L585 · function · axisStep</li>
+<li>L588 · function · axisStep callback</li>
+<li>L594 · function · session callback</li>
+<li>L609 · function · mcAssertBars</li>
+<li>L613 · function · mcAssertTick</li>
+<li>L619 · function · mcTickIndex</li>
+<li>L627 · function · mcReadBar</li>
+<li>L666 · function · computeSessionProfile</li>
+<li>L672 · function · unavailable</li>
+<li>L716 · function · computeSessionProfile callback</li>
+<li>L762 · function · computeSessionVwap</li>
+<li>L797 · function · detectUnfinishedAuctions</li>
+<li>L807 · function · detectUnfinishedAuctions callback</li>
+<li>L839 · function · $</li>
+<li>L849 · function · marketContext</li>
+<li>L849 · function · marketContext callback</li>
+<li>L850 · function · fmt</li>
+<li>L851 · function · compact</li>
+<li>L852 · function · sign</li>
+<li>L853 · function · clamp</li>
+<li>L854 · function · rgba</li>
+<li>L855 · function · marketTime</li>
+<li>L856 · function · scopeName</li>
+<li>L857 · function · colorFor</li>
+<li>L858 · function · barDuration</li>
+<li>L859 · function · currentFrameEnd</li>
+<li>L860 · function · currentDepthIndex</li>
+<li>L861 · function · gex</li>
+<li>L862 · function · sizeCanvas</li>
+<li>L863 · function · line</li>
+<li>L864 · function · box</li>
+<li>L865 · function · text</li>
+<li>L866 · function · rounded</li>
+<li>L867 · function · resetRange</li>
+<li>L867 · function · resetRange callback</li>
+<li>L868 · function · maxReadableCount</li>
+<li>L869 · function · defaultCount</li>
+<li>L870 · function · visibleBars</li>
+<li>L871 · function · background</li>
+<li>L873 · function · drawHeat</li>
+<li>L874 · function · grid</li>
+<li>L875 · function · drawGex</li>
+<li>L888 · function · drawGex callback</li>
+<li>L888 · function · drawGex callback</li>
+<li>L891 · function · drawGex callback</li>
+<li>L892 · function · drawGex callback</li>
+<li>L901 · function · drawSessionProfile</li>
+<li>L905 · function · drawSessionProfile callback</li>
+<li>L909 · function · drawValueArea</li>
+<li>L914 · function · drawVwap</li>
+<li>L919 · function · drawAuctions</li>
+<li>L923 · function · drawStackZones</li>
+<li>L924 · function · drawPricePath</li>
+<li>L925 · function · drawFootprints</li>
+<li>L925 · function · drawFootprints callback</li>
+<li>L925 · function · drawFootprints callback</li>
+<li>L926 · function · drawAbsorption</li>
+<li>L926 · function · drawAbsorption callback</li>
+<li>L927 · function · overlap</li>
+<li>L928 · function · drawLabels</li>
+<li>L928 · function · drawLabels callback</li>
+<li>L928 · function · drawLabels callback</li>
+<li>L928 · function · drawLabels callback</li>
+<li>L929 · function · drawAxes</li>
+<li>L930 · function · buildScene</li>
+<li>L930 · function · buildScene callback</li>
+<li>L930 · function · buildScene callback</li>
+<li>L931 · function · paintMain</li>
+<li>L932 · function · drawDelta</li>
+<li>L932 · function · drawDelta callback</li>
+<li>L932 · function · drawDelta callback</li>
+<li>L932 · function · drawDelta callback</li>
+<li>L932 · function · drawDelta callback</li>
+<li>L932 · function · drawDelta callback</li>
+<li>L933 · function · renderDOM</li>
+<li>L933 · function · renderDOM callback</li>
+<li>L933 · function · renderDOM callback</li>
+<li>L933 · function · renderDOM callback</li>
+<li>L933 · function · renderDOM callback</li>
+<li>L933 · function · renderDOM callback</li>
+<li>L933 · function · renderDOM callback</li>
+<li>L934 · function · updateChrome</li>
+<li>L934 · function · updateChrome callback</li>
+<li>L935 · function · render</li>
+<li>L936 · function · queueRender</li>
+<li>L936 · function · queueRender callback</li>
+<li>L937 · function · stop</li>
+<li>L938 · function · step</li>
+<li>L939 · function · start</li>
+<li>L939 · function · start callback</li>
+<li>L940 · function · reset</li>
+<li>L941 · function · fit</li>
+<li>L942 · function · zoom</li>
+<li>L943 · function · pan</li>
+<li>L944 · function · showError</li>
+<li>L944 · function · showError callback</li>
+<li>L945 · function · inspectAt</li>
+<li>L945 · function · inspectAt callback</li>
+<li>L945 · function · inspectAt callback</li>
+<li>L946 · function · openFootprint</li>
+<li>L952 · function · openFootprint callback</li>
+<li>L952 · function · openFootprint callback</li>
+<li>L952 · function · openFootprint callback</li>
+<li>L955 · event · $(&#x27;gexCurveButton&#x27;) &#x27;click&#x27;</li>
+<li>L955 · function · $(&#x27;gexCurveButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L956 · event · button &#x27;click&#x27;</li>
+<li>L956 · function · button &#x27;click&#x27; callback</li>
+<li>L957 · event · button &#x27;click&#x27;</li>
+<li>L957 · function · button &#x27;click&#x27; callback</li>
+<li>L958 · event · $(&#x27;playButton&#x27;) &#x27;click&#x27;</li>
+<li>L958 · function · $(&#x27;playButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L958 · event · $(&#x27;stepButton&#x27;) &#x27;click&#x27;</li>
+<li>L958 · function · $(&#x27;stepButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L958 · event · $(&#x27;resetButton&#x27;) &#x27;click&#x27;</li>
+<li>L958 · event · $(&#x27;fitButton&#x27;) &#x27;click&#x27;</li>
+<li>L958 · event · $(&#x27;latestButton&#x27;) &#x27;click&#x27;</li>
+<li>L958 · function · $(&#x27;latestButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L958 · event · $(&#x27;zoomInButton&#x27;) &#x27;click&#x27;</li>
+<li>L958 · function · $(&#x27;zoomInButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L958 · event · $(&#x27;zoomOutButton&#x27;) &#x27;click&#x27;</li>
+<li>L958 · function · $(&#x27;zoomOutButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L958 · event · $(&#x27;panLeftButton&#x27;) &#x27;click&#x27;</li>
+<li>L958 · function · $(&#x27;panLeftButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L958 · event · $(&#x27;panRightButton&#x27;) &#x27;click&#x27;</li>
+<li>L958 · function · $(&#x27;panRightButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L958 · event · $(&#x27;replayRange&#x27;) &#x27;input&#x27;</li>
+<li>L958 · function · $(&#x27;replayRange&#x27;) &#x27;input&#x27; callback</li>
+<li>L958 · event · $(&#x27;speedSelect&#x27;) &#x27;change&#x27;</li>
+<li>L958 · function · $(&#x27;speedSelect&#x27;) &#x27;change&#x27; callback</li>
+<li>L958 · event · $(&#x27;helpButton&#x27;) &#x27;click&#x27;</li>
+<li>L958 · function · $(&#x27;helpButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L958 · event · $(&#x27;settingsButton&#x27;) &#x27;click&#x27;</li>
+<li>L958 · function · $(&#x27;settingsButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L959 · event · $(id) &#x27;input&#x27;</li>
+<li>L959 · function · $(id) &#x27;input&#x27; callback</li>
+<li>L960 · event · $(&#x27;exportButton&#x27;) &#x27;click&#x27;</li>
+<li>L960 · function · $(&#x27;exportButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L960 · function · $(&#x27;exportButton&#x27;) &#x27;click&#x27; callback callback</li>
+<li>L960 · event · $(&#x27;importButton&#x27;) &#x27;click&#x27;</li>
+<li>L960 · function · $(&#x27;importButton&#x27;) &#x27;click&#x27; callback</li>
+<li>L960 · event · $(&#x27;importFile&#x27;) &#x27;change&#x27;</li>
+<li>L960 · function · $(&#x27;importFile&#x27;) &#x27;change&#x27; callback</li>
+<li>L961 · event · chart &#x27;pointerdown&#x27;</li>
+<li>L961 · function · chart &#x27;pointerdown&#x27; callback</li>
+<li>L961 · event · chart &#x27;pointerup&#x27;</li>
+<li>L961 · function · chart &#x27;pointerup&#x27; callback</li>
+<li>L961 · event · chart &#x27;pointercancel&#x27;</li>
+<li>L961 · function · chart &#x27;pointercancel&#x27; callback</li>
+<li>L961 · event · chart &#x27;pointermove&#x27;</li>
+<li>L961 · function · chart &#x27;pointermove&#x27; callback</li>
+<li>L961 · event · chart &#x27;pointerleave&#x27;</li>
+<li>L961 · function · chart &#x27;pointerleave&#x27; callback</li>
+<li>L961 · event · chart &#x27;wheel&#x27;</li>
+<li>L961 · function · chart &#x27;wheel&#x27; callback</li>
+<li>L962 · event · chart &#x27;keydown&#x27;</li>
+<li>L962 · function · chart &#x27;keydown&#x27; callback</li>
+<li>L963 · event · document &#x27;keydown&#x27;</li>
+<li>L963 · function · document &#x27;keydown&#x27; callback</li>
+<li>L965 · function · mode</li>
+<li>L965 · function · barCount</li>
+<li>L965 · function · barIndex</li>
+<li>L965 · function · activeLayers</li>
+<li>L965 · function · activeLayers callback</li>
+<li>L965 · function · gexScope</li>
+<li>L965 · function · renderSummary</li>
+</ul></details>
+      <script>
+        document.getElementById("flow-search").addEventListener("input",function(){
+          const q=this.value.trim().toLowerCase();
+          const counts=["flow-features","flow-code"].map(id=>{
+            let n=0;
+            for(const item of document.getElementById(id).children){
+              item.hidden=!item.textContent.toLowerCase().includes(q);
+              if(!item.hidden)n++;
+            }
+            return n;
+          });
+          document.getElementById("flow-count").textContent=counts[0]+" features and "+counts[1]+" source entries";
+        });
+      </script>
+    </details>
     <section id="alert-region" class="alert-region" aria-live="polite"></section>
 
     <section class="resume card" aria-labelledby="resume-title">

@@ -34,3 +34,20 @@ See docs/fable/orb-integration/ORB_CHART_TESTS.json and ORB_CHART_INDICATORS.csv
 - One non-finite vendor result caused all 49 evidence rows to fail. The shared adapter now rejects only the invalid result, never substitutes zero and checks both timeframe and snapshot on cache reuse. The existing vendor calculation remains unchanged. All 49 IDs matched the selected snapshot and were denied execution. One remains invalid. Observing a value does not verify its formula.
 - Registry status derives from leaves. Red distinguishes disconnected bindings from a failed runtime. Complete means only the exact tested scope. Separate status evidence is retained with hashes. The development server invalidates checked leaves on declared file drift. An offline report is frozen. External tool, market file and dependency changes are outside automatic invalidation.
 - Source reviews context-review.json and research-review.json are historical diagnostics before the final receipt wiring and tests. Current status comes from ORB_FEATURE_REGISTRY.json and ORB_VERIFICATION_RESULTS.json.
+
+## D03 Order Flow supplement · 16 December 2026
+
+Application 8f9a788d. Existing 37 topics and 251 functions retained. 73 additional D03 entries bring the function inventory to 324. The 307 standalone source entries include controls, outputs, functions, callbacks and event bindings. They are separate from business features.
+
+Independent simulated ES session or validated local import. No Dhan, shared replay, price alignment, order authority or live inference. The embedded sandbox restricts JSON downloads. Earlier snapshots and tests remain historical. The 21 disconnected functions are separate.
+
+- Screen in apps/web/public/quantum-order-flow.html
+- Host and audit navigation in apps/web/src/components/orb-integration/OrbDesk.tsx, desk.css and registry.ts
+- Inventory in docs/fable/orb-integration/ORB_ORDER_FLOW.json, ORB_SOURCE_OCCURRENCES.json and ORB_FEATURE_REGISTRY.json
+- Source extraction in scripts/orb_flow_index.cjs and scripts/orb_occurrences.cjs
+- Feature mapping in scripts/orb_flow_audit.py, scripts/orb_status.py and scripts/orb_registry.py
+- Browser checks in scripts/orb-checks/order-flow.cjs
+- Overview in tools/project-overview-v3/site/index.html
+- Rebuild from the checkout using node scripts/orb_occurrences.cjs then python scripts/orb_registry.py. Preserve earlier receipts before regeneration.
+
+Next checks include validating live depth availability, matching replay times and testing numerical accuracy on known recordings. Keep the demo out of ORB eligibility.

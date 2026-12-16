@@ -132,6 +132,9 @@ export function registryMarkdown(registry: RegistryDocument): string {
     const status = calculateFeatureStatus(row, childrenFor(registry, row.feature_id));
     lines.push(`| ${row.feature_id} | ${row.feature_name} | ${status.label} | ${row.blocker.replaceAll("|", "\\|")} |`);
   });
+  for (const flow of registry.features.filter(f=>f.feature_id.startsWith("D03.OF"))) {
+    lines.push(`| ${flow.feature_id} | ${flow.feature_name} | ${flow.connection_status} | ${flow.blocker} |`);
+  }
   return `${lines.join("\n")}\n`;
 }
 

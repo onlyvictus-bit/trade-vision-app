@@ -259,6 +259,9 @@ def markdown(rows: list[dict[str, Any]]) -> str:
     for row in parents:
         lines.append(f"| {row['feature_id']} | {row['feature_name']} | {row['frontend_status']} | {row['backend_status']} | {row['connection_status']} | {row['verification_status']} |")
     lines += ["", "## Status rules", "", "`RED` means a missing binding or a failed test. See connection and verification separately. `GREY` means unknown. Green applies to the declared scope only. Amber includes pending verification or partial connections. Leaf rows are source-extracted controls, not automatically reviewed business functions.", ""]
+    lines += ["## D03 Order Flow · local simulation", ""]
+    lines += [f"- {r['feature_id']} {r['feature_name']} — {r['purpose']} ({r['connection_status']})"
+              for r in rows if r['feature_id'].startswith("D03.OF")]
     return "\n".join(lines)
 
 def main() -> None:

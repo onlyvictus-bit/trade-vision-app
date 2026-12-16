@@ -269,6 +269,12 @@ export default function OrbDesk(){
  {["Candles","Split","Order Flow"].map(view=><button type="button" key={view} aria-pressed={chartView===view} onClick={()=>setChartView(view)}>{view}</button>)}
  {chartView!=="Candles"&&<small>ES demo only · independent data and replay</small>}
  </div>
+ {mode!=="trading"&&registry&&<details className="od-flow-index">
+   <summary>Order Flow audit · local simulation · {registry.features.filter(r=>r.feature_id.startsWith("D03.OF")).length} features</summary>
+   <p>Independent demo or imported session. No Dhan feed, shared cursor or trade approval. Export is restricted inside this embedded screen.</p>
+   <div className="od-line">{registry.features.filter(r=>r.feature_id.startsWith("D03.OF")).map(r=>
+     <button key={r.feature_id} type="button" onClick={()=>navigate(r.feature_id)}>{r.feature_id} · {r.feature_name}</button>)}</div>
+ </details>}
  <div className={chartView==="Split"?"od-chart-pair":""}>
  <div hidden={chartView==="Order Flow"} style={{minWidth:0}}>{source&&cutoff?<>{replay&&<p className="od-warn" role="status">{replay.playing?"Pause replay to run guidance.":replayBars<0?"No complete guidance candle yet.":"Run paper guidance for the last complete "+tf+" candle at this cursor. Chart settings reset on a new analysis."}</p>}
  <DeskChart key={symbol+cutoff} identity={c.sourcePayloadHash??String(cutoff)} locked={c.phase==="recording"||c.phase==="observing"}

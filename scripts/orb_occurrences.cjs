@@ -128,6 +128,9 @@ function inspectFile(file) {
 const files = SOURCE_ROOTS.flatMap(sourceFiles).sort();
 const inspected = files.map(inspectFile);
 const occurrences = inspected.flatMap((item) => item.occurrences);
+const flow = require("./orb_flow_index.cjs");
+inspected.push(flow);
+occurrences.push(...flow.entries);
 const output = {
   schema_version: "1.0.0",
   generated_by: "scripts/orb_occurrences.cjs",
@@ -139,6 +142,7 @@ const output = {
     "It does not prove a handler is reachable, a backend request is connected, data is current, or a business function is verified.",
     "Panel mapping uses known component functions where available; unknown/inherited mappings are retained rather than guessed.",
   ],
+  order_flow_scope: "Standalone DOM, functions, callbacks and event registrations. Source references only.",
   source_files: inspected.map(({ relative_path, sha256 }) => ({ relative_path, sha256 })),
   counts: {
     source_files: inspected.length,

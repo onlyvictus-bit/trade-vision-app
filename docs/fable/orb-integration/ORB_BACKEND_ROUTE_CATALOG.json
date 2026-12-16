@@ -1,4 +1,5 @@
 {
+  "order_flow_note": "Local preview only. Zero new API routes.",
   "scope": "Focused registered endpoints. No claim of exhaustive repository coverage.",
   "routes": [
     {

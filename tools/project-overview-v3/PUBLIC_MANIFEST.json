@@ -29,10 +29,13 @@
       "source_path": "site/data/sync-status.json"
     },
     {
+      "before_order_flow": {
       "path": "site/index.html",
       "bytes": 6461,
       "sha256": "ba0f98099d5986d46d3d907d1f443705f26d60afd2bb448ac8210f72bc6f60a5",
       "source_path": "site/index.html"
+      },
+      "path": "site/index.html", "bytes": 32521, "sha256": "9f6245512e773a4a3aa15c62c3bba4b22a552e5168853bc4d2fa0844408db860", "source_path": "site/index.html"
     },
     {
       "path": "site/legacy/orb-state.json",
@@ -209,16 +212,22 @@
       "source_path": "docs/fable/CAMPAIGN.md"
     },
     {
+      "before_order_flow": {
       "path": "docs/fable/CONTEXT.md",
       "bytes": 3637,
       "sha256": "e3b0aca838be385ae84890d817c2834068ecc1ab10bf55b1ee42e9c70dba05d5",
       "source_path": "docs/fable/CONTEXT.md"
+      },
+      "path": "docs/fable/CONTEXT.md", "bytes": 4423, "sha256": "bec3548242240f22372667e8e02aac68fe874650387fa17f484c701092b4d9e8", "source_path": "docs/fable/CONTEXT.md"
     },
     {
+      "before_order_flow": {
       "path": "docs/fable/DECISIONS.md",
       "bytes": 2048,
       "sha256": "b66d2c4ab74f5a617f91f209fc5d069f035e32cb0dabb5a5618ad0783d02985f",
       "source_path": "docs/fable/DECISIONS.md"
+      },
+      "path": "docs/fable/DECISIONS.md", "bytes": 2834, "sha256": "f2a5f5b2aaa9d09cac4912e03cf1c6feb9b55983931086daa53f1defce811dfd", "source_path": "docs/fable/DECISIONS.md"
     },
     {
       "path": "docs/fable/ORB_DOCUMENT_GUIDE_PLAN.md",
@@ -245,10 +254,13 @@
       "source_path": "docs/fable/PLAN.md"
     },
     {
+      "before_order_flow": {
       "path": "docs/fable/REVIEW.md",
       "bytes": 1965,
       "sha256": "394317c17980db814d1740ba391b1768b150dbcef8b8f1b2c3732e193a0c4329",
       "source_path": "docs/fable/REVIEW.md"
+      },
+      "path": "docs/fable/REVIEW.md", "bytes": 2751, "sha256": "341f837adcb8816b9ca6a30408c119699bf704c06273e67b005fcc6503d76901", "source_path": "docs/fable/REVIEW.md"
     },
     {
       "path": "docs/fable/SPEC.md",
@@ -257,10 +269,13 @@
       "source_path": "docs/fable/SPEC.md"
     },
     {
+      "before_order_flow": {
       "path": "docs/fable/TRACEABILITY.md",
       "bytes": 3149,
       "sha256": "eea31c16af9510d3305d78c41ca078cf7dbcda4f0e68ed789e4cb1849c7558c5",
       "source_path": "docs/fable/TRACEABILITY.md"
+      },
+      "path": "docs/fable/TRACEABILITY.md", "bytes": 3935, "sha256": "8aca491dcca5dd174d40b4062b20495923e6cded80d7aa44dd6325e87fe03c1b", "source_path": "docs/fable/TRACEABILITY.md"
     },
     {
       "path": "docs/FRONTEND_INPUT_AUDIT.json",
@@ -443,16 +458,22 @@
       "source_path": "reports/pilot-run.json"
     },
     {
+      "before_order_flow": {
       "path": "README.md",
       "bytes": 4184,
       "sha256": "a87abe1a2901544da05d6eeb15cb0a8328f4e651643e5ee95bb708bcfc712ba1",
       "source_path": "publication/README.md"
+      },
+      "path": "README.md", "bytes": 4970, "sha256": "4c4020491dc14b8cb61c2b188b008d2dc2c66031b8be53ca5170db6a3b682d29", "source_path": "publication/README.md"
     },
     {
+      "before_order_flow": {
       "path": "RESUME.md",
       "bytes": 2406,
       "sha256": "ef750f7e911c9b2a7c2887cd543019be16955adb04885e130157915516a41ec1",
       "source_path": "publication/RESUME.md"
+      },
+      "path": "RESUME.md", "bytes": 3192, "sha256": "bfabff20c19e95fdbeaa55e5ae5e5ee321e24b77d9add0c565ab90868ffb4064", "source_path": "publication/RESUME.md"
     },
     {
       "path": "PUBLICATION_SCOPE.md",
@@ -467,10 +488,13 @@
       "source_path": ".gitignore"
     },
     {
+      "before_order_flow": {
       "path": "docs/ORB_TRADING_DESK_PLAN.md",
       "bytes": 10899,
       "sha256": "538af4dd61a29018f69ffc8cb168a28baea4621ec40f707de80bdadc6664d64c",
       "source_path": "docs/ORB_TRADING_DESK_PLAN.md"
+      },
+      "path": "docs/ORB_TRADING_DESK_PLAN.md", "bytes": 11685, "sha256": "284eab3fd08edf2105d2e5912853828881d9405998d75887b18659b35c27040f", "source_path": "docs/ORB_TRADING_DESK_PLAN.md"
     },
     {
       "path": "docs/fable/ORB_DESK_PLAN_STATUS.md",

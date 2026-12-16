@@ -1484,3 +1484,94 @@ Get-ChildItem -Recurse -Filter *.md |
 ## Project Overview v3: ORB document guide
 
 [Open the overview instructions](../tools/project-overview-v3/README.md). The static page includes the ORB responsibility graph, all68 indexed source documents grouped by topic, consolidation recommendations and separate work/evidence status. Original documents remain in place. Its saved application snapshot is5472e5d; publication does not imply a live rescan. [Public scope and recovery limits](../tools/project-overview-v3/PUBLICATION_SCOPE.md).
+
+## D03 Order Flow supplement · 16 December 2026
+
+Application 8f9a788d. Existing 37 topics and 251 functions retained. 73 additional D03 entries bring the function inventory to 324. The 307 standalone source entries include controls, outputs, functions, callbacks and event bindings. They are separate from business features.
+
+Independent simulated ES session or validated local import. No Dhan, shared replay, price alignment, order authority or live inference. The embedded sandbox restricts JSON downloads. Earlier snapshots and tests remain historical. The 21 disconnected functions are separate.
+
+- Screen in apps/web/public/quantum-order-flow.html
+- Host and audit navigation in apps/web/src/components/orb-integration/OrbDesk.tsx, desk.css and registry.ts
+- Inventory in docs/fable/orb-integration/ORB_ORDER_FLOW.json, ORB_SOURCE_OCCURRENCES.json and ORB_FEATURE_REGISTRY.json
+- Source extraction in scripts/orb_flow_index.cjs and scripts/orb_occurrences.cjs
+- Feature mapping in scripts/orb_flow_audit.py, scripts/orb_status.py and scripts/orb_registry.py
+- Browser checks in scripts/orb-checks/order-flow.cjs
+- Overview in tools/project-overview-v3/site/index.html
+- Rebuild from the checkout using node scripts/orb_occurrences.cjs then python scripts/orb_registry.py. Preserve earlier receipts before regeneration.
+
+| ID | Feature | Purpose | Source symbol or control | Status |
+| --- | --- | --- | --- | --- |
+| D03.OF01 | Candles view | Show only the existing ORB chart | OrbDesk | LOCAL_UI |
+| D03.OF02 | Split view | Compare independent panes side by side or stacked on a narrow screen | OrbDesk | LOCAL_UI |
+| D03.OF03 | Order Flow view | Show the embedded terminal alone | OrbDesk | LOCAL_UI |
+| D03.OF04 | Session identity | Read the instrument, demo source, last price and change | sessionLabel lastPrice priceChange adapterStatus | LOCAL_UI |
+| D03.OF05 | Footprint | Display bid and ask volume by price | footprint drawFootprints | LOCAL_UI |
+| D03.OF06 | Heatmap | Inspect depth intensity over time | heatmap drawHeat | LOCAL_UI |
+| D03.OF07 | Diagonal imbalances | Compare opposite sides at adjacent price levels | imbalance diagonalImbalances | LOCAL_UI |
+| D03.OF08 | Delta bars | Compare signed volume by bar | delta drawDelta | LOCAL_UI |
+| D03.OF09 | Cumulative volume delta (CVD) | Track accumulated signed session volume | cvdCanvas cvdValue computeCvd | LOCAL_UI |
+| D03.OF10 | Order flow path | Trace the visible sequence of prices | orderflow drawPricePath | LOCAL_UI |
+| D03.OF11 | Gamma exposure (GEX) | Inspect supplied or simulated gamma levels | gex drawGex getGexLevels | LOCAL_UI |
+| D03.OF12 | Stacked imbalances | Find consecutive imbalanced levels | stacked detectStackedImbalances drawStackZones | LOCAL_UI |
+| D03.OF13 | Absorption candidates | Inspect heuristic candidates without treating them as confirmed trades | absorption detectAbsorption | LOCAL_UI |
+| D03.OF14 | Depth of market (DOM) | Inspect bid and ask sizes by price | dom renderDOM domRows domCurrentPrice | LOCAL_UI |
+| D03.OF15 | Pull and stack | Compare displayed depth changes without inferring cancellations | computeDomChanges bidChange askChange bookSummary | LOCAL_UI |
+| D03.OF16 | Depth freshness | Inspect snapshot age and availability at the replay cursor | depthStatus domLag snapshotAtOrBefore | LOCAL_UI |
+| D03.OF17 | Import session JSON | Choose a local session up to 20 MB and validate before replacing the demo | importButton importFile validateSession | LOCAL_UI |
+| D03.OF18 | Export session JSON | The standalone download requires browser download permission | exportButton | RESTRICTED |
+| D03.OF19 | Fit chart | Reset the viewport and price range | fitButton fit | LOCAL_UI |
+| D03.OF20 | Settings | Open chart controls and close with Done | settingsButton settingsDialog | LOCAL_UI |
+| D03.OF21 | Help | Read data limitations, shortcuts and controls | helpButton helpDialog | LOCAL_UI |
+| D03.OF22 | Same day expiry (0DTE) | Select the same-day GEX scope | 0dte | LOCAL_UI |
+| D03.OF23 | All expiries | Inspect the combined expiry scope | all | LOCAL_UI |
+| D03.OF24 | Session volume profile | Display volume grouped by price | profile drawSessionProfile computeSessionProfile | LOCAL_UI |
+| D03.OF25 | Session VWAP | Inspect the volume weighted price through the selected bar | vwap sessionVwap computeSessionVwap drawVwap | LOCAL_UI |
+| D03.OF26 | Value area | Overlay the session value area | value drawValueArea | LOCAL_UI |
+| D03.OF27 | Unfinished auctions | Inspect flagged auction endpoints | auctions detectUnfinishedAuctions drawAuctions openAuctions | LOCAL_UI |
+| D03.OF28 | GEX curve | Toggle the exposure curve | gexCurveButton drawGex | LOCAL_UI |
+| D03.OF29 | Pan left | Move the visible window earlier | panLeftButton pan | LOCAL_UI |
+| D03.OF30 | Pan right | Move the visible window later | panRightButton pan | LOCAL_UI |
+| D03.OF31 | Zoom out | Show more bars | zoomOutButton zoom | LOCAL_UI |
+| D03.OF32 | Zoom in | Inspect fewer bars in detail | zoomInButton zoom | LOCAL_UI |
+| D03.OF33 | Latest bar | Jump to the last available bar | latestButton | LOCAL_UI |
+| D03.OF34 | Replay reset | Return to the first frame | resetButton reset | LOCAL_UI |
+| D03.OF35 | Replay step | Advance one frame | stepButton step | LOCAL_UI |
+| D03.OF36 | Replay and pause | Run or stop the independent demo clock | playButton start stop | LOCAL_UI |
+| D03.OF37 | Replay speed | Change playback rate | speedSelect | LOCAL_UI |
+| D03.OF38 | Replay scrubber | Choose the displayed session bar | replayRange replayPosition | LOCAL_UI |
+| D03.OF39 | Imbalance ratio | Set the minimum diagonal ratio | imbalanceRatio | LOCAL_UI |
+| D03.OF40 | Minimum volume | Set the imbalance volume threshold | imbalanceMinimum | LOCAL_UI |
+| D03.OF41 | Stack count | Set the minimum consecutive levels | stackCount | LOCAL_UI |
+| D03.OF42 | Heat opacity | Adjust the heat layer intensity | heatOpacity | LOCAL_UI |
+| D03.OF43 | Zone extension | Control how far zones extend | extendZones | LOCAL_UI |
+| D03.OF44 | Price trace | Toggle the price trace setting | priceTrace | LOCAL_UI |
+| D03.OF45 | Pointer inspection | Inspect the bar and price under the pointer | chartCanvas inspectAt inspector | LOCAL_UI |
+| D03.OF46 | Footprint detail | Open the native level detail table | openFootprint footprintRows footprintDialog | LOCAL_UI |
+| D03.OF47 | Footprint grouping | Combine levels at limited display resolution | groupFootprintLevels | LOCAL_UI |
+| D03.OF48 | Footprint point of control | Distinguish the native tick peak from a grouped peak | nativeFootprintPoc footprintPoc | LOCAL_UI |
+| D03.OF49 | Drag navigation | Drag horizontally through the visible session | chartCanvas | LOCAL_UI |
+| D03.OF50 | Wheel zoom | Adjust the time scale with the wheel | chartCanvas | LOCAL_UI |
+| D03.OF51 | Price scale zoom | Use Shift and the wheel to change the price span | chartCanvas | LOCAL_UI |
+| D03.OF52 | Keyboard inspection | Use arrows to inspect and Enter to open detail | chartCanvas openFootprint | LOCAL_UI |
+| D03.OF53 | Replay shortcuts | Use Space, R, F and Escape outside inputs and dialogs | reset fit start stop | LOCAL_UI |
+| D03.OF54 | Session POC | Locate the session volume peak | sessionPoc computeSessionProfile | LOCAL_UI |
+| D03.OF55 | Value area high | Inspect the upper boundary | sessionVah | LOCAL_UI |
+| D03.OF56 | Value area low | Inspect the lower boundary | sessionVal | LOCAL_UI |
+| D03.OF57 | Call wall | Read the call wall from the selected GEX scope | drawGex | LOCAL_UI |
+| D03.OF58 | Put wall | Read the put wall from the selected GEX scope | drawGex | LOCAL_UI |
+| D03.OF59 | Zero gamma | Inspect the indicated gamma transition | drawGex | LOCAL_UI |
+| D03.OF60 | Negative gamma | Inspect the negative gamma level | drawGex | LOCAL_UI |
+| D03.OF61 | Net gamma exposure | Read the exposure number and its unit | gexNet gexUnit gexSummaryTitle | LOCAL_UI |
+| D03.OF62 | Snapshot time | Check source time and session status | dataAsOf statusTime statusText gexStatus | LOCAL_UI |
+| D03.OF63 | Invalid session warning | Show an error for invalid imports and retain the previous session | showError errorBanner | LOCAL_UI |
+| D03.OF64 | Depth grouping | Aggregate depth into displayed price bands | groupBook | LOCAL_UI |
+| D03.OF65 | Session validation | Check tick alignment and session structure | validateSession onGrid alignPrice | LOCAL_UI |
+| D03.OF66 | Replay time boundaries | Limit depth and GEX selection to the local frame | currentFrameEnd currentDepthIndex | LOCAL_UI |
+| D03.OF67 | Responsive rendering | Redraw chart and lower pane at the available size | sizeCanvas makeChartLayout queueRender | LOCAL_UI |
+| D03.OF68 | Demo session generation | Create repeatable sample data locally | buildDemoSession seeded | LOCAL_UI |
+| D03.OF69 | Shared price and time axes | Align the layers within the terminal only | drawAxes grid | LOCAL_UI |
+| D03.OF70 | Label placement | Reduce collisions between level labels | drawLabels overlap | LOCAL_UI |
+| D03.OF71 | Footprint dialog close | Return from the detail table | footprintDialog | LOCAL_UI |
+| D03.OF72 | Settings dialog close | Dismiss chart settings | settingsDialog | LOCAL_UI |
+| D03.OF73 | Help dialog close | Dismiss the control guide | helpDialog | LOCAL_UI |
