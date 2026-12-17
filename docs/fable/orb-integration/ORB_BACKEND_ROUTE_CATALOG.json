@@ -1866,7 +1866,7 @@
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -1893,7 +1893,7 @@
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -1918,7 +1918,7 @@
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -1943,7 +1943,7 @@
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -1966,7 +1966,7 @@
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -1990,7 +1990,7 @@
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -2014,7 +2014,7 @@
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -2025,14 +2025,19 @@
       "backend_service": "MarketData.resolve",
       "service_sources": [
         "apps/api/app/dhan_data.py#MarketData.resolve",
-        "apps/api/app/dhan_data.py#MarketData.history"
+        "apps/api/app/dhan_data.py#MarketData.history",
+        "apps/api/app/dhan_data.py#MarketData.option_history"
       ],
       "api_client_function": "request / history",
       "request_model": "JSON",
       "request_fields": [
         "symbol",
         "start",
-        "end"
+        "end",
+        "expiry",
+        "strike",
+        "side",
+        "expected_id"
       ],
       "response_model": "Market data JSON",
       "response_fields": [
@@ -2051,7 +2056,7 @@
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -2061,21 +2066,30 @@
       "backend_symbol": "Desk.execute",
       "backend_service": "Feed.start",
       "service_sources": [
-        "apps/api/app/dhan_feed.py#Feed.start"
+        "apps/api/app/dhan_feed.py#Feed.start",
+        "apps/api/app/dhan_service.py#Desk._start"
       ],
       "api_client_function": "request / start",
       "request_model": "JSON",
       "request_fields": [
-        "symbol"
+        "symbol",
+        "expiry",
+        "strike",
+        "side",
+        "depth_level",
+        "expected_id"
       ],
       "response_model": "Market data JSON",
       "response_fields": [
         "instrument",
-        "feed_state"
+        "feed_state",
+        "instrument.security_id",
+        "instrument.exchange_segment",
+        "instrument.depth_level"
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -2099,7 +2113,7 @@
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -2111,12 +2125,16 @@
       "service_sources": [
         "apps/api/app/dhan_feed.py#Feed.snapshot",
         "apps/api/app/dhan_feed.py#Feed._ingest",
-        "apps/api/app/dhan_feed.py#decode_full_packet"
+        "apps/api/app/dhan_feed.py#decode_full_packet",
+        "apps/api/app/dhan_depth.py#DepthBookAssembler.ingest",
+        "apps/api/app/dhan_feed.py#Feed._depth_message"
       ],
       "api_client_function": "request / snapshot",
       "request_model": "JSON",
       "request_fields": [
-        "{}"
+        "{}",
+        "stream_id",
+        "cursor"
       ],
       "response_model": "Market data JSON",
       "response_fields": [
@@ -2128,11 +2146,20 @@
         "feed.ticks.asks",
         "feed.ticks.price",
         "feed.ticks.volume",
-        "feed.ticks.quantity"
+        "feed.ticks.quantity",
+        "feed.book",
+        "feed.depth_state",
+        "feed.depth_level",
+        "feed.book.observed_at",
+        "feed.book.bids",
+        "feed.book.asks",
+        "feed.cursor",
+        "feed.stream_id",
+        "feed.incremental"
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -2147,15 +2174,20 @@
       "api_client_function": "request / recordings",
       "request_model": "JSON",
       "request_fields": [
-        "symbol"
+        "symbol",
+        "expiry",
+        "strike",
+        "side",
+        "expected_id"
       ],
       "response_model": "Market data JSON",
       "response_fields": [
-        "ticks"
+        "ticks",
+        "instrument.security_id"
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -2178,7 +2210,7 @@
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     },
     {
       "connection_status": "CONNECTED",
@@ -2203,12 +2235,16 @@
         "options.spot",
         "options.net_gex_estimate",
         "options.assumptions",
-        "options.contracts.gex_estimate",
-        "received_at"
+        "options.contracts.gamma",
+        "options.contracts.open_interest",
+        "received_at",
+        "options.contracts.contract_verified",
+        "options.contracts.security_id",
+        "options.contracts.implied_volatility"
       ],
       "scope": "Local market companion",
       "evidence": "docs/fable/orb-integration/DHAN_VERIFICATION.json",
-      "handler_line": 199
+      "handler_line": 214
     }
   ],
   "dhan": {
@@ -2217,5 +2253,15 @@
     "functions": 24,
     "actions": 14,
     "scope": "Local market companion. Earlier demo and frozen checks remain separate. No live provider verification or order entry."
+  },
+  "dhan_combined_flow": {
+    "base": "4ba6f7ef0a3cc3f943e502357f338fb94070bcb9",
+    "scope": "Local combined Order Flow. Partial until trading-hours comparison. Earlier Dhan and demo receipts are historical.",
+    "evidence": "docs/fable/orb-integration/DHAN_FLOW_CHECK.json",
+    "functions": 34,
+    "panels": 37,
+    "registry_count": 395,
+    "new_ids": "D03.DH08 through D03.DH17",
+    "trading_enabled": false
   }
 }

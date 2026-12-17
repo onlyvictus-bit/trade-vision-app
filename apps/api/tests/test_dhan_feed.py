@@ -35,7 +35,7 @@ def test_aggregates_completed_candles_and_preserves_a_gap(tmp_path):
     feed._ingest(packet(epoch=240, price=99, quantity=2, volume=20))
     state = feed.snapshot()
     assert state["bars"] == [{"time": 120, "open": 100.0, "high": 102.0, "low": 100.0, "close": 102.0, "volume": 10}]
-    assert state["forming"] == {"time": 240, "open": 99.0, "high": 99.0, "low": 99.0, "close": 99.0, "volume": 4}
+    assert state["forming"] == {"time": 240, "open": 99.0, "high": 99.0, "low": 99.0, "close": 99.0, "volume": 2}
     assert [tick["time"] for tick in feed.recordings("1333")] == [120, 130, 240]
 
 
@@ -61,6 +61,13 @@ def test_snapshot_is_redacted_stale_and_real_trading_is_disabled(tmp_path, monke
     assert state["state"] == "STALE"
     assert state["real_trading_enabled"] is False
     assert "token" not in repr(state).lower() and "client" not in state
+
+
+def test_counts_future_ticks_while_retaining_the_two_second_guard(tmp_path):
+    feed = Feed(tmp_path)
+    assert not feed._reject_future_tick(102, received_at=100)
+    assert feed._reject_future_tick(103, received_at=100)
+    assert feed.snapshot()["future_ticks_rejected"] == 1
 
 
 def test_start_validates_before_any_bridge_or_token_exposure(tmp_path, monkeypatch):

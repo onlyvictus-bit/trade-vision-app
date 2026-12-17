@@ -1,0 +1,89 @@
+{
+  "base": "4ba6f7ef0a3cc3f943e502357f338fb94070bcb9",
+  "scope": "Main ORB desk / local changes. Earlier receipts and source locations refer to their own revisions.",
+  "receipt": "docs/fable/orb-integration/DHAN_CHART_CHECK.json",
+  "future": "ORB-DESK-01 in ORB_NEXT_ACTION.md",
+  "checked": "2026-12-16",
+  "verified_on": "http://127.0.0.1:5197/#orb in isolated Chrome",
+  "historical_data": {
+    "provider": "Dhan via local market service",
+    "regular_NSE_session": "2026-12-16",
+    "all_displayed_OHLCV_matched": {
+      "RELIANCE": {
+        "5m": 75,
+        "15m": 25
+      },
+      "INFY": {
+        "15m": 25,
+        "1m": 375
+      }
+    },
+    "indicator_menu_count": 126,
+    "exercised": [
+      "MA5 array lengths",
+      "Bollinger upper series",
+      "100 bars in replay",
+      "chart and desk interval changes",
+      "no automatic guidance",
+      "mobile width",
+      "no synthetic depth when missing"
+    ]
+  },
+  "fixture_checks": [
+    "Late response",
+    "Gap at opening",
+    "Failed request",
+    "Mismatched stock",
+    "Recovery",
+    "Isolated MOCK guidance",
+    "13 layer controls",
+    "Recorded depth import",
+    "Session and interval aggregation",
+    "No cross-day ticks",
+    "Cumulative volume changes",
+    "Mobile settings",
+    "Original ES demo opt-in",
+    "Audit navigation and export"
+  ],
+  "verification_limits": [
+    "Not all indicators numerically verified",
+    "No matching live market depth tested",
+    "No shared candle and depth replay clock",
+    "Footprint and delta are estimates",
+    "No automatic trading",
+    "Independent final review was unavailable. Local build and browser tests completed."
+  ],
+  "build": "PASS with existing Vite size warning",
+  "sources_lf": {
+    "apps/web/src/components/orb-integration/OrbDesk.tsx": "f70e6b4085af76e3906a462909d37549131299d5428c93af5dbba126ce3d1c77",
+    "apps/web/src/components/orb-integration/DhanPanel.tsx": "dd4e5d71b0cfa30d4d69446b4afca888e858f4d517cc9e38f3bc97bac233e42c",
+    "apps/web/src/components/orb-integration/DhanFlow.tsx": "5d7e71df214c1c2e7407f7add3557d7bc3f08d7b1189156446bfb65735740537",
+    "apps/web/src/components/orb-integration/useDhan.ts": "fa6fe9fa04e99f3495e9d2ee32af05f9b27c6450a4358ad2a6385e3ad538fe66",
+    "apps/web/src/components/orb-integration/dhanFlowModel.ts": "08ca77fe9b128a184883ab707c0e50d6e6b258198252133b182107384895a8e2",
+    "apps/web/src/components/orb-integration/dhanPanel.css": "1d6f9b1d2c4620066d7a332c88238e23cd825ac8dde0ab784edaf7225e7febce",
+    "apps/web/src/components/orb-integration/dhanFlow.css": "fdb1acdc22878a07a4bae319e9d309ea885efdb35217bcbb0bce52df8bbaba1a",
+    "apps/web/src/components/orb-integration/DeskChart.tsx": "7525e153a1fe04980f51148e34c3df9d231c76dc6869a1ad39aab54163429586",
+    "apps/web/src/components/orb-integration/useOrbConnection.ts": "105c5e5a8670c9f36e569e2099f6d28fb100d5a4e3e5cdba8a8268ebf8f03d7a",
+    "apps/api/app/dhan_data.py": "347ec9cbb4690449475d98e6e645d39e18b504f65f800e213e06d63d8614279b",
+    "apps/api/app/dhan_service.py": "5bc5bb7653b49acff1c1582eb47f6471bbcebc9aecfa47d436c4100b9972ff8c",
+    "apps/api/app/dhan_feed.py": "575f9259b5471f2454989f58c50687622b58df5dd91e6db2b0f9281d959ae01b",
+    "apps/api/app/dhan_socket.cjs": "7e58ac46996f458a2518d31cac572438707ffa173ae05f2b56016bcab68da958",
+    "apps/api/app/dhan_vault.py": "f46e7c03667722f6beeef3c338150eb9642da17055ee6e3bcc312f2f5ffb88ac",
+    "scripts/stock_chart_bridge.js": "fc85e6129ffa479ec102e526bea71e4bf1089a4d09da7141d345585f712289f3",
+    "apps/web/src/App.tsx": "e835d1fcf69d70c18b0022274778e4d8e946c0a63117166f617cc6d6f4dc0d2c",
+    "apps/web/public/quantum-order-flow.html": "5fc72827cd43350821885b7784684cc87b280a26d8f76f1e4557ec8c492079b0",
+    "scripts/orb-local/Start-Dhan.ps1": "0df466fc4e54c5dd6a6b9fa3df4b84b580940b9623a19a13d017debcf1776a65",
+    "scripts/orb-local/Start-ORB.ps1": "9c002c98a94a11db15667b1e272d1874c9d44b1d1e7d38b128a697e3c0050254"
+  },
+  "tests": [
+    "scripts/orb-checks/dhan-auto.cjs",
+    "scripts/orb-checks/chart-initial-interval.cjs",
+    "scripts/orb-checks/dhan-ui.cjs",
+    "scripts/orb-checks/dhan-flow-model.mjs",
+    "apps/api/tests/test_dhan_service.py",
+    "apps/api/tests/test_dhan_data.py",
+    "apps/api/tests/test_dhan_feed.py",
+    "apps/api/tests/test_dhan_socket.py",
+    "scripts/orb-checks/order-flow.cjs"
+  ]
+}

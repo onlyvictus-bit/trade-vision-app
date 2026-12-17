@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
@@ -11,6 +12,31 @@ export default defineConfig({
     name: "orb-local-audit",
     apply: "serve",
     configureServer(server) {
+      // Private snapshot fallback for offline research and older running companions.
+      // Never expose the market-data directory as static files.
+      server.middlewares.use("/orb-saved-replay", async (req,res)=>{
+        res.setHeader("Cache-Control","no-store");
+        res.setHeader("X-Content-Type-Options","nosniff");
+        res.setHeader("Content-Type","application/json");
+        if(req.method!=="POST"||!["127.0.0.1","::1","::ffff:127.0.0.1"].includes(req.socket.remoteAddress)||
+           !["127.0.0.1:5197","localhost:5197"].includes(req.headers.host)||
+           req.headers.origin!=="http://"+req.headers.host||req.headers["x-trade-vision"]!=="market-data"||
+           !["/archive-list","/archive-read"].includes(req.url)||!(Number(req.headers["content-length"])<=512)){
+          res.statusCode=403;return res.end("{}");
+        }
+        try{
+          const root=join(process.env.LOCALAPPDATA,"TradeVision","DhanDepth","replay-snapshots");
+          const index=JSON.parse(await readFile(join(root,"index.json"),"utf8"));
+          if(req.url==="/archive-list")return res.end(JSON.stringify(index));
+          let body="";
+          for await(const chunk of req)body+=chunk;
+          const {date,segment,security_id}=JSON.parse(body);
+          if(!/^[0-9]{19}$/.test(index.batch)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||
+             !["NSE_EQ","NSE_FNO"].includes(segment)||!/^\d{1,15}$/.test(security_id)||
+             !index.sessions.some(e=>e.date===date&&e.instrument.security_id===security_id&&e.instrument.exchange_segment===segment))throw Error();
+          res.end(await readFile(join(root,index.batch,date+"_"+segment+"_"+security_id+".json")));
+        }catch{res.statusCode=404;res.end('{"error":"Local replay snapshot unavailable."}')}
+      });
       server.middlewares.use("/orb-feature-registry.json", async (req, res) => {
         res.setHeader("Cache-Control", "no-store");
         if (!["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress) ||

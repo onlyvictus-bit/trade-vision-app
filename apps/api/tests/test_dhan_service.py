@@ -61,7 +61,8 @@ def api():
         raise AssertionError(path)
     market=MarketData([dict(symbol="RELIANCE",exchange_segment="NSE_EQ",security_id="2885",instrument="EQUITY"),
         dict(symbol="OPT",exchange_segment="NSE_FNO",security_id="42",instrument="OPTSTK",
-             underlying_symbol="RELIANCE",underlying_id="2885",expiry="2027-01-01",lot_size=500)])
+             underlying_symbol="RELIANCE",underlying_id="2885",expiry="2027-01-01",lot_size=500)],
+        now=lambda: datetime.fromtimestamp(now[0], IST))
     desk=Desk(Vault(),market,Stream(),send,lambda:now[0])
     headers={"origin":"http://127.0.0.1:5197","x-trade-vision":"market-data"}
     with TestClient(create_app(desk),base_url="http://127.0.0.1:8771",client=("127.0.0.1",5555),headers=headers) as http:
@@ -139,3 +140,56 @@ def test_windows_vault_isolated():
     finally:
         vault.remove()
     assert vault.read() is None
+
+
+def test_market_clock_boundaries(api):
+    http, desk, now = api
+    call(http, "save", client_id="12345678", token="initial-secret")
+    for age, expected in [(-3, False), (-2, True), (0, True), (15, True), (16, False)]:
+        state = dict(state="CONNECTED", last_tick=now[0] - age)
+        assert desk.status(state)["live"] is expected
+        assert not desk.status(dict(state, state="STALE"))["live"]
+
+
+def test_research_access_is_local_and_read_only(api, tmp_path):
+    http, desk, now = api
+    desk.feed._root = tmp_path
+    assert not call(http, "archive-list")["sessions"]
+    call(http, "archive-read", 400, date="2026-12-17", segment="../NSE_EQ", security_id="2885")
+    call(http, "archive-read", 400, date="2026-12-17", segment="NSE_EQ", security_id="../2885")
+    assert desk.active is None
+
+
+def test_record_selected_chain_then_read_offline(api, tmp_path):
+    from app.dhan_archive import MarketArchive
+
+    http, desk, now = api
+    desk.feed._root = tmp_path
+    now[0] = int(datetime(2026, 12, 17, 10, 0, tzinfo=IST).timestamp())
+    archive = MarketArchive(tmp_path)
+    desk.feed.archive_history = lambda item, bars, received_at: archive.history(received_at, item, bars)
+    desk.feed.archive_chain = lambda item, chain, received_at: archive.option_chain(received_at, item, chain)
+    try:
+        call(http, "save", client_id="12345678", token="initial-secret")
+        call(http, "start", symbol="RELIANCE")
+        desk.sample_chain()
+        desk.sample_bars()
+        snap = call(http, "snapshot")["feed"]
+        assert snap["provider_bars"][0]["time"] == now[0]-120
+        now[0] += 20
+        desk.sample_chain()
+        now[0] += 40
+        desk.sample_chain()
+        call(http, "stop")
+        now[0] += 60
+        desk.sample_chain()
+        archive.flush()
+        call(http, "disconnect")
+        entry = call(http, "archive-list")["sessions"][0]
+        saved = call(http, "archive-read", date=entry["date"], segment="NSE_EQ", security_id="2885")
+        assert len(saved["bars"]) == 1
+        assert len(saved["chains"]) == 2
+        assert saved["chains"][1]["received"] - saved["chains"][0]["received"] == 60
+        assert saved["chains"][0]["contracts"][0]["gamma"] == .02
+    finally:
+        archive.close()

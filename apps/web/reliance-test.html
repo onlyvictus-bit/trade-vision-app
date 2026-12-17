@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RELIANCE · Dhan candle test</title>
+<style>body{margin:0;background:#0a0f16;color:#edf3fc;font:14px system-ui}main{padding:10px}header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:8px 4px 14px}header b{font-size:18px}header span{color:#86d8c5}header a{margin-left:auto;color:#86c9fc}.od .stock-frame:not(.is-max) .stock-body{height:calc(100dvh - 165px);min-height:420px}</style></head>
+<body><main class="od"><header><b>RELIANCE · NSE</b><span>16 Dec 2026 · Dhan historical candles · IST</span><a href="/#orb">ORB desk</a></header><div id="chart">Fetching closed candles…</div></main>
+<script type="module">
+import {createElement as el,useState} from "react";
+import {createRoot} from "react-dom/client";
+import "/src/components/orb-integration/desk.css";
+import {DeskChart} from "/src/components/orb-integration/DeskChart.tsx";
+const target=document.getElementById("chart");
+try {
+ const r=await fetch("http://127.0.0.1:8771/market/history",{method:"POST",headers:{"X-Trade-Vision":"market-data","Content-Type":"application/json"},credentials:"omit",redirect:"error",cache:"no-store",referrerPolicy:"no-referrer",body:JSON.stringify({symbol:"RELIANCE",start:"2026-12-15",end:"2026-12-16"})});
+ if(!r.ok)throw Error();
+ const data=await r.json(),start=Date.parse("2026-12-16T09:15:00+05:30")/1000;
+ const bars=data.bars.filter(b=>b.time>=start).map((b,i)=>({...b,timestamp_ns:b.time*1e9,sequence_number:i+1,timeframe:"1m"}));
+ if(data.instrument.symbol!=="RELIANCE"||bars.length!==375||bars.some((b,i)=>b.time!==start+i*60||b.symbol!=="RELIANCE"))throw Error();
+ const source={symbol:"RELIANCE",timeframe:"1m",bars};
+ function Preview(){
+  const [cursor,move]=useState(null),[tf,change]=useState("1m");
+  return el(DeskChart,{source,cutoff:(start+375*60)*1e9,identity:"RELIANCE-20261216-"+data.received_at,tf,replay:cursor?.active?cursor:null,onCursor:move,onInterval:change,locked:false});
+ }
+ createRoot(target).render(el(Preview));
+}catch{target.textContent="Full session unavailable. Check Dhan in ORB and reload this page."}
+</script></body></html>

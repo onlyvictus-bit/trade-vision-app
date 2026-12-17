@@ -72,3 +72,31 @@ Next checks include validating live depth availability, matching replay times an
 This supplement updates the earlier Dhan pending note for the connected ORB desk. The original demo and its evidence remain unchanged. Base 8880cb3e. All eight local phases approved. 37 topics, 324 earlier functions and 24 Dhan functions. Fourteen POST actions on the separate loopback service. Live account verification pending. Real trading disabled. See docs/fable/DHAN_INTEGRATION.md and docs/fable/orb-integration/DHAN_VERIFICATION.json.
 
 Next check · Connect a permitted account locally, compare provider history with recorded bars, and verify feed staleness and expiry. Keep paper decisions isolated. Do not paste credentials into project records.
+
+## ORB chart follow-up · base 4ba6f7ef
+
+Open reminder [ORB-DESK-01](orb-integration/ORB_NEXT_ACTION.md#open--orb-desk-01--restore-the-compact-trading-desk-summary). Check the compact summary, independent range settings and 3m status before closing D01. The original design is preserved in orb-design/desk-strip.tsx. Use the main #orb route for Dhan and explicitly select ES demo only for simulation.
+
+## Combined Order Flow · 17 December 2026
+
+Resume from local 4ba6f7ef plus the working changes. Read orb-integration/DHAN_FLOW_CHECK.json and compare its hashes first. Use the existing services and open #orb, D03, Order Flow, Dhan depth. Verify the active contract and depth before switching. Check the market-hours task below in ORB_NEXT_ACTION.md. Use scripts/orb-checks/dhan-stream.cjs for controlled events. The read-only Dhan depth check records a specific after-hours, non-expiry case. No tokens or raw provider exports belong in the evidence.
+
+## D03 candle estimates · 17 December 2026
+
+Read orb-integration/DHAN_ESTIMATE_CHECK.json first for the five affected D03 IDs and 29 local file hashes. Keep the earlier flow receipt as a historical snapshot. From the repository root run node scripts/orb-checks/dhan-candle-estimate.mjs and node scripts/orb-checks/dhan-estimate-ui.cjs --fixture with the existing local ORB services and Playwright. The fixture intercepts Dhan requests and writes images with a fixture- prefix. Use the unflagged browser check only with connected data and a closed historical session without active depth. The saved connection had expired at the morning check. Resume the market-hours comparison after reconnection.
+
+## D03 market-hours check · 17 December 2026
+
+Read orb-integration/DHAN_LIVE_MARKET_CHECK.json. The active stock was restored to RELIANCE five levels. Reproduce with node scripts/orb-checks/dhan-live-read.cjs <unique-run-name> --capture on the existing connected D03 desk. Do not overwrite earlier outputs. The always-live assertion failed. Service restart and timing changes await approval.
+
+
+## D03 research replay and live corrections | 17 December 2026
+
+Open http://127.0.0.1:5197/?flow=archive&security=144253&day=2026-12-17#orb for the saved call. Reviewed private snapshot at 10:59:08 IST. Keep %LOCALAPPDATA%/TradeVision/DhanDepth including the before-live backup, rolling records, dhan_market_research and replay-snapshots. The offline export command python scripts/orb-local/replay_reader.py creates a new batch and updates the private index. No credentials are required for offline replay. Run node scripts/orb-checks/dhan-research.cjs with this local data for the recorded fixture check. Keep exports outside source control.
+
+The running data service contains the initial daily recorder. Automatic review blocked a second restart, launching a second reader and switching back to cash. Last status was RELIANCE 29 Dec 1240 CALL with 20 levels, delayed trade, trading disabled. On the next permitted companion reload, verify archive-list and archive-read directly and confirm two fresh chain receipts including Greeks. Recheck the selected instrument first. The earlier stock restoration entry is historical.
+
+
+## D03 automatic capture after restart | 17 December 2026
+
+Supersedes the earlier reload block. Active recorder on port 8771 verified after restart. Keep this call selected. Use http://127.0.0.1:5197/?flow=live#orb for live data or http://127.0.0.1:5197/?flow=archive&security=144253&day=2026-12-17#orb for the recorded example. The latter reads the private archive on load. Use Load replay to include newer minutes. Replay never follows the live feed automatically. The timestamped Vite snapshot remains fallback only. Run scripts/orb-checks/dhan-automatic.cjs on the active call during market hours and dhan-research.cjs for this stored day. Read orb-integration/DHAN_AUTOMATIC_CHECK.json before rechecking.

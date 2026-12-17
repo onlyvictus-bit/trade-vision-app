@@ -7,19 +7,22 @@ import "./stockChart.css";
 const minute=60e9, origin="http://127.0.0.1:8766";
 const money=(v:number|undefined)=>v==null?"—":v.toFixed(2);
 type Candle=OrbCandleSeries["bars"][number];
+export type ChartInterval="1m"|"5m"|"15m";
 export type ReplayPoint={time:number,playing:boolean,active:boolean};
 interface Props {
  source:OrbCandleSeries; cutoff:number; build?:Row|null; ticket?:Row|null;
  prior?:Row; cpr?:Row; vwap?:number; tf:string; identity:string;
  replay:ReplayPoint|null; onCursor:(point:ReplayPoint)=>void;
- onInterval:(value:string)=>void; locked:boolean;
+ onInterval:(value:ChartInterval)=>void; locked:boolean;
+ /** Preferred first view for a supplied, closed-candle session. */
+ initialInterval?:ChartInterval;
 }
-export function DeskChart({source,cutoff,build,ticket,prior,cpr,vwap,tf,identity,replay,onCursor,onInterval,locked}:Props){
+export function DeskChart({source,cutoff,build,ticket,prior,cpr,vwap,tf,identity,replay,onCursor,onInterval,locked,initialInterval}:Props){
  const [showPrior,P]=useState(false),[showCpr,C]=useState(false),[showVwap,V]=useState(false);
  const [levels,toggle]=useState(true),[generation,reload]=useState(0);
- const [state,setState]=useState("loading"),[max,setMax]=useState(false),[interval,setIntervalLabel]=useState("1m");
+ const [state,setState]=useState("loading"),[max,setMax]=useState(false),[interval,setIntervalLabel]=useState<ChartInterval>(initialInterval??"1m");
  const frame=useRef<HTMLIFrameElement>(null);
- const token=useMemo(()=>crypto.randomUUID(),[generation,source,cutoff]);
+ const token=useMemo(()=>crypto.randomUUID(),[generation,source,cutoff,initialInterval]);
  const range=ticket?.opening_range??build?.opening_range;
  const signal=ticket?.signal??build?.signal;
  const high=range?.opening_range_high,low=range?.opening_range_low;
@@ -58,13 +61,21 @@ export function DeskChart({source,cutoff,build,ticket,prior,cpr,vwap,tf,identity
    if(showCpr){add("CPR",cpr?.pivot,"#bb99ee");add("TC",cpr?.tc,"#bb99ee");add("BC",cpr?.bc,"#bb99ee")}
    if(showVwap)add("VWAP ref",vwap,"#27c6b1");
    return {symbol:source.symbol,identity,cutoff:Math.round(cutoff/1e6),series,previous,lines,
+     initialInterval,
      range:levels&&range?.lock_time_ns?{start:series["1m"][0]?.ms,end:Math.round(range.lock_time_ns/1e6)}:null,
      event:signal?.signal_timestamp_ns&&signal.signal_type!=="NO_SETUP"?{ms:Math.round(signal.signal_timestamp_ns/1e6),label:signal.signal_type}:null};
- },[source,series,previous,identity,cutoff,range,signal,high,low,levels,showPrior,showCpr,showVwap,cpr,prior,vwap]);
- const current=useRef({payload,onCursor,onInterval,locked});
- current.current={payload,onCursor,onInterval,locked};
+ },[source,series,previous,identity,cutoff,range,signal,high,low,levels,showPrior,showCpr,showVwap,cpr,prior,vwap,initialInterval]);
+ const requested=initialInterval??"1m";
+ const requestedIsComplete=payload.series[requested].length>0&&
+   payload.series[requested].at(-1)!.ms+parseInt(requested)*60000===payload.cutoff;
+ const current=useRef({payload,onCursor,onInterval,locked,requested,requestedIsComplete});
+ current.current={payload,onCursor,onInterval,locked,requested,requestedIsComplete};
  useEffect(()=>{
-   setState("loading");setMax(false);setIntervalLabel("1m");current.current.onInterval("1m");
+   if(!current.current.requestedIsComplete){
+    setState("failed");
+    return;
+   }
+   setState("loading");setMax(false);setIntervalLabel(current.current.requested);current.current.onInterval(current.current.requested);
    const timer=setTimeout(()=>setState("failed"),15000);
    function receive(e:MessageEvent){
     if(e.origin!==origin||e.source!==frame.current?.contentWindow||e.data?.token!==token)return;
@@ -75,7 +86,7 @@ export function DeskChart({source,cutoff,build,ticket,prior,cpr,vwap,tf,identity
     if(type==="failed"){clearTimeout(timer);setState("failed")}
     if(type==="size"&&typeof maxed==="boolean")setMax(maxed);
     if(!["1m","5m","15m"].includes(iv)||!latest.payload.series[iv].length)return;
-    if(type==="interval"){setIntervalLabel(iv);latest.onInterval(iv)}
+    if(type==="interval"){setIntervalLabel(iv as ChartInterval);latest.onInterval(iv as ChartInterval)}
     if(type==="cursor"&&typeof active==="boolean"&&typeof playing==="boolean"&&Number.isSafeInteger(ms)
      &&latest.payload.series[iv].some(b=>b.ms+parseInt(iv)*60000===ms)&&ms<=latest.payload.cutoff){
       latest.onCursor({time:ms*1e6,playing,active});
@@ -98,6 +109,7 @@ export function DeskChart({source,cutoff,build,ticket,prior,cpr,vwap,tf,identity
  },[max,token]);
  const rows=series[interval].filter(b=>b.ms+parseInt(interval)*60000<=(replay?.time??cutoff)/1e6);
  if(!series["1m"].length)return <p role="alert">No closed candles for this session.</p>;
+ if(!requestedIsComplete)return <p role="alert">Requested {requested} chart needs a complete candle at the selected decision time.</p>;
  return <>
  <div className={"stock-frame"+(max?" is-max":"")}>
   <div className="od-tool stock-actions">

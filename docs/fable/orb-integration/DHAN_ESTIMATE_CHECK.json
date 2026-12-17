@@ -1,0 +1,102 @@
+{
+  "base": "4ba6f7ef0a3cc3f943e502357f338fb94070bcb9",
+  "scope": "Local D03 history estimate, partial. The original market-hours and depth checks remain open.",
+  "evidence": "docs/fable/orb-integration/DHAN_ESTIMATE_CHECK.json",
+  "updated_ids": [
+    "D03.DH02",
+    "D03.DH06",
+    "D03.DH10",
+    "D03.DH13",
+    "D03.DH16"
+  ],
+  "trading_enabled": false,
+  "session_ist": "2026-12-16",
+  "checked_ist": "2026-12-17",
+  "historical_read": {
+    "scope": "Earlier Dhan 5m history run, before final counters, neutral heat and consistency guards. Each screen showed 75 candles and 12 visible columns. Latest version retested with isolated fixtures.",
+    "RELIANCE": {
+      "imbalance_rows": 22,
+      "stacked": 5,
+      "absorption": 0
+    },
+    "RELIANCE 2026-12-29 1240 CALL": {
+      "imbalance_rows": 29,
+      "stacked": 12,
+      "absorption": 0
+    },
+    "local_images": [
+      "outputs/orb-stock-estimated.png",
+      "outputs/orb-option-estimated.png"
+    ]
+  },
+  "controlled_browser": {
+    "command": "node scripts/orb-checks/dhan-estimate-ui.cjs --fixture",
+    "each": {
+      "controls": 13,
+      "visible_footprints": 12,
+      "stacked": 12,
+      "heat_cells": 264,
+      "ladder_rows": 14,
+      "separate_stock_strikes": 21,
+      "curve_segments": 20,
+      "premium_axis_stock_levels": 0
+    },
+    "absorption": {
+      "stock": 0,
+      "call": 1
+    },
+    "passed": [
+      "counts",
+      "toggle heat and GEX",
+      "candles only",
+      "replay reset, step, latest",
+      "GEX hidden on reset",
+      "390px outer container width"
+    ]
+  },
+  "tests": [
+    "dhan-candle-estimate.mjs",
+    "dhan-stream.cjs",
+    "dhan-flow-model.mjs",
+    "dhan-gamma.mjs",
+    "npm.cmd run build --workspace apps/web (chunk size warning)",
+    "order-flow.cjs (audit export, layout, navigation, controls)",
+    "dhan-ui.cjs (controlled responses, recovery, paper regression and disconnect)"
+  ],
+  "limits": [
+    "Historical pressure uses close position and price range. Flat volume stays unclassified. The ladder and heat do not reconstruct resting orders.",
+    "A current option chain is separate from historical prices and is hidden inside the chart during replay.",
+    "At 10:00 IST the saved connection was expired and disconnected. Fresh book and live numerical accuracy pending."
+  ],
+  "hashes_lf_sha256": {
+    "apps/web/src/components/orb-integration/DhanBook.tsx": "f574df577916a8a3a632640276658f279ab1b80683d3a72b5a1e9aaf94a3c40b",
+    "apps/web/src/components/orb-integration/useGamma.tsx": "069a056b7484c5edd9dc01ec65d0378271527c9953d3604b92557d094ad3bf2d",
+    "apps/web/src/components/orb-integration/dhanGamma.ts": "183b8bc0a810b7874b9f79378f389751c3f6c409133b34bbf0bc31eab5111199",
+    "apps/web/src/components/orb-integration/OrbDesk.tsx": "5e97645f542ae7416c00105682f546d78555910672d59f585e30de008e290d92",
+    "apps/web/src/components/orb-integration/DhanPanel.tsx": "855e1da8d05003be5942283ed32cab56b5a5b9e8d5f885247948d3bbacca5a3d",
+    "apps/web/src/components/orb-integration/DhanFlow.tsx": "f945e3076320ed1e0a4b1ab66f42164bf7c318da68b7400113938374515dfc78",
+    "apps/web/src/components/orb-integration/useDhan.ts": "44ed4b9e476bf1c3f1bc83f17323f28e1a61d3a80d9ad234e3631bab75c5f477",
+    "apps/web/src/components/orb-integration/dhanFlowModel.ts": "4f6933a4861a78d7de58ce019fe2ac4823b292b68b078926dd421dbb65c3ba3e",
+    "apps/web/src/components/orb-integration/dhanPanel.css": "a82fae1d602329fa4a3bf12d0a83b5c4ef7645323352c747da12a00a02a4e211",
+    "apps/web/src/components/orb-integration/dhanFlow.css": "04c566e423180f49bd0cfd61e072d9738808e5261f11b7a058b4908dd8238db9",
+    "apps/web/src/components/orb-integration/DeskChart.tsx": "7525e153a1fe04980f51148e34c3df9d231c76dc6869a1ad39aab54163429586",
+    "apps/web/src/components/orb-integration/useOrbConnection.ts": "105c5e5a8670c9f36e569e2099f6d28fb100d5a4e3e5cdba8a8268ebf8f03d7a",
+    "apps/api/app/dhan_depth.py": "cf3b84a9566c0677acdb83fd68072f2fbece62eef24b2264f41815888b48417b",
+    "apps/api/app/dhan_data.py": "c1f65ed00c20b35385d8cfd7bdacaf5abbe2d0fd5189e79c0606b6bbb6948974",
+    "apps/api/app/dhan_service.py": "cc7859cbe9cd0ae07d4da5e407707c3baf611fb58bdc8e4e26c70d1a93ad7dd2",
+    "apps/api/app/dhan_feed.py": "a74fd373064b87a03d1cb26221c252ce82e47f97a73806b451576ad894eafdb3",
+    "apps/api/app/dhan_socket.cjs": "43e98773459e2dd22e585b4090695b539b7730b3ad8fa8e024f358d240227918",
+    "apps/api/app/dhan_vault.py": "f46e7c03667722f6beeef3c338150eb9642da17055ee6e3bcc312f2f5ffb88ac",
+    "scripts/stock_chart_bridge.js": "fc85e6129ffa479ec102e526bea71e4bf1089a4d09da7141d345585f712289f3",
+    "apps/web/src/App.tsx": "e835d1fcf69d70c18b0022274778e4d8e946c0a63117166f617cc6d6f4dc0d2c",
+    "apps/web/public/quantum-order-flow.html": "5fc72827cd43350821885b7784684cc87b280a26d8f76f1e4557ec8c492079b0",
+    "scripts/orb-local/Start-Dhan.ps1": "0df466fc4e54c5dd6a6b9fa3df4b84b580940b9623a19a13d017debcf1776a65",
+    "scripts/orb-local/Start-ORB.ps1": "9c002c98a94a11db15667b1e272d1874c9d44b1d1e7d38b128a697e3c0050254",
+    "apps/web/src/components/orb-integration/dhanCandleEstimate.ts": "93253ee9ecaabfe26d2926a53fbf6131280729a2ed8c1ac0c67195cde96fb9f3",
+    "apps/web/src/components/orb-integration/dhanEstimateTemplate.ts": "00f6c07ddd2b23e3a33580d66779c52700a92294a5c3112c8a3b92e7cd47a278",
+    "apps/web/src/components/orb-integration/dhanEstimateRenderer.js": "6dfe456ea7b04fdcca64ebf43bf97e382c902fc1adc3dda4c0cdc4637273ad27",
+    "scripts/orb-checks/dhan-candle-estimate.mjs": "4b7182db96b72ccb1deec30db8499ccf1b573af2d74cdf7b22479d1a1512bd05",
+    "scripts/orb-checks/dhan-estimate-ui.cjs": "861e4a83f910d4a466454de7da840d5775b7e2096d88db7c24009c50e40ae449",
+    "scripts/orb_dhan_audit.py": "98f5af70ca436d05ed969e82db3095c4d3bf13b8a00845de290d6dd4cdeeed56"
+  }
+}

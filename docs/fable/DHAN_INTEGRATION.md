@@ -56,3 +56,58 @@ Start `scripts/orb-local/Start-Chart.ps1` from this checkout. It starts the opti
 | D03.DH07 Selected-expiry GEX profile by receipt time | DhanDepth | options | apps/api/app/dhan_data.py#_gex |
 
 Dhan dependency fingerprints use LF-normalized bytes for stable comparison across Windows checkouts. The public manifest uses exact Git blob contents, since 31 original files in this checkout have different working-copy line endings or bytes. The original files were left alone.
+
+## Connected chart correction · base 4ba6f7ef · December 16
+
+Existing Dhan phases 3–6 and 8. Local only. Initial untracked file apps/web/reliance-test.html is preserved. Working hashes recorded in outputs/orb-dhan-auto/baseline.json outside the checkout.
+
+1. Reuse the shared ORB chart and the current data service. Select a stock and candle length on the main page. Fetch only validated data, check the first session minute and reject mismatched or late responses. Keep paper decisions explicit.
+2. Use selected-symbol depth for analysis. Show the ES simulation only by explicit choice. Match session, interval and source. Never recreate depth from candles.
+3. Test changes, keep the earlier desk reference and record the summary gaps in the next-action list. Keep real orders disabled.
+
+Leaving a separate link would fragment the workflow. Automating just Load history would leave the wrong timeframe and demo active. The combined approach keeps one selection for chart and data, with an isolated frozen paper decision. Test by changing stocks during a request and checking gaps without a depth recording. Reject the result if another stock or synthetic data appears.
+
+### Verified locally
+
+See orb-integration/DHAN_CHART_CHECK.json. Select Dhan · NSE on #orb while connected. The desk automatically requests the chosen stock's closed history and shows the selected 1m, 5m or 15m interval. Use the date input for a specific day. The provider omitted the first requested minute in a single-session test. An extra day now precedes the requested range and gets trimmed. A missing opening minute or a gap pauses paper guidance. The explicit action uses a frozen snapshot and can take up to 60 seconds. Return to Dhan preview to refresh. Saved and CSV sources are still available.
+
+Order Flow uses Dhan only for the selected stock and date. Explicit ES demo and recorded replay are separate. Missing depth shows candle volume labelled by direction. Real-time depth verification remains open. ORB-DESK-01 in orb-integration/ORB_NEXT_ACTION.md tracks the original Trading desk summary. No orders, credentials, raw provider payloads or recordings were added to the audit.
+
+## Combined Order Flow · 17 December 2026
+
+The approved local extension uses the existing D03 chart, data-only companion and original standalone asset. It adds instrument-master verified stock options, explicit switching and a separate FullDepth connection. The Full feed provides observed trades. A depth-only message can never create a trade. Live DOM and the heatmap share the selected book. Both are scoped to the subscription and bounded in memory. Recorded five-level replay stays separate.
+
+The gamma strip shows the underlying price context for option premiums. Only a current stock chart can overlay same-session stock levels. The first three controls cover selected or nearest expiry, 0DTE and all available expiries. Receipts refresh about once per minute while open. A missing expiry or unavailable slice stays unavailable. Compare walls, relative exposure and zero estimates independently before relying on them.
+
+The original installation is a demo. The supplied test report describes import, depth age and numeric limitations. The Dhan frame blocks external file imports, recomputes estimates, bounds depth spans and preserves unavailable states. The standalone ES asset is unchanged. See orb-integration/DHAN_FLOW_CHECK.json for evidence and the remaining market-hours milestone.
+
+### Historical view correction · approved 17 December 2026
+
+INTENT: Add a visibly labelled pressure estimate in D03 using only actual closed candles. Preserve original history, recorded depth and ES demo. Verify real stock and premium frames, rendered cells, heat bands, changes on replay, and no invented resting orders or gamma on a premium axis. Keep estimates outside trading, paper inputs, storage and feed state. Use the existing wrapper and isolate the estimate transform so the OHLC view remains available.
+
+## D03 candle estimates · 17 December 2026
+
+D03 now offers Estimated from candles and Candles only when there is history without usable book updates. The original Quantum asset remains unchanged. DhanFlow uses dhanCandleEstimate.ts, dhanEstimateTemplate.ts and dhanEstimateRenderer.js inside the existing frame. The estimator spreads each minute's volume across its tick range, using close location to estimate direction. Flat volume contributes to heat without a directional assignment. Incomplete or inconsistent minute sets fall back to the aggregate bar. Invalid input or unavailable tick size suppresses the estimate.
+
+The side ladder shows estimated volume by price. Only actual snapshots support DOM. Current stock GEX stays on a separate strike scale and disappears in the chart during earlier replay steps. Pattern counts cover visible candidates. Zero is valid. No change to guidance, order entry or credentials.
+
+## Approved D03 live correction and daily archive
+
+Plan on local 4ba6f7ef. Align the existing two second receiver clock allowance and retain the 15 second stale gate. Compare deep and five-level quotes before combining them. Keep a single iframe and batch redraws. Backfill the selected session with real closed prices without creating historical trades. Record market-only observations outside Git for later research. Compare stock, option, archive and recovery after restarting only the Dhan companion. No orders.
+
+
+## D03 research replay and live corrections | 17 December 2026
+
+Open Order Flow and choose Research replay. Select a date and security, then Load replay. Reset, step, play and Latest use the saved minute clock. Inspect saved chain shows individual strikes. Download backtest CSV exports the selected expiry on a minute grid. Download replay JSON includes saved market observations for that selection, including sampled books and all available chain receipts. Downloads contain the entire selection regardless of cursor.
+
+The receiver keeps market-only JSONL in the Windows local profile under TradeVision/DhanDepth/dhan_market_research by receipt date, exchange and ID. Backfilled candles keep their market timestamps. Real capture depends on the selected instrument, account data access, connectivity and available disk. Review the archive warning and dropped count. The enhanced sampler targets the selected option expiry or nearest equity expiry during market hours. No unobserved old chain, order book or Rho values are inferred. See orb-integration/DHAN_RESEARCH_CHECK.json for actual runtime limits and checks.
+
+## Approved D03 refresh and concentrated liquidity | 17 Dec 2026
+
+Plan from 4ba6f7ef + existing local work. Check the stock and call service identity before reloading only Dhan. Separate trade freshness, depth receipts and recorded replay. Validate sparse Full packets against independent timestamped Dhan quotes. Preserve the stale gate and never infer a trade from a book. Show only dense quotes on the actual chart, tied to replay time. Require consecutive automatic option observations, archive readback and visible chart checks. Orders stay disabled.
+
+
+## D03 automatic capture after restart | 17 December 2026
+
+The user approved restarting only the local Dhan service. After a blocked first attempt, an approved identity-checked restart succeeded. Local port 8771 now runs the enhanced recorder. The selected instrument is RELIANCE 29 December 1240 CALL. Real orders stay disabled. Never expose credentials or private recordings in Git.
+The maintenance loop now saves provider minutes and samples the selected or nearest chain. useDhan merges incremental history separately from WebSocket updates. A late trade is independent of account connection and recent book receipt. D03 uses a live session or a recorded day, with an expandable chart and a separate underlying-strike scale. See orb-integration/DHAN_AUTOMATIC_CHECK.json.

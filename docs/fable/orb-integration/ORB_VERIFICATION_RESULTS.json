@@ -1737,5 +1737,68 @@
     "functions": 24,
     "actions": 14,
     "scope": "Local market companion. Earlier demo and frozen checks remain separate. No live provider verification or order entry."
+  },
+  "dhan_chart_check": {
+    "base": "4ba6f7ef0a3cc3f943e502357f338fb94070bcb9",
+    "scope": "Main ORB desk / local changes. Earlier receipts and source locations refer to their own revisions.",
+    "receipt": "docs/fable/orb-integration/DHAN_CHART_CHECK.json",
+    "future": "ORB-DESK-01 in ORB_NEXT_ACTION.md"
+  },
+  "dhan_combined_flow": {
+    "base": "4ba6f7ef0a3cc3f943e502357f338fb94070bcb9",
+    "scope": "Local combined Order Flow. Partial until trading-hours comparison. Earlier Dhan and demo receipts are historical.",
+    "evidence": "docs/fable/orb-integration/DHAN_FLOW_CHECK.json",
+    "functions": 34,
+    "panels": 37,
+    "registry_count": 395,
+    "new_ids": "D03.DH08 through D03.DH17",
+    "trading_enabled": false
+  },
+  "dhan_pressure_estimate": {
+    "base": "4ba6f7ef0a3cc3f943e502357f338fb94070bcb9",
+    "scope": "Local D03 history estimate, partial. The original market-hours and depth checks remain open.",
+    "evidence": "docs/fable/orb-integration/DHAN_ESTIMATE_CHECK.json",
+    "updated_ids": [
+      "D03.DH02",
+      "D03.DH06",
+      "D03.DH10",
+      "D03.DH13",
+      "D03.DH16"
+    ],
+    "trading_enabled": false
+  },
+  "dhan_market_session": {
+    "base": "4ba6f7ef0a3cc3f943e502357f338fb94070bcb9",
+    "status": "PARTIAL / live status assertion failed",
+    "date_ist": "2026-12-17",
+    "scope": "Local working tree. D03, RELIANCE and 29 Dec 1240 CALL. No orders. Stock restored at 5 levels.",
+    "evidence": "docs/fable/orb-integration/DHAN_LIVE_MARKET_CHECK.json"
+  },
+  "dhan_research": {
+    "panel": "D03",
+    "status": "PARTIAL",
+    "verified": "Saved-session replay and downloads on local Vite. Real option trade freshness intermittent. Loaded service predates the automatic extended sampler.",
+    "evidence": "docs/fable/orb-integration/DHAN_RESEARCH_CHECK.json",
+    "functions": {
+      "save_market_data": "app.dhan_archive.MarketArchive.tick/book/history/option_chain",
+      "auto_chain": "app.dhan_service.Desk.sample_chain",
+      "session_list": "POST /market/archive-list -> app.dhan_research.catalog",
+      "load_session": "POST /market/archive-read -> app.dhan_research.load_session(date, segment, security_id)",
+      "offline": "scripts/orb-local/replay_reader.py publish_snapshot -> apps/web/vite.config.mjs /orb-saved-replay/archive-list and archive-read",
+      "options": "DhanResearch.tsx ResearchChart -> dhanGamma.ts estimateGamma, receipt before minute close",
+      "price_flow": "DhanResearch.tsx reconstruct -> dhanFlowModel.ts quantumSession, depthDecision -> DhanFlow.tsx DhanTerminal",
+      "heatmap": "DhanBook.tsx DepthHistory. Unverified deep quotes have independent scale.",
+      "export": "DhanResearch.tsx exportBars and download. CSV minutes and validated replay JSON."
+    }
+  },
+  "dhan_automatic": {
+    "status": "VERIFIED_WINDOW_WITH_LIMITS",
+    "panel": "D03",
+    "evidence": "docs/fable/orb-integration/DHAN_AUTOMATIC_CHECK.json",
+    "service": "127.0.0.1:8771 reloaded on 2026-12-17. Selected RELIANCE 29 Dec 1240 CALL, security 144253. No trading.",
+    "storage": "Archive stores chain inputs, raw depth, history and recorded tick observations locally. Estimate GEX and walls at replay time in dhanGamma.estimateGamma. CSV exports the derived levels.",
+    "frontend": "DhanPanel.tsx distinguishes trade delay and book receipts. DhanFlow.tsx draws aligned high-density heat, labels GEX and supports expand/restore. DhanResearch.tsx replays closed minutes and independently labels unverified depth.",
+    "backend": "Desk.sample_chain and Desk.sample_bars store automatic observations. POST /market/snapshot returns history_revision and provider_bars. POST /market/archive-read and /market/archive-list serve private replay.",
+    "limitations": "Intermittent Dhan trade delays. Both 20 and 200 levels can disagree with Full. Main chart excludes unmatched quotes. No recovery of missed ticks. Estimates are research only."
   }
 }

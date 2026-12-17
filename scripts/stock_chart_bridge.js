@@ -266,6 +266,7 @@
       if(!s.previous["1m"]?.length||s.previous["1m"].at(-1).ms>=s.series["1m"][0].ms)return false;
       if(!validate({...s,series:s.previous,previous:null}))return false;
     }
+    if(s.initialInterval!==undefined&&!['1m','5m','15m'].includes(s.initialInterval))return false;
     return Object.entries(s.series).every(([tf,list])=>["1m","5m","15m"].includes(tf)&&
       Array.isArray(list)&&list.length<=375&&list.every((b,i)=>
         Number.isSafeInteger(b.ms)&&b.ms+parseInt(tf)*60000<=s.cutoff&&(!i||b.ms>list[i-1].ms)&&
@@ -331,7 +332,14 @@
             button.title="No matching close at this decision time";
           }
         });
-        selectTF("1m");
+        const requested=next.initialInterval||"1m";
+        const selected=next.series[requested];
+        if(!selected?.length||selected.at(-1).ms+parseInt(requested,10)*60000!==next.cutoff){
+          notice("Requested "+requested+" chart needs a complete candle at the decision time");
+          emit("failed");
+          return;
+        }
+        selectTF(requested);
       }else if(updatedHistory&&selected().some(k=>contextKeys.has(backendIndicatorKey(k))))void refresh(true);
       else if(!inReplay())draw(indicators,true);
       emit("painted",{count:bars.length});

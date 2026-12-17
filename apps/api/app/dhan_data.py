@@ -37,11 +37,15 @@ class Instrument:
 
 
 def official_master():
-    """Stream only NSE EQ series and expiry-specific option lot records."""
+    """Stream verified NSE equities and every individual NSE stock option.
+
+    Each option row stays separate because its Dhan security ID belongs to one
+    exact expiry, strike and call/put contract.  Collapsing those rows into a
+    lot-size record makes a selected option impossible to subscribe to safely.
+    """
     with httpx.stream("GET", "https://images.dhan.co/api-data/api-scrip-master-detailed.csv",
                       timeout=45, trust_env=False) as response:
         response.raise_for_status()
-        seen = set()
         for row in csv.DictReader(response.iter_lines()):
             if row["EXCH_ID"] != "NSE" or not row["SECURITY_ID"].isdigit():
                 continue
@@ -49,14 +53,12 @@ def official_master():
             if not equity:
                 if row["SEGMENT"] != "D" or row["INSTRUMENT"] != "OPTSTK":
                     continue
-                key = (row["UNDERLYING_SECURITY_ID"], row["SM_EXPIRY_DATE"], row["LOT_SIZE"])
-                if key in seen:
-                    continue
-                seen.add(key)
-            yield dict(symbol=row["UNDERLYING_SYMBOL"], security_id=row["SECURITY_ID"],
+            yield dict(
+                       symbol=row["UNDERLYING_SYMBOL"] if equity else row["SYMBOL_NAME"], security_id=row["SECURITY_ID"],
                        exchange_segment="NSE_EQ" if equity else "NSE_FNO", instrument=row["INSTRUMENT"],
                        underlying_symbol=row["UNDERLYING_SYMBOL"], lot_size=row["LOT_SIZE"],
                        underlying_id=row["UNDERLYING_SECURITY_ID"], expiry=row["SM_EXPIRY_DATE"],
+                       strike=row["STRIKE_PRICE"], option_type=row["OPTION_TYPE"],
                        tick_paise=row["TICK_SIZE"])
 
 
@@ -76,6 +78,8 @@ class MarketData:
     ) -> None:
         self._instruments: dict[str, Instrument] = {}
         self._option_lots = {}
+        self._option_contracts: dict[tuple[str, str, float, str], Instrument] = {}
+        self._option_ticks: dict[tuple[str, str, float, str], float] = {}
         self._ticks = {}
         self._master_day = None
         self._history_cache: dict[tuple[str, str, str, str], tuple[dict[str, Any], ...]] = {}
@@ -87,6 +91,9 @@ class MarketData:
         """Load NSE equity master rows. Invalid and ambiguous rows are rejected."""
         selected: dict[str, Instrument] = {}
         option_lots = {}
+        option_contracts: dict[tuple[str, str, float, str], Instrument] = {}
+        option_ticks: dict[tuple[str, str, float, str], float] = {}
+        option_candidates: list[tuple[dict[str, Any], Instrument, str, tuple[str, str, float, str]]] = []
         ticks = {}
         for raw in rows:
             normalized = _instrument(raw)
@@ -98,16 +105,36 @@ class MarketData:
                         option_lots[key] = None
                     else:
                         option_lots[key] = normalized.lot_size
+                contract_key = _option_contract_key(raw, underlying)
+                if contract_key:
+                    option_candidates.append((raw, normalized, underlying, contract_key))
                 continue
             if normalized.symbol in selected:
                 raise DhanDataError(f"Instrument master is ambiguous for {normalized.symbol}")
             selected[normalized.symbol] = normalized
             if _number(raw.get("tick_paise")):
                 ticks[normalized.symbol] = float(raw["tick_paise"]) / 100
+        for raw, normalized, underlying, contract_key in option_candidates:
+            underlying_id = _underlying_id(raw)
+            verified_underlying = selected.get(underlying)
+            if underlying_id and verified_underlying and underlying_id != verified_underlying.security_id:
+                raise DhanDataError(
+                    "Instrument master option underlying security ID does not match the verified equity"
+                )
+            if contract_key in option_contracts:
+                raise DhanDataError(
+                    "Instrument master is ambiguous for the selected option contract"
+                )
+            option_contracts[contract_key] = normalized
+            tick_paise = _number(_field(raw, "tick_paise", "TICK_SIZE", "tick_size"))
+            if tick_paise and tick_paise > 0:
+                option_ticks[contract_key] = tick_paise / 100
         self._ticks = ticks
         self._master_day = self._today()
         self._instruments = selected
         self._option_lots = option_lots
+        self._option_contracts = option_contracts
+        self._option_ticks = option_ticks
         self._history_cache.clear()
         return len(selected)
 
@@ -121,7 +148,7 @@ class MarketData:
         item = self._instruments.get(key)
         if item is None:
             raise DhanDataError(f"No verified NSE equity instrument for {key}. Refresh the Dhan instrument master.")
-        return {
+        result = {
             "symbol": item.symbol,
             "security_id": item.security_id,
             "exchange_segment": item.exchange_segment,
@@ -130,25 +157,78 @@ class MarketData:
             "instrument_source": "dhan_instrument_master",
             **({"tick_size": self._ticks[key]} if key in self._ticks else {}),
         }
+        return result
+
+    def resolve_option(
+        self, symbol: str, expiry: str, strike: float | int | str, side: str
+    ) -> dict[str, Any]:
+        """Resolve one verified NSE F&O stock-option contract from the master.
+
+        The option-chain response is analytics data.  The instrument master is
+        the authority for the ID used for option candles and depth subscriptions.
+        """
+        underlying = self.resolve(symbol)
+        expiry_date = _date_text(expiry)
+        strike_value = _number(strike)
+        option_side = _option_side(side)
+        if not expiry_date:
+            raise DhanDataError("Expiry must be an ISO date")
+        if strike_value is None or strike_value <= 0:
+            raise DhanDataError("Option strike must be positive")
+        if not option_side:
+            raise DhanDataError("Option side must be CALL or PUT")
+        key = (underlying["symbol"], expiry_date, _strike_key(strike_value), option_side)
+        item = self._option_contracts.get(key)
+        if item is None:
+            raise DhanDataError(
+                "No verified NSE F&O option contract for the selected expiry, strike and side. "
+                "Refresh the Dhan instrument master."
+            )
+        result = {
+            "symbol": underlying["symbol"],
+            "security_id": item.security_id,
+            "exchange_segment": item.exchange_segment,
+            "instrument": item.instrument,
+            "expiry": expiry_date,
+            "strike": key[2],
+            "side": option_side,
+            "lot_size": item.lot_size,
+            "underlying_security_id": underlying["security_id"],
+            "instrument_source": "dhan_instrument_master",
+        }
+        if key in self._option_ticks:
+            result["tick_size"] = self._option_ticks[key]
+        return result
 
     def history(
         self, request: Request, symbol: str, start: str, end: str
     ) -> list[dict[str, Any]]:
         """Return complete one-minute NSE equity candles, inclusive of both dates."""
+        return self._history(request, self.resolve(symbol), start, end)
+
+    def option_history(
+        self, request: Request, symbol: str, expiry: str, strike: float | int | str,
+        side: str, start: str, end: str,
+    ) -> list[dict[str, Any]]:
+        """Return completed candles for one verified stock-option contract."""
+        return self._history(request, self.resolve_option(symbol, expiry, strike, side), start, end)
+
+    def _history(
+        self, request: Request, instrument: dict[str, Any], start: str, end: str
+    ) -> list[dict[str, Any]]:
         start_day, end_day = _dates(start, end)
         if (end_day - start_day).days + 1 > MAX_HISTORY_DAYS:
             raise DhanDataError("Dhan history is limited to five years per request")
-        instrument = self.resolve(symbol)
         output: list[dict[str, Any]] = []
         cursor = start_day
         while cursor <= end_day:
             chunk_end = min(cursor + timedelta(days=MAX_DAYS_PER_REQUEST - 1), end_day)
-            cache_key = (instrument["security_id"], "1", cursor.isoformat(), chunk_end.isoformat())
+            cache_key = (instrument["exchange_segment"], instrument["security_id"], cursor.isoformat(), chunk_end.isoformat())
             if cache_key not in self._history_cache:
                 payload = {
                     "securityId": instrument["security_id"],
-                    "exchangeSegment": "NSE_EQ",
-                    "instrument": "EQUITY",
+                    "exchangeSegment": instrument["exchange_segment"],
+                    "instrument": instrument["instrument"],
                     "interval": "1",
                     "fromDate": cursor.isoformat(),
                     "toDate": chunk_end.isoformat(),
@@ -206,6 +286,13 @@ class MarketData:
         if not spot or spot <= 0:
             raise DhanDataError("Missing underlying price")
         for row in rows:
+            contract = self._option_contracts.get(
+                (underlying["symbol"], expiry_date, _strike_key(row["strike"]), row["side"])
+            )
+            # The analytics response does not establish a feed identity.  Keep
+            # an unavailable ID explicit instead of guessing from the chain.
+            row["security_id"] = contract.security_id if contract else None
+            row["contract_verified"] = contract is not None
             row["gex_estimate"] = _gex(row, spot)
         gex = sum(row["gex_estimate"] for row in rows)
         return {
@@ -252,6 +339,48 @@ def _underlying_symbol(raw: dict[str, Any]) -> str | None:
     return None
 
 
+def _option_contract_key(
+    raw: dict[str, Any], underlying: str | None
+) -> tuple[str, str, float, str] | None:
+    """Build a complete master key, rejecting partial contract descriptions."""
+    if not underlying:
+        return None
+    expiry = _date_text(_field(raw, "SM_EXPIRY_DATE", "expiry", "expiry_date"))
+    strike = _number(_field(raw, "STRIKE_PRICE", "strike", "strike_price"))
+    side = _option_side(_field(raw, "OPTION_TYPE", "option_type", "side"))
+    if not expiry or strike is None or strike <= 0 or not side:
+        return None
+    return underlying, expiry, _strike_key(strike), side
+
+
+def _underlying_id(raw: dict[str, Any]) -> str | None:
+    value = _field(raw, "UNDERLYING_SECURITY_ID", "underlying_id", "underlying_security_id")
+    text = str(value or "").strip()
+    return text if text.isdigit() else None
+
+
+def _field(raw: dict[str, Any], *names: str) -> Any:
+    wanted = {name.lower().replace("_", "") for name in names}
+    for key, value in raw.items():
+        if key.lower().replace("_", "") in wanted:
+            return value
+    return None
+
+
+def _option_side(value: Any) -> str | None:
+    normalized = str(value or "").strip().upper()
+    if normalized in {"CALL", "CE"}:
+        return "CALL"
+    if normalized in {"PUT", "PE"}:
+        return "PUT"
+    return None
+
+
+def _strike_key(value: float) -> float:
+    """A CSV strike is decimal text. Six decimal places preserves its identity."""
+    return round(float(value), 6)
+
+
 def _candles(response: dict[str, Any], symbol: str) -> list[dict[str, Any]]:
     body = response.get("data", response)
     arrays = {str(key).lower(): value for key, value in body.items()} if isinstance(body, dict) else {}
@@ -286,13 +415,19 @@ def _option_rows(response: dict[str, Any], lot_size: int) -> list[dict[str, Any]
             leg = candidate.get(side) or candidate.get(side.upper())
             if not isinstance(leg, dict):
                 continue
-            gamma = _number(_first(leg.get("greeks") or leg, {"gamma"}))
+            greeks = leg.get("greeks") or leg
+            if not isinstance(greeks, dict):
+                continue
+            gamma = _number(_first(greeks, {"gamma"}))
             oi = _number(_first(leg, {"oi", "openinterest", "open_interest"}))
             iv = _number(_first(leg, {"iv", "impliedvolatility", "implied_volatility"}))
             if strike is None or strike <= 0 or gamma is None or oi is None or oi < 0:
                 continue
             rows.append({"side": label, "strike": strike, "open_interest": oi, "implied_volatility": iv,
-                         "gamma": gamma, "lot_size": lot_size, "gex_estimate": None})
+                         "gamma": gamma, "lot_size": lot_size, "gex_estimate": None,
+                         **{key: _number(_first(greeks, {key})) for key in ("theta", "delta", "vega", "rho")},
+                         **{key: _number(_first(leg, {key})) for key in ("volume", "last_price", "previous_oi",
+                                                                      "top_bid_price", "top_ask_price")}})
     return rows
 
 

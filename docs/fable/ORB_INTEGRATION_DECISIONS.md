@@ -57,3 +57,29 @@ Next checks include validating live depth availability, matching replay times an
 This supplement updates the earlier Dhan pending note for the connected ORB desk. The original demo and its evidence remain unchanged. Base 8880cb3e. All eight local phases approved. 37 topics, 324 earlier functions and 24 Dhan functions. Fourteen POST actions on the separate loopback service. Live account verification pending. Real trading disabled. See docs/fable/DHAN_INTEGRATION.md and docs/fable/orb-integration/DHAN_VERIFICATION.json.
 
 Next check · Connect a permitted account locally, compare provider history with recorded bars, and verify feed staleness and expiry. Keep paper decisions isolated. Do not paste credentials into project records.
+
+## ORB chart follow-up · base 4ba6f7ef
+
+Open reminder [ORB-DESK-01](orb-integration/ORB_NEXT_ACTION.md#open--orb-desk-01--restore-the-compact-trading-desk-summary). Check the compact summary, independent range settings and 3m status before closing D01. The original design is preserved in orb-design/desk-strip.tsx. Use the main #orb route for Dhan and explicitly select ES demo only for simulation.
+
+## Combined Order Flow · 17 December 2026
+
+The user approved a data-only local restart, contract and depth probes and labelled gamma estimates. A separate demo or an OHLC-only view cannot provide observed liquidity. Keep one Quantum screen for observed flow and historical candles. The stock price axis and option premium axis cannot share strike values. Show stock levels above premium candles. Use relative GEX to avoid asserting unverified dealer ownership and absolute position units. Fail closed on stale, mismatched or unavailable data. Reuse the existing feed bridge and master. No new installation, order API, commit or deployment.
+
+## D03 candle estimates · 17 December 2026
+
+Plain candles alone left most of the requested layers empty. Inferring historical resting orders from candle volume would misrepresent the feed. The approved middle option keeps candles selectable, derives only labelled pressure estimates for stock or premium history and gives observed depth priority. Treat current stock gamma separately from premium prices and historical replay. A count of zero means no visible candidate met the rule. Preserve the standalone demo.
+
+## D03 market-hours check · 17 December 2026
+
+Keep the original session and trading logic unchanged during verification. The stock uses five levels to keep price and book in one packet. A faster polling loop alone cannot correct timing errors. Proposed repair aligns the existing two-second tolerance, tracks trade and book freshness independently, avoids overlaying inconsistent quotes and coalesces drawing through the existing animation frame scheduler.
+
+
+## D03 research replay and live corrections | 17 December 2026
+
+Keep the existing single chart, use closed history for prices, and admit only matching quotes onto its price scale. A frozen price alone can conceal moving quotes. Forcing snapshots into candles would invent trades. Show independent depth receipts with gaps instead. Retain raw source observations outside Git and use a bounded read model. Use last known expiry-specific chain before each minute closes, with its age visible. Do not backdate Greeks. Stock walls and estimated gamma keep a separate axis. Across minute boundaries use only the reported last quantity up to the cumulative change. Exclude conflicting volume or out-of-range observations from replay footprints. Older cash and call sessions may be price-only. The read-only local snapshot is a fallback while the enhanced companion is awaiting reload.
+
+
+## D03 automatic capture after restart | 17 December 2026
+
+Keep a 15-second trade threshold, surface deep receipt health independently, and refresh real closed candles through the provider. Reconnecting credentials alone did not repair sparse trade reports. Polling the quote endpoint repeated the same stale trade, so it was excluded. Both deeper feeds disagreed with the Full packet in real observations. Restrict chart heat and DOM to Full and matched quotes. Keep raw observations available separately for research. Show the top 20 percent by displayed size with gaps. Use separate axes for option premium and stock GEX. Compute levels from timestamped inputs to avoid future-data leakage.

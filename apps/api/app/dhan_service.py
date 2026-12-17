@@ -81,6 +81,10 @@ class Selection(BaseModel):
     start: date | None = None
     end: date | None = None
     expiry: date | None = None
+    strike: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    side: Literal["CALL", "PUT"] | None = None
+    depth_level: Literal[5, 20, 200] = 5
+    expected_id: str | None = Field(default=None, pattern=r"^[0-9]{1,15}$")
 
 
 class Desk:
@@ -88,12 +92,18 @@ class Desk:
         self.vault, self.market, self.feed = vault, market, feed
         self.send, self.clock = send, clock
         self.lock = RLock()
+        self.chain_gate = RLock()
+        self.last_chain = None
         self.active = None
         self.instrument = None
         self.notice = ""
         self.attempted = None
         self.generation = 0
         self.last_test = None
+        self.chain_receipts = {}
+        self.closed_sample = None
+        self.history_notice = ""
+        self.archive_notice = ""
 
     def _check(self, client, token, auto):
         if not re.fullmatch(r"[0-9]{4,20}", client) or not re.fullmatch(r"[!-~]{10,2048}", token):
@@ -126,9 +136,16 @@ class Desk:
 
     def _start(self, instrument):
         self.feed.stop()
+        self.closed_sample = None
+        self.history_notice = ""
         self.instrument = None
+        config = {}
+        if instrument["exchange_segment"] == "NSE_FNO" or instrument.get("depth_level", 5) != 5:
+            config = dict(segment=instrument["exchange_segment"], depth_level=instrument.get("depth_level", 5))
+        if isinstance(self.feed, Feed):
+            config["market_identity"] = instrument
         self.feed.start(self.active["client"], self.active["token"],
-                        instrument["security_id"], instrument["symbol"])
+                        instrument["security_id"], instrument["symbol"], **config)
         self.instrument = instrument
 
     def _require(self, data=False):
@@ -146,7 +163,13 @@ class Desk:
         if method != "POST" or (method, path) not in ALLOWED:
             raise Problem("Market data route not allowed.")
         if path == "/charts/intraday":
-            payload = dict(payload, fromDate=payload["fromDate"]+" 09:15:00", toDate=payload["toDate"]+" 15:30:00")
+            # Dhan may treat the end date as exclusive. Fetch a trailing
+            # day for past windows and trim to the selected IST range below.
+            end = date.fromisoformat(payload["toDate"])
+            today = datetime.fromtimestamp(self.clock(), IST).date()
+            if end < today and (end - date.fromisoformat(payload["fromDate"])).days < 89:
+                end += timedelta(days=1)
+            payload = dict(payload, fromDate=payload["fromDate"]+" 09:15:00", toDate=end.isoformat()+" 15:30:00")
         result = self.send(cred["client"], cred["token"], method, path, payload)
         self._require(data=True)
         return result
@@ -180,23 +203,119 @@ class Desk:
             elif remaining <= 3600 and self.active["auto"] and self.attempted != self.active["expires"]:
                 self._renew()
 
-    def status(self):
+    def status(self, snapshot=None):
         if self.active and self.active["expires"] <= self.clock():
             self.maintain()
         saved = self.active or self.vault.read() or {}
         client = saved.get("client", "")
-        state = self.feed.snapshot() if self.instrument else {}
+        state = snapshot if snapshot is not None else self.feed.snapshot() if self.instrument else {}
         last = state.get("last_tick")
         live = bool(self.active and state.get("state") == "CONNECTED" and last
-                    and 0 <= self.clock() - last <= 15)
+                    and -2 <= self.clock() - last <= 15)  # Match Full packet clock tolerance.
         return dict(saved=bool(saved), masked_id=("••••" + client[-4:]) if client else "",
                     connected=bool(self.active), expires_at=saved.get("expires"), now=int(self.clock()),
                     auto_renew=bool(saved.get("auto")), plan=self.active["plan"] if self.active else None,
                     live=live, feed_state=state.get("state", "DISCONNECTED"), last_tick=last,
                     last_test=self.last_test, instrument=self.instrument, generation=self.generation,
-                    notice=self.notice, trading_enabled=False)
+                    notice=self.notice, archive_notice=self.archive_notice or self.history_notice, trading_enabled=False)
+
+    def sample_bars(self):
+        """Backfill gaps from closed provider candles. A bar never counts as a fresh trade."""
+        with self.lock:
+            item = self.instrument
+            now = datetime.fromtimestamp(self.clock(), IST)
+            minute = int(self.clock()) // 60
+            if (not item or not self.active or not self.active["plan"] or now.weekday() >= 5
+                    or not 556 <= now.hour * 60 + now.minute <= 931
+                    or (self.closed_sample and self.closed_sample[0] == minute)):
+                return
+            config = self._require(data=True)
+            day = now.date().isoformat()
+            # Include a lead-in day so the first opening minute is returned.
+            start = (now.date() - timedelta(days=1)).isoformat()
+
+        def history_request(method, path, payload=None):
+            if (method, path) != ("POST", "/charts/intraday") or str(payload.get("securityId")) != item["security_id"]:
+                raise Problem("Unexpected history request.")
+            payload = dict(payload, fromDate=payload["fromDate"]+" 09:15:00", toDate=payload["toDate"]+" 15:30:00")
+            return self.send(config["client"], config["token"], method, path, payload)
+
+        # The network call must not block the quote or order-book reader.
+        if item["exchange_segment"] == "NSE_FNO":
+            rows = self.market.option_history(history_request, item["symbol"], item["expiry"],
+                                              item["strike"], item["side"], start, day)
+        else:
+            rows = self.market.history(history_request, item["symbol"], start, day)
+        opening = int(now.replace(hour=9, minute=15, second=0, microsecond=0).timestamp())
+        closed = [r for r in rows if opening <= r["time"] < min(minute*60, opening+375*60) and r["time"] % 60 == 0]
+        with self.lock:
+            if self.instrument is not item or self.active is not config:
+                return
+            if not closed:
+                self.history_notice = "Waiting for a closed provider candle."
+                return
+            previous = {r["time"]:r for r in self.closed_sample[1]} if self.closed_sample else {}
+            changed = [r for r in closed if previous.get(r["time"]) != r]
+            if changed:
+                self.feed.archive_history(item, changed, received_at=int(self.clock()))
+            self.closed_sample = (minute, closed)
+            self.history_notice = ""
+
+    def sample_chain(self):
+        """Keep the selected expiry available for research while the subscription runs."""
+        with self.lock:
+            item = self.instrument
+            now = datetime.fromtimestamp(self.clock(), IST)
+            if (not item or not self.active or not self.active["plan"] or now.weekday() >= 5
+                    or not 555 <= now.hour * 60 + now.minute < 930):
+                return
+            symbol = item["symbol"]
+            expiry = item.get("expiry")
+            if not expiry:
+                cached = getattr(self, "_nearest", {}).get((symbol, now.date()))
+                if not cached:
+                    dates = self.execute("expiries", {"symbol": symbol})["expiries"]
+                    if not dates:
+                        return
+                    cached = min(dates)
+                    self._nearest = {(symbol, now.date()): cached}
+                expiry = cached
+            if self.clock() - self.chain_receipts.get((symbol, expiry), 0) < 55:
+                return
+        # Let foreground requests take priority and use the same rate limiter.
+        self.execute("options", {"symbol": symbol, "expiry": expiry})
 
     def execute(self, action, data):
+        if action in ("archive-list", "archive-read"):
+            from .dhan_research import catalog, load_session
+            try:
+                if action == "archive-list" and not data:
+                    return catalog(self.feed._root)
+                if action == "archive-read" and set(data) == {"date", "segment", "security_id"}:
+                    date.fromisoformat(data["date"])
+                    if data["segment"] in ("NSE_EQ", "NSE_FNO") and re.fullmatch(r"[0-9]{1,15}", data["security_id"]):
+                        return load_session(self.feed._root, data["date"], data["segment"], data["security_id"])
+            except (TypeError, KeyError, OSError, ValueError):
+                pass
+            raise Problem("Unable to read this market archive.")
+
+        if action == "options":
+            # Shared across ORB panels. Never hold the market-state lock while
+            # waiting for Dhan's option-chain request interval.
+            with self.chain_gate:
+                with self.lock:
+                    self._require(data=True)
+                    session = self.generation
+                if self.last_chain is not None:
+                    time.sleep(max(0, 3.25 - (time.monotonic() - self.last_chain)))
+                with self.lock:
+                    if session != self.generation:
+                        raise Problem("Session changed. Refresh the chain.")
+                    self.last_chain = time.monotonic()
+                    return self._execute(action, data)
+        return self._execute(action, data)
+
+    def _execute(self, action, data):
         with self.lock:
             if action == "save":
                 form = Credentials.model_validate(data)
@@ -233,22 +352,48 @@ class Desk:
                 self.instrument = None
             elif action == "snapshot":
                 self._require(data=True)
-                return dict(status=self.status(), feed=self.feed.snapshot() if self.instrument else None)
+                cursor = data.get("cursor")
+                since = dict(stream_id=data["stream_id"], cursor=cursor) if (
+                    type(cursor) is int and isinstance(data.get("stream_id"), str)) else {}
+                current = self.feed.snapshot(**since) if self.instrument else None
+                if current is not None and self.closed_sample:
+                    revision, rows = self.closed_sample
+                    current["history_revision"] = revision
+                    if not current.get("incremental") or data.get("history_revision") != revision:
+                        current["provider_bars"] = rows
+                return dict(status=self.status(current), feed=current)
             elif action in ("history", "start", "expiries", "options", "recordings"):
                 sel = Selection.model_validate(data)
                 self._require(data=True)
                 item = self.market.resolve(sel.symbol)
                 if item.get("symbol") != sel.symbol or not str(item["security_id"]).isdigit():
                     raise Problem("Instrument identity mismatch.")
+                contract = sel.strike is not None or sel.side is not None
+                if contract:
+                    if action not in ("history", "start", "recordings") or not (sel.expiry and sel.strike and sel.side):
+                        raise Problem("Choose the expiry, strike and call or put.")
+                    if action == "start" and sel.expiry < datetime.fromtimestamp(self.clock(), IST).date():
+                        raise Problem("Expired contract. Refresh the option chain.")
+                    item = self.market.resolve_option(sel.symbol, sel.expiry.isoformat(), sel.strike, sel.side)
+                    if item["exchange_segment"] != "NSE_FNO" or item["instrument"] != "OPTSTK":
+                        raise Problem("Contract identity mismatch.")
+                elif sel.expiry and action != "options":
+                    raise Problem("Incomplete option selection.")
+                if sel.expected_id is not None and sel.expected_id != item["security_id"]:
+                    raise Problem("Instrument changed. Reload the option chain.")
                 if action == "start":
-                    self._start(item)
+                    self._start(dict(item, depth_level=sel.depth_level))
                     return self.status()
                 result = dict(instrument=item, generation=self.generation)
                 if action == "history":
                     today = datetime.fromtimestamp(self.clock(), IST).date()
                     if not sel.start or not sel.end or sel.start > sel.end or sel.end > today:
                         raise Problem("Choose a valid date range through today.")
-                    rows = self.market.history(self._request, sel.symbol, sel.start.isoformat(), sel.end.isoformat())
+                    if contract:
+                        rows = self.market.option_history(self._request, sel.symbol, sel.expiry.isoformat(),
+                                                          sel.strike, sel.side, sel.start.isoformat(), sel.end.isoformat())
+                    else:
+                        rows = self.market.history(self._request, sel.symbol, sel.start.isoformat(), sel.end.isoformat())
                     closed = []
                     for row in rows:
                         stamp = datetime.fromtimestamp(row["time"], IST)
@@ -257,6 +402,8 @@ class Desk:
                             closed.append(row)
                     if not closed:
                         raise Problem("No closed candles in this range.")
+                    if hasattr(self.feed, "archive_history"):
+                        self.feed.archive_history(item, closed, received_at=int(self.clock()))
                     result.update(bars=closed[-5000:], total=len(closed))
                 elif action == "expiries":
                     result["expiries"] = self.market.expiries(self._request, sel.symbol)
@@ -264,8 +411,13 @@ class Desk:
                     if not sel.expiry:
                         raise Problem("Select an expiry.")
                     result["options"] = self.market.options(self._request, sel.symbol, sel.expiry.isoformat())
+                    self.chain_receipts[(sel.symbol, sel.expiry.isoformat())] = self.clock()
+                    self.archive_notice = ""
+                    if hasattr(self.feed, "archive_chain"):
+                        self.feed.archive_chain(item, result["options"], received_at=int(self.clock()))
                 else:
-                    result["ticks"] = self.feed.recordings(item["security_id"])
+                    key = ("NSE_FNO:" if contract else "") + item["security_id"]
+                    result["ticks"] = self.feed.recordings(key)
                 return dict(result, received_at=int(self.clock()))
             elif action != "status":
                 raise Problem("Unknown data action.")
@@ -285,6 +437,17 @@ def create_app(desk):
                     with desk.lock:
                         desk.notice = "Renewal failed. Reconnect manually."
 
+                try:
+                    if isinstance(desk.feed, Feed):
+                        desk.sample_chain()
+                except Exception:
+                    desk.archive_notice = "Chain snapshot unavailable. Retrying."
+                try:
+                    if isinstance(desk.feed, Feed):
+                        desk.sample_bars()
+                except Exception:
+                    desk.history_notice = "Candle refresh unavailable. Retrying."
+
         worker = Thread(target=run, daemon=True)
         worker.start()
         try:
@@ -294,6 +457,8 @@ def create_app(desk):
             with desk.lock:
                 desk._disconnect()
             worker.join(timeout=2)
+            if hasattr(desk.feed, "shutdown"):
+                desk.feed.shutdown()
 
     app = FastAPI(lifespan=lifetime, docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["POST"],

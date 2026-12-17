@@ -28,6 +28,24 @@ MASTER = [
         "SEM_INSTRUMENT_NAME": "OPTSTK",
         "SEM_LOT_UNITS": "250",
         "SEM_UNDERLYING_SYMBOL": "RELIANCE",
+        "UNDERLYING_SECURITY_ID": "2885",
+        "SM_EXPIRY_DATE": "2026-04-02",
+        "STRIKE_PRICE": "2500",
+        "OPTION_TYPE": "CE",
+        "TICK_SIZE": "5",
+    },
+    {
+        "SEM_TRADING_SYMBOL": "RELIANCE26MAR2500PE",
+        "SEM_SMST_SECURITY_ID": "9001",
+        "SEM_EXM_EXCH_ID": "NSE_FNO",
+        "SEM_INSTRUMENT_NAME": "OPTSTK",
+        "SEM_LOT_UNITS": "250",
+        "SEM_UNDERLYING_SYMBOL": "RELIANCE",
+        "UNDERLYING_SECURITY_ID": "2885",
+        "SM_EXPIRY_DATE": "2026-04-02",
+        "STRIKE_PRICE": "2500",
+        "OPTION_TYPE": "PE",
+        "TICK_SIZE": "5",
     },
 ]
 
@@ -130,7 +148,50 @@ def test_option_expiries_and_gex_are_transparent():
     assert {row["side"] for row in result["contracts"]} == {"CALL", "PUT"}
     assert result["contracts"][0]["gex_estimate"] != 0
     assert result["contracts"][0]["lot_size"] == 250
+    assert {row["security_id"] for row in result["contracts"]} == {"9000", "9001"}
+    assert all(row["contract_verified"] for row in result["contracts"])
     assert "dealer" in result["assumptions"][1].lower()
+
+
+def test_resolve_exact_option_contract_and_fetch_its_history():
+    data, request = MarketData(MASTER), Transport()
+    contract = data.resolve_option("reliance", "2026-04-02", "2500.000000", "pe")
+    assert contract == {
+        "symbol": "RELIANCE",
+        "security_id": "9001",
+        "exchange_segment": "NSE_FNO",
+        "instrument": "OPTSTK",
+        "expiry": "2026-04-02",
+        "strike": 2500.0,
+        "side": "PUT",
+        "lot_size": 250,
+        "underlying_security_id": "2885",
+        "instrument_source": "dhan_instrument_master",
+        "tick_size": 0.05,
+    }
+    assert len(data.option_history(request, "RELIANCE", "2026-04-02", 2500, "PUT", "2026-01-01", "2026-01-01")) == 1
+    _, path, payload = request.calls[-1]
+    assert path == INTRADAY_PATH
+    assert payload["securityId"] == "9001"
+    assert payload["exchangeSegment"] == "NSE_FNO"
+    assert payload["instrument"] == "OPTSTK"
+
+
+def test_option_resolution_rejects_partial_or_unknown_contracts():
+    data = MarketData(MASTER)
+    with pytest.raises(DhanDataError, match="Option side"):
+        data.resolve_option("RELIANCE", "2026-04-02", 2500, "BOTH")
+    with pytest.raises(DhanDataError, match="No verified NSE F&O option"):
+        data.resolve_option("RELIANCE", "2026-04-02", 2510, "CALL")
+    with pytest.raises(DhanDataError, match="Option strike"):
+        data.resolve_option("RELIANCE", "2026-04-02", "NaN", "CALL")
+
+
+def test_option_master_rejects_mismatched_underlying_security_id():
+    invalid = [dict(row) for row in MASTER]
+    invalid[1]["UNDERLYING_SECURITY_ID"] = "9999"
+    with pytest.raises(DhanDataError, match="underlying security ID"):
+        MarketData(invalid)
 
 
 def test_option_input_and_master_reject_without_leaking_transport_data():

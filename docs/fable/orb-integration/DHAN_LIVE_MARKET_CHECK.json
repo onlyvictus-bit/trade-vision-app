@@ -1,0 +1,241 @@
+{
+  "base": "4ba6f7ef0a3cc3f943e502357f338fb94070bcb9",
+  "status": "PARTIAL / live status assertion failed",
+  "date_ist": "2026-12-17",
+  "scope": "Local working tree. D03, RELIANCE and 29 Dec 1240 CALL. No orders. Stock restored at 5 levels.",
+  "evidence": "docs/fable/orb-integration/DHAN_LIVE_MARKET_CHECK.json",
+  "tests": {
+    "reliance": {
+      "time": "2026-12-17T04:47:52.591Z",
+      "name": "RELIANCE",
+      "source": [
+        "DHAN RECORDED \u00b7 OBSERVED",
+        "DHAN LIVE \u00b7 OBSERVED"
+      ],
+      "price": 1235.1,
+      "changes": {
+        "prices": 7,
+        "books": 23,
+        "cvd": 18
+      },
+      "dom": 8,
+      "stats": {
+        "footprints": 3,
+        "candles": 3,
+        "imbalanceRows": 10,
+        "stacked": 0,
+        "absorption": 0,
+        "gexLevels": 0,
+        "gexProfile": 0,
+        "heatSnapshots": 21,
+        "sessionProfileLevels": 14,
+        "vwapPoints": 3,
+        "valueLevels": 3,
+        "unfinishedAuctions": 0,
+        "gexCurvePoints": 0
+      },
+      "actions": [
+        "footprint",
+        "heatmap",
+        "imbalance",
+        "delta",
+        "orderflow",
+        "gex",
+        "stacked",
+        "absorption",
+        "dom",
+        "profile",
+        "vwap",
+        "value",
+        "auctions"
+      ],
+      "gamma": [
+        "Call wall \u20b91350.00",
+        "Put wall \u20b91400.00",
+        "Negative \u03b3 \u20b91200.00",
+        "Zero \u03b3 \u20b91194.65"
+      ],
+      "feed": {
+        "id": "2885",
+        "time": 1797482873,
+        "price": 1235.2,
+        "bids": 200,
+        "asks": 200,
+        "live": false,
+        "skew": 1
+      },
+      "depthChanges": 57,
+      "updates": 36,
+      "matchingPrice": 32,
+      "samples": 32,
+      "errors": []
+    },
+    "call": {
+      "interval": "5m",
+      "time": "2026-12-17T04:49:21.428Z",
+      "name": "RELIANCE 2026-12-29 1240 CALL",
+      "source": [
+        "DHAN RECORDED \u00b7 OBSERVED",
+        "DHAN LIVE \u00b7 OBSERVED"
+      ],
+      "price": 19.8,
+      "changes": {
+        "prices": 4,
+        "books": 20,
+        "cvd": 5
+      },
+      "dom": 12,
+      "stats": {
+        "footprints": 1,
+        "candles": 1,
+        "imbalanceRows": 1,
+        "stacked": 0,
+        "absorption": 0,
+        "gexLevels": 0,
+        "gexProfile": 0,
+        "heatSnapshots": 21,
+        "sessionProfileLevels": 4,
+        "vwapPoints": 1,
+        "valueLevels": 3,
+        "unfinishedAuctions": 0,
+        "gexCurvePoints": 0
+      },
+      "actions": [
+        "footprint",
+        "heatmap",
+        "imbalance",
+        "delta",
+        "orderflow",
+        "gex",
+        "stacked",
+        "absorption",
+        "dom",
+        "profile",
+        "vwap",
+        "value",
+        "auctions"
+      ],
+      "gamma": [
+        "Call wall \u20b91350.00",
+        "Put wall \u20b91400.00",
+        "Negative \u03b3 \u20b91200.00",
+        "Zero \u03b3 \u20b91193.58"
+      ],
+      "feed": {
+        "id": "144253",
+        "time": 1797482960,
+        "price": 19.8,
+        "bids": 20,
+        "asks": 20,
+        "live": true,
+        "skew": 0
+      },
+      "depthChanges": 46,
+      "updates": 29,
+      "matchingPrice": 32,
+      "samples": 32,
+      "errors": []
+    },
+    "stock5": {
+      "interval": "1m",
+      "time": "2026-12-17T04:51:17.349Z",
+      "name": "RELIANCE",
+      "source": [
+        "DHAN RECORDED \u00b7 OBSERVED",
+        "DHAN LIVE \u00b7 OBSERVED"
+      ],
+      "price": 1234.7,
+      "changes": {
+        "prices": 8,
+        "books": 17,
+        "cvd": 16
+      },
+      "dom": 12,
+      "stats": {
+        "footprints": 2,
+        "candles": 2,
+        "imbalanceRows": 9,
+        "stacked": 2,
+        "absorption": 0,
+        "gexLevels": 0,
+        "gexProfile": 0,
+        "heatSnapshots": 54,
+        "sessionProfileLevels": 8,
+        "vwapPoints": 2,
+        "valueLevels": 3,
+        "unfinishedAuctions": 1,
+        "gexCurvePoints": 0
+      },
+      "actions": [
+        "footprint",
+        "heatmap",
+        "imbalance",
+        "delta",
+        "orderflow",
+        "gex",
+        "stacked",
+        "absorption",
+        "dom",
+        "profile",
+        "vwap",
+        "value",
+        "auctions"
+      ],
+      "gamma": [
+        "Call wall \u20b91350.00",
+        "Put wall \u20b91400.00",
+        "Negative \u03b3 \u20b91200.00",
+        "Zero \u03b3 \u20b91192.67"
+      ],
+      "feed": {
+        "id": "2885",
+        "time": 1797483078,
+        "price": 1235.2,
+        "live": false,
+        "skew": 2
+      },
+      "depthChanges": 0,
+      "updates": 32,
+      "matchingPrice": 32,
+      "samples": 32,
+      "errors": []
+    }
+  },
+  "scope_notes": [
+    "32 visual samples per run. Prices compared to rounded prices observed in that run, not a latency or exchange accuracy check. Counts in changes are distinct values. Render stats are maximum visible counts, not unique events.",
+    "Each of 13 controls changed state and returned to its original state. The final always-live assertion failed on every run. No synthetic market data injected.",
+    "Two local WebM captures decoded in Chrome at 1594x858 with 32 frames each. Files are workspace outputs/orb-live-reliance.webm and outputs/orb-live-call.webm."
+  ],
+  "features": {
+    "footprint": "Cells rendered on both. Trade side is estimated.",
+    "heatmap": "Snapshots drawn on both. Book newer than the last trade bucket can disappear.",
+    "imbalance": "Highlighted rows in both. Estimates.",
+    "delta": "CVD changed in both. Estimated from observed updates.",
+    "orderflow": "Candles and prices updated in the same iframe.",
+    "gex": "Walls and gamma estimates populated above the chart. No visible in-chart GEX profile in the runs. Option premium cannot share the stock price scale.",
+    "stacked": "Two visible on five-level stock, no call match observed.",
+    "absorption": "No live candidate observed. Positive path only verified earlier on fixtures.",
+    "dom": "Ladder changed on both. Quote alignment failed for the option. Investigate before reliance.",
+    "profile": "Positive price bins on both.",
+    "vwap": "Points on both. Captured window only.",
+    "value": "Three levels on both.",
+    "auctions": "One unresolved candidate visible on stock. No call match observed."
+  },
+  "issues": [
+    "Dhan feed accepts ticks up to two seconds ahead. Desk.status requires age of zero or higher. The chart switched between recorded and live while receiving current updates.",
+    "At local epoch 1797482967 the 1240 CALL security 144253 had Full best bid/ask 19.90/20.00 and 20-level 18.65/18.70. Trade timestamp and local book receipt timestamp are different clocks. Neither source independently certified.",
+    "200-level RELIANCE returned 200 rows on both sides. Top prices agreed in some samples and differed in others. No guarantee of synchrony.",
+    "Current service allows only one subscription. Switching streams resets live capture. No real-time fix or service restart in this check."
+  ],
+  "hashes_lf_sha256": {
+    "scripts/orb-checks/dhan-live-read.cjs": "0fb4aa09fc9e294a469c898f69f304c9664397fa555b4b68d3110f157e1d83f3",
+    "apps/api/app/dhan_service.py": "cc7859cbe9cd0ae07d4da5e407707c3baf611fb58bdc8e4e26c70d1a93ad7dd2",
+    "apps/api/app/dhan_feed.py": "a74fd373064b87a03d1cb26221c252ce82e47f97a73806b451576ad894eafdb3",
+    "apps/api/app/dhan_depth.py": "cf3b84a9566c0677acdb83fd68072f2fbece62eef24b2264f41815888b48417b",
+    "apps/web/public/quantum-order-flow.html": "5fc72827cd43350821885b7784684cc87b280a26d8f76f1e4557ec8c492079b0",
+    "apps/web/src/components/orb-integration/DhanFlow.tsx": "f945e3076320ed1e0a4b1ab66f42164bf7c318da68b7400113938374515dfc78",
+    "apps/web/src/components/orb-integration/DhanPanel.tsx": "855e1da8d05003be5942283ed32cab56b5a5b9e8d5f885247948d3bbacca5a3d",
+    "apps/web/src/components/orb-integration/useDhan.ts": "44ed4b9e476bf1c3f1bc83f17323f28e1a61d3a80d9ad234e3631bab75c5f477",
+    "apps/web/src/components/orb-integration/dhanFlowModel.ts": "4f6933a4861a78d7de58ce019fe2ac4823b292b68b078926dd421dbb65c3ba3e"
+  }
+}

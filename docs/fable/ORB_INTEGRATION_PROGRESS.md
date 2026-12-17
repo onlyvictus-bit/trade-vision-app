@@ -78,3 +78,29 @@ Next checks include validating live depth availability, matching replay times an
 This supplement updates the earlier Dhan pending note for the connected ORB desk. The original demo and its evidence remain unchanged. Base 8880cb3e. All eight local phases approved. 37 topics, 324 earlier functions and 24 Dhan functions. Fourteen POST actions on the separate loopback service. Live account verification pending. Real trading disabled. See docs/fable/DHAN_INTEGRATION.md and docs/fable/orb-integration/DHAN_VERIFICATION.json.
 
 Next check · Connect a permitted account locally, compare provider history with recorded bars, and verify feed staleness and expiry. Keep paper decisions isolated. Do not paste credentials into project records.
+
+## ORB chart follow-up · base 4ba6f7ef
+
+Open reminder [ORB-DESK-01](orb-integration/ORB_NEXT_ACTION.md#open--orb-desk-01--restore-the-compact-trading-desk-summary). Check the compact summary, independent range settings and 3m status before closing D01. The original design is preserved in orb-design/desk-strip.tsx. Use the main #orb route for Dhan and explicitly select ES demo only for simulation.
+
+## Combined Order Flow · 17 December 2026
+
+The connected desk has 37 topics and 395 feature records including 34 Dhan records. D03.DH08 through D03.DH17 cover the new functions. See orb-integration/DHAN_FLOW_CHECK.json for real provider probes, controlled tests, source hashes and remaining limitations. The local service was reloaded and RELIANCE was restored. Trading-hours verification is open.
+
+## D03 candle estimates · 17 December 2026
+
+D03 candle estimate implemented locally on 4ba6f7ef. Fixed a stack drawing failure, crowded annotations and neutral rounding. Earlier RELIANCE and 29 December 1240 CALL Dhan history checks each displayed 12 columns out of 75 five-minute candles. Final controlled browser checks displayed both zero and positive absorption cases. The production web build, estimate, stream, model, gamma, desk, export and mobile checks passed. The web build still warns about bundle size. The separate review was unavailable. Real-time market comparison remains pending. See orb-integration/DHAN_ESTIMATE_CHECK.json.
+
+## D03 market-hours check · 17 December 2026
+
+Observed movement and all 13 control state changes on Dhan RELIANCE and 29 Dec 1240 CALL. Live status fluctuated incorrectly. The option top quotes disagreed. Gamma appeared in the strip and no absorption trigger appeared. Evidence remains partial. See orb-integration/DHAN_LIVE_MARKET_CHECK.json.
+
+
+## D03 research replay and live corrections | 17 December 2026
+
+Local 4ba6f7ef plus changes. The first Dhan reload enabled the time tolerance, stream and daily recorder. Real RELIANCE stock showed seven distinct prices. The call test had delayed trades even as the raw book moved. A separate receipt-time heatmap now shows book changes independently. Corrected cross-minute volume jumps and excluded conflicting flow from replay. All 16 stored selections rendered. Verified 35 backend tests, browser playback, mobile sizing, earlier-chain hiding, CSV bounds, JSON readback and web build. Updated automatic Greek recording is tested offline only. See orb-integration/DHAN_RESEARCH_CHECK.json.
+
+
+## D03 automatic capture after restart | 17 December 2026
+
+Verified automatic capture in the restarted service, four Greeks, derived walls and estimated GEX on real quotes, and replay in the existing D03 chart. The first five-minute test did not cross a candle boundary. The one-minute test verified movement, candle rollover and delayed-trade handling. 35 focused tests passed. See orb-integration/DHAN_AUTOMATIC_CHECK.json for evidence and limits.

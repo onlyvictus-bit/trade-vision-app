@@ -6,11 +6,11 @@ from hashlib import sha256
 
 BASE = "8880cb3eca1343a6932a34aea909dd997ac285b3"
 RECEIPT = "docs/fable/orb-integration/DHAN_VERIFICATION.json"
-TESTS = ["scripts/orb-checks/dhan-ui.cjs", "scripts/orb-checks/dhan-flow-model.mjs"] + [
-    f"apps/api/tests/test_dhan_{x}.py" for x in ("service", "data", "feed", "socket")]
-PATHS = [UI+x for x in ("OrbDesk.tsx","DhanPanel.tsx","DhanFlow.tsx","useDhan.ts","dhanFlowModel.ts","dhanPanel.css","dhanFlow.css","DeskChart.tsx","useOrbConnection.ts")] + [
-    API+"dhan_"+x for x in ("data.py","service.py","feed.py","socket.cjs","vault.py")] + [
-    "apps/web/src/App.tsx","apps/web/public/quantum-order-flow.html","scripts/orb-local/Start-Dhan.ps1","scripts/orb-local/Start-ORB.ps1"]
+TESTS = ["scripts/orb-checks/dhan-auto.cjs", "scripts/orb-checks/chart-initial-interval.cjs", "scripts/orb-checks/dhan-ui.cjs", "scripts/orb-checks/dhan-flow-model.mjs"] + [
+    f"apps/api/tests/test_dhan_{x}.py" for x in ("service", "data", "feed", "socket", "depth", "flow")] + ["scripts/orb-checks/dhan-stream.cjs", "scripts/orb-checks/dhan-depth-read.cjs", "scripts/orb-checks/dhan-gamma.mjs"]
+PATHS = [UI+x for x in ("DhanBook.tsx","DhanResearch.tsx","useGamma.tsx","dhanGamma.ts","OrbDesk.tsx","DhanPanel.tsx","DhanFlow.tsx","useDhan.ts","dhanFlowModel.ts","dhanPanel.css","dhanFlow.css","DeskChart.tsx","useOrbConnection.ts")] + [
+    API+"dhan_"+x for x in ("archive.py","research.py","depth.py","data.py","service.py","feed.py","socket.cjs","vault.py")] + [
+    "scripts/stock_chart_bridge.js","apps/web/src/App.tsx","apps/web/public/quantum-order-flow.html","scripts/orb-local/Start-Dhan.ps1","scripts/orb-local/Start-ORB.ps1"]
 # Panel, UI component, action, visible function, request names, response names, provider implementation
 SPEC = """D01|DhanSettings|status|Account and market health|{}|saved masked_id connected plan last_tick live feed_state|service.Desk.status
 D01|DhanSettings|save|Validate and replace Windows credential|client_id token auto_renew|masked_id expires_at connected|vault.WindowsVault.write
@@ -35,7 +35,42 @@ D03|DhanFlow|snapshot|Estimated footprint, imbalance and delta|{}|feed.ticks.pri
 C04|DhanControls|expiries|Select an option expiry|symbol|expiries|data.MarketData.expiries
 C04|DhanOptionsTable|options|View contract OI, IV, gamma and lot|symbol expiry|options.contracts options.spot|data.MarketData.options
 C04|DhanOptionsTable|options|Estimated GEX by strike and selected expiry|symbol expiry|options.net_gex_estimate options.assumptions|data._gex
-D03|DhanDepth|options|Selected-expiry GEX profile by receipt time|symbol expiry|options.contracts.gex_estimate received_at|data._gex"""
+D03|DhanDepth|options|Selected-expiry GEX profile by receipt time|symbol expiry|options.contracts.gamma options.contracts.open_interest received_at|data.MarketData.options
+D03|DhanDepth|options|Verify individual call and put IDs|symbol expiry|options.contracts.contract_verified options.contracts.security_id|data.MarketData.options
+D03|DhanDepth|start|Switch one stock or option subscription|symbol expiry strike side depth_level expected_id|instrument.security_id instrument.exchange_segment instrument.depth_level|service.Desk._start
+D03|DhanFlow|history|Display historical option candles without inferred depth|symbol expiry strike side expected_id start end|instrument.security_id bars|data.MarketData.option_history
+D03|DhanBook|snapshot|Inspect 5, 20 or 200 levels with bid and ask counts|stream_id cursor|feed.book feed.depth_state feed.depth_level|depth.DepthBookAssembler.ingest
+D03|DhanFlow|snapshot|Sample deep heatmap and DOM changes inside terminal|stream_id cursor|feed.book.observed_at feed.book.bids feed.book.asks|feed.Feed._depth_message
+D03|DhanFlow|snapshot|Advance the existing chart and mark stale data|stream_id cursor|feed.cursor feed.stream_id feed.incremental status.live|feed.Feed.snapshot
+D03|DhanDepth|recordings|Replay five-level observations by exchange and ID|symbol expiry strike side expected_id|instrument.security_id ticks|feed.Feed.recordings
+D03|useGamma|expiries|Select nearest, same-day or all available expiries|symbol|expiries|data.MarketData.expiries
+D03|estimateGamma|options|Estimate relative GEX and identify call and put OI walls|symbol expiry|options.contracts options.spot received_at|data.MarketData.options
+D03|estimateGamma|options|Estimate zero gamma and strongest negative strike|symbol expiry|options.contracts.implied_volatility options.contracts.gamma options.contracts.open_interest|data.MarketData.options"""
+
+
+ESTIMATE_IDS = ("D03.DH02", "D03.DH06", "D03.DH10", "D03.DH13", "D03.DH16")
+ESTIMATE_CHECK = "docs/fable/orb-integration/DHAN_ESTIMATE_CHECK.json"
+ESTIMATE_TESTS = ["scripts/orb-checks/dhan-candle-estimate.mjs", "scripts/orb-checks/dhan-estimate-ui.cjs"]
+ESTIMATE_SOURCES = [UI + name for name in ("dhanCandleEstimate.ts", "dhanEstimateTemplate.ts", "dhanEstimateRenderer.js", "dhanStrikeRenderer.js")]
+
+
+def add_estimate_evidence(item):
+    if item["feature_id"] not in ESTIMATE_IDS:
+        return
+    for field, additions in (("test_paths", ESTIMATE_TESTS), ("dependency_paths", ESTIMATE_SOURCES),
+                             ("evidence_paths", [ESTIMATE_CHECK])):
+        item[field] = list(dict.fromkeys(item[field] + additions))
+    item["dependency_hashes"] = {
+        name: sha256(Path(name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for name in item["dependency_paths"]
+    }
+    item["working_tree_identity"] = item["dependency_hashes"][item["frontend_path"]]
+    item["verified_revision"] = "4ba6f7ef0a3cc3f943e502357f338fb94070bcb9 + local hashes"
+    detail = (" Closed stock and option candles support estimated pressure, volume heat and replay. "
+              "Current stock GEX uses a separate scale. No historical order book inferred. See DHAN_ESTIMATE_CHECK.json.")
+    for key in ("runtime_observation", "test_results"):
+        if detail not in item[key]:
+            item[key] += detail
 
 
 def extend_dhan(rows,catalog):
@@ -49,7 +84,7 @@ def extend_dhan(rows,catalog):
         counts[panel]+=1
         file,method=source.split(".",1)
         path=API+"dhan_"+file+".py"
-        frontend=UI+("DhanFlow.tsx" if component=="DhanFlow" else "DhanPanel.tsx")
+        frontend=UI+{"DhanFlow":"DhanFlow.tsx","DhanBook":"DhanBook.tsx","useGamma":"useGamma.tsx","estimateGamma":"dhanGamma.ts"}.get(component,"DhanPanel.tsx")
         blocked=panel=="D08"
         reason="Market data only. Order entry disabled." if blocked else "Local checks only. Live Dhan account and market data unverified."
         item={k:[] if isinstance(v,list) else "Not applicable" for k,v in template.items()}
@@ -71,6 +106,19 @@ def extend_dhan(rows,catalog):
             verified_revision=BASE+" + local source hashes",working_tree_identity=hashes[frontend],
             last_verified_at=None,completed_work=name,missing_work=reason,acceptance_criteria=name+" with no order access or credential export",
             risk_level="Data only",estimated_scope="Local",queue="H" if blocked else "F")
+        if panel in ("D02","D03"):
+            item["evidence_paths"] = [RECEIPT,"docs/fable/orb-integration/DHAN_CHART_CHECK.json"]
+            item["test_results"] = "Historical chart checked on RELIANCE and INFY. Recorded depth tested with fixtures. See DHAN_CHART_CHECK.json for scope."
+            item["runtime_observation"] = item["test_results"]
+            item["status_reason"] = item["blocker"] = item["missing_work"] = "Live depth and numerical accuracy of all studies remain unverified."
+            item["next_action"] = "Check during market hours with same-symbol recorded depth and reference quotes."
+        if panel=="D03" and counts[panel]>=7:
+            item["approved_scope"]="Dhan combined Order Flow, data only"
+            item["verified_revision"]="4ba6f7ef0a3cc3f943e502357f338fb94070bcb9 + local hashes"
+            item["evidence_paths"].append("docs/fable/orb-integration/DHAN_FLOW_CHECK.json")
+            item["runtime_observation"]=item["test_results"]="After-hours Dhan selection and history checked. Controlled stream tests cover the book and chart. See DHAN_FLOW_CHECK.json."
+            item["status_reason"]=item["blocker"]=item["missing_work"]="Market-hours depth, exchange accuracy and estimated levels need live comparison."
+        add_estimate_evidence(item)
         rows.append(item)
         if action not in seen:
             seen.add(action)
@@ -79,5 +127,5 @@ def extend_dhan(rows,catalog):
                 handler_line=next(i for i,l in enumerate(Path(item["backend_path"]).read_text().splitlines(),1) if "def execute(" in l)))
         else:
             entry=next(r for r in catalog if r["api_route"]==item["api_route"])
-            for key in ("response_fields","service_sources"):
+            for key in ("request_fields","response_fields","service_sources"):
                 entry[key]=list(dict.fromkeys(entry[key]+item[key]))

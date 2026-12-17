@@ -164,3 +164,36 @@ Independent simulated ES session or validated local import. No Dhan, shared repl
 - C04.DH02 · View contract OI, IV, gamma and lot · http://127.0.0.1:8771/market/options · AMBER
 - C04.DH03 · Estimated GEX by strike and selected expiry · http://127.0.0.1:8771/market/options · AMBER
 - D03.DH07 · Selected-expiry GEX profile by receipt time · http://127.0.0.1:8771/market/options · AMBER
+
+## Main chart · December 16 follow-up
+
+D02.DH01–02 and D03.DH01–07 use the current selector and chart path. Dhan historical OHLCV, selected intervals and replay were exercised on the connected page. Real-time depth remains pending. Refer to DHAN_CHART_CHECK.json for exact scope. The original source occurrence index is historical. Review ORB-DESK-01 before closing D01.
+
+## Combined Order Flow · 17 December 2026
+
+37 topics, 395 total records. See DHAN_FLOW_CHECK.json.
+
+- D03.DH08 · Verify individual call and put IDs · AMBER
+- D03.DH09 · Switch one stock or option subscription · AMBER
+- D03.DH10 · Display historical option candles without inferred depth · AMBER
+- D03.DH11 · Inspect 5, 20 or 200 levels with bid and ask counts · AMBER
+- D03.DH12 · Sample deep heatmap and DOM changes inside terminal · AMBER
+- D03.DH13 · Advance the existing chart and mark stale data · AMBER
+- D03.DH14 · Replay five-level observations by exchange and ID · AMBER
+- D03.DH15 · Select nearest, same-day or all available expiries · AMBER
+- D03.DH16 · Estimate relative GEX and identify call and put OI walls · AMBER
+- D03.DH17 · Estimate zero gamma and strongest negative strike · AMBER
+
+## D03 candle estimates · 17 December 2026
+
+D03.DH02, DH06, DH10, DH13 and DH16 now include the estimated history view, rendering and replay evidence in [DHAN_ESTIMATE_CHECK.json](DHAN_ESTIMATE_CHECK.json). All 395 IDs across 37 panels remain. These checks verify rendering and logic. Market accuracy remains partial.
+
+
+## D03 research replay and live corrections | 17 December 2026
+
+[Saved research and live checks](DHAN_RESEARCH_CHECK.json) adds a D03 supplement to the registry, dependency map and verification results. The existing 395 function records and 37 topics are preserved. Saved-chain replay, separate depth and download checks passed. Continuous updated sampling remains pending a companion reload. Missing historical inputs remain unavailable.
+
+
+## D03 automatic capture after restart | 17 December 2026
+
+[Automatic recording and dense heat](DHAN_AUTOMATIC_CHECK.json) supplements all previous evidence. No existing feature or topic IDs changed. The saved market inputs reproduce the estimated gamma and wall levels. Unmatched deep quotes are separately labelled.
